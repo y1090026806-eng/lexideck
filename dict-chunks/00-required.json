@@ -1,0 +1,456 @@
+{
+  "address": {
+    "word": "address",
+    "phonetic": "/əˈdres/",
+    "pos": "n./v.",
+    "meaning": "n. 地址；演说；v. 写地址；称呼；处理；发表演说",
+    "collocations": [
+      "address the problem 处理问题",
+      "deliver an address 发表演说",
+      "address sb as... 称呼某人为…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "appreciate": {
+    "word": "appreciate",
+    "phonetic": "/əˈpriːʃieɪt/",
+    "pos": "v.",
+    "meaning": "欣赏；重视；感激；理解；意识到",
+    "collocations": [
+      "appreciate the beauty 欣赏美景",
+      "I would appreciate it if... 如果…我将不胜感激",
+      "appreciate the importance 认识到重要性"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "celebrate": {
+    "word": "celebrate",
+    "phonetic": "/ˈselɪbreɪt/",
+    "pos": "v.",
+    "meaning": "庆祝；歌颂；赞美",
+    "collocations": [
+      "celebrate a festival 庆祝节日",
+      "celebrate the victory 庆祝胜利"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "charge": {
+    "word": "charge",
+    "phonetic": "/tʃɑːdʒ/",
+    "pos": "v./n.",
+    "meaning": "v. 收费；控告；充电；负责；n. 费用；指控；掌管；电荷",
+    "collocations": [
+      "charge sb for sth 因某物向某人收费",
+      "in charge of 负责",
+      "charge the phone 给手机充电"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "course": {
+    "word": "course",
+    "phonetic": "/kɔːs/",
+    "pos": "n.",
+    "meaning": "课程；过程；航向；一道菜",
+    "collocations": [
+      "of course 当然",
+      "in the course of 在…过程中",
+      "a main course 主菜"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "cover": {
+    "word": "cover",
+    "phonetic": "/ˈkʌvə(r)/",
+    "pos": "v./n.",
+    "meaning": "v. 覆盖；遮盖；包含；报道；走完（路程）；n. 封面；盖子",
+    "collocations": [
+      "cover the news 报道新闻",
+      "cover the cost 支付费用",
+      "be covered with 被…覆盖"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "desert": {
+    "word": "desert",
+    "phonetic": "/ˈdezət; dɪˈzɜːt/",
+    "pos": "n./v.",
+    "meaning": "n. 沙漠；v. 抛弃；遗弃；背离",
+    "collocations": [
+      "the Sahara Desert 撒哈拉沙漠",
+      "desert one's family 抛弃家人"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "develop": {
+    "word": "develop",
+    "phonetic": "/dɪˈveləp/",
+    "pos": "v.",
+    "meaning": "发展；培养；开发；冲洗（胶片）；患（病）",
+    "collocations": [
+      "develop a habit 培养习惯",
+      "develop the economy 发展经济",
+      "develop a disease 患病"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "digest": {
+    "word": "digest",
+    "phonetic": "/daɪˈdʒest; ˈdaɪdʒest/",
+    "pos": "v./n.",
+    "meaning": "v. 消化；理解；领会；n. 摘要；文摘",
+    "collocations": [
+      "digest food 消化食物",
+      "digest the information 理解信息",
+      "a monthly digest 月刊文摘"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "dismiss": {
+    "word": "dismiss",
+    "phonetic": "/dɪsˈmɪs/",
+    "pos": "v.",
+    "meaning": "解雇；解散；驳回；不予考虑；打发走",
+    "collocations": [
+      "dismiss sb from... 把某人从…解雇",
+      "dismiss the class 下课",
+      "dismiss the idea 打消念头"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "feel": {
+    "word": "feel",
+    "phonetic": "/fiːl/",
+    "pos": "v.",
+    "meaning": "感觉；觉得；摸起来；感受到；认为",
+    "collocations": [
+      "feel like doing sth 想要做某事",
+      "feel free to do sth 尽管做某事",
+      "feel for sb 同情某人"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "figure": {
+    "word": "figure",
+    "phonetic": "/ˈfɪɡə(r)/",
+    "pos": "n./v.",
+    "meaning": "n. 数字；人物；身材；图形；v. 认为；计算；弄明白",
+    "collocations": [
+      "figure out 弄明白",
+      "a key figure 关键人物",
+      "keep one's figure 保持身材"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "fine": {
+    "word": "fine",
+    "phonetic": "/faɪn/",
+    "pos": "adj./n./v.",
+    "meaning": "adj. 好的；健康的；晴朗的；精细的；n. 罚款；v. 罚款",
+    "collocations": [
+      "fine sb for... 因…罚某人的款",
+      "a fine day 晴天",
+      "fine dust 细尘"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "hit": {
+    "word": "hit",
+    "phonetic": "/hɪt/",
+    "pos": "v./n.",
+    "meaning": "v. 打击；碰撞；袭击；达到；n. 轰动一时的人或事物；点击",
+    "collocations": [
+      "hit the target 击中目标",
+      "hit the headlines 登上头条",
+      "a big hit 大获成功的事物"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "hold": {
+    "word": "hold",
+    "phonetic": "/həʊld/",
+    "pos": "v./n.",
+    "meaning": "v. 握住；举行；容纳；持有；保持；n. 握住；控制",
+    "collocations": [
+      "hold a meeting 举行会议",
+      "hold on 等一下；坚持",
+      "hold back 阻止；隐瞒"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "leave": {
+    "word": "leave",
+    "phonetic": "/liːv/",
+    "pos": "v./n.",
+    "meaning": "v. 离开；留下；使处于某种状态；n. 假期；许可",
+    "collocations": [
+      "leave for 前往",
+      "leave sth behind 留下某物",
+      "on leave 休假"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "match": {
+    "word": "match",
+    "phonetic": "/mætʃ/",
+    "pos": "n./v.",
+    "meaning": "n. 比赛；火柴；相配的人或物；v. 匹配；相称",
+    "collocations": [
+      "match A with B 把A与B搭配",
+      "a football match 足球比赛",
+      "a box of matches 一盒火柴"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mean": {
+    "word": "mean",
+    "phonetic": "/miːn/",
+    "pos": "v./adj.",
+    "meaning": "v. 意思是；意味着；打算；adj. 吝啬的；刻薄的；平均的",
+    "collocations": [
+      "mean to do sth 打算做某事",
+      "mean doing sth 意味着做某事",
+      "be mean to sb 对某人刻薄"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "note": {
+    "word": "note",
+    "phonetic": "/nəʊt/",
+    "pos": "n./v.",
+    "meaning": "n. 笔记；便条；音符；纸币；v. 注意；记下",
+    "collocations": [
+      "take notes 记笔记",
+      "note that... 注意到…",
+      "a ten-pound note 一张十英镑纸币"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "observe": {
+    "word": "observe",
+    "phonetic": "/əbˈzɜːv/",
+    "pos": "v.",
+    "meaning": "观察；注意到；遵守；庆祝",
+    "collocations": [
+      "observe sb do sth 观察某人做某事",
+      "observe the law 遵守法律",
+      "observe the Spring Festival 庆祝春节"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "present": {
+    "word": "present",
+    "phonetic": "/ˈpreznt; prɪˈzent/",
+    "pos": "adj./n./v.",
+    "meaning": "adj. 出席的；现在的；n. 礼物；现在；v. 呈现；赠送；颁发；介绍",
+    "collocations": [
+      "be present at 出席",
+      "at present 目前",
+      "present sth to sb 把某物赠给某人"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "promise": {
+    "word": "promise",
+    "phonetic": "/ˈprɒmɪs/",
+    "pos": "v./n.",
+    "meaning": "v. 承诺；答应；预示；n. 承诺；希望；迹象",
+    "collocations": [
+      "promise to do sth 承诺做某事",
+      "keep one's promise 遵守诺言",
+      "show great promise 显示出很大潜力"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "reach": {
+    "word": "reach",
+    "phonetic": "/riːtʃ/",
+    "pos": "v./n.",
+    "meaning": "v. 到达；达到；伸手够到；联系；n. 范围；能力所及",
+    "collocations": [
+      "reach out to sb 联系某人",
+      "out of reach 够不着",
+      "reach an agreement 达成协议"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "reflect": {
+    "word": "reflect",
+    "phonetic": "/rɪˈflekt/",
+    "pos": "v.",
+    "meaning": "反射；反映；反思；深思",
+    "collocations": [
+      "reflect on 反思",
+      "be reflected in 反映在…中",
+      "reflect light 反射光"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "rest": {
+    "word": "rest",
+    "phonetic": "/rest/",
+    "pos": "n./v.",
+    "meaning": "n. 休息；剩余部分；v. 休息；依靠；放置",
+    "collocations": [
+      "the rest of 其余的",
+      "rest on 依靠",
+      "take a rest 休息一下"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "run": {
+    "word": "run",
+    "phonetic": "/rʌn/",
+    "pos": "v./n.",
+    "meaning": "v. 跑；经营；管理；运行；流淌；n. 跑步；一段时间",
+    "collocations": [
+      "run a company 经营公司",
+      "run out of 用完",
+      "run across 偶然遇到"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "save": {
+    "word": "save",
+    "phonetic": "/seɪv/",
+    "pos": "v./n.",
+    "meaning": "拯救；节省；储蓄；保存；n. 扑救",
+    "collocations": [
+      "save one's life 救某人的命",
+      "save time 节省时间",
+      "save up 存钱"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "serve": {
+    "word": "serve",
+    "phonetic": "/sɜːv/",
+    "pos": "v.",
+    "meaning": "服务；供应；端上；任职；充当",
+    "collocations": [
+      "serve as 充当",
+      "serve the people 为人民服务",
+      "serve food 上菜"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "settle": {
+    "word": "settle",
+    "phonetic": "/ˈsetl/",
+    "pos": "v.",
+    "meaning": "解决；定居；安顿；结账",
+    "collocations": [
+      "settle down 定居；安定下来",
+      "settle a dispute 解决争端",
+      "settle the bill 结账"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "sound": {
+    "word": "sound",
+    "phonetic": "/saʊnd/",
+    "pos": "n./v./adj.",
+    "meaning": "n. 声音；v. 听起来；发出声音；adj. 健康的；合理的；透彻的",
+    "collocations": [
+      "sound like 听起来像",
+      "sound advice 合理的建议",
+      "safe and sound 安然无恙"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "spare": {
+    "word": "spare",
+    "phonetic": "/speə(r)/",
+    "pos": "adj./v.",
+    "meaning": "adj. 空闲的；备用的；v. 抽出（时间）；饶恕；使免于",
+    "collocations": [
+      "spare time 空闲时间",
+      "spare no effort 不遗余力",
+      "spare sb from... 使某人免于…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "stand": {
+    "word": "stand",
+    "phonetic": "/stænd/",
+    "pos": "v./n.",
+    "meaning": "v. 站立；起立；忍受；经受；n. 看台；摊位；立场",
+    "collocations": [
+      "stand for 代表；支持",
+      "can't stand doing sth 无法忍受做某事",
+      "stand up 起立"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "strike": {
+    "word": "strike",
+    "phonetic": "/straɪk/",
+    "pos": "v./n.",
+    "meaning": "v. 打；击；罢工；突然想到；打动；n. 罢工；袭击",
+    "collocations": [
+      "strike sb as... 给某人…的印象",
+      "go on strike 举行罢工",
+      "It struck me that... 我突然想到…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "subject": {
+    "word": "subject",
+    "phonetic": "/ˈsʌbdʒɪkt; səbˈdʒekt/",
+    "pos": "n./adj./v.",
+    "meaning": "n. 科目；主题；实验对象；主语；adj. 易受…影响的；v. 使遭受",
+    "collocations": [
+      "be subject to 易受…影响",
+      "subject sb to sth 使某人遭受某事",
+      "change the subject 转移话题"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "treat": {
+    "word": "treat",
+    "phonetic": "/triːt/",
+    "pos": "v./n.",
+    "meaning": "v. 对待；治疗；处理；款待；n. 款待；乐事",
+    "collocations": [
+      "treat sb as... 把某人当作…",
+      "treat a disease 治疗疾病",
+      "a real treat 真正的乐事"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "turn": {
+    "word": "turn",
+    "phonetic": "/tɜːn/",
+    "pos": "v./n.",
+    "meaning": "v. 转动；转变；翻；n. 轮流；转折点；机会",
+    "collocations": [
+      "turn out 结果是",
+      "in turn 依次；反过来",
+      "take turns 轮流"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "value": {
+    "word": "value",
+    "phonetic": "/ˈvæljuː/",
+    "pos": "n./v.",
+    "meaning": "n. 价值；价值观；v. 重视；估价",
+    "collocations": [
+      "of great value 很有价值",
+      "value the friendship 珍视友谊",
+      "value sth at... 对某物估价为…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "work": {
+    "word": "work",
+    "phonetic": "/wɜːk/",
+    "pos": "v./n.",
+    "meaning": "v. 工作；运转；起作用；n. 工作；作品；工厂",
+    "collocations": [
+      "work out 解决；锻炼；计算出",
+      "work as 担任",
+      "a work of art 艺术作品"
+    ],
+    "isFamiliarWordNewMeaning": true
+  }
+}

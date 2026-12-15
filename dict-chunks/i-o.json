@@ -1,0 +1,2654 @@
+{
+  "i": {
+    "word": "i",
+    "phonetic": "/aɪ/",
+    "pos": "pron.",
+    "meaning": "我（第一人称单数主格，句中通常大写为 I）",
+    "collocations": [
+      "I think so 我也这么认为",
+      "I'm afraid... 恐怕…",
+      "I would rather... 我宁愿…"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "idea": {
+    "word": "idea",
+    "phonetic": "/aɪˈdɪə/",
+    "pos": "n.",
+    "meaning": "主意；想法；概念；理解；了解",
+    "collocations": [
+      "have no idea 不知道",
+      "a good idea 好主意",
+      "the idea of... …的想法"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "identify": {
+    "word": "identify",
+    "phonetic": "/aɪˈdentɪfaɪ/",
+    "pos": "v.",
+    "meaning": "识别；认出；确认；鉴定；认同；与…产生共鸣",
+    "collocations": [
+      "identify the problem 找出问题",
+      "identify with sb 认同某人；与某人产生共鸣",
+      "be identified as... 被确认为…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "if": {
+    "word": "if",
+    "phonetic": "/ɪf/",
+    "pos": "conj.",
+    "meaning": "如果；假如；是否；即使；每当",
+    "collocations": [
+      "if only 要是…就好了",
+      "if so 如果是这样",
+      "even if 即使"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "ignore": {
+    "word": "ignore",
+    "phonetic": "/ɪɡˈnɔː(r)/",
+    "pos": "v.",
+    "meaning": "忽视；不理睬；对…不予理会",
+    "collocations": [
+      "ignore the warning 忽视警告",
+      "ignore sb 不理睬某人",
+      "ignore the fact 无视事实"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "ill": {
+    "word": "ill",
+    "phonetic": "/ɪl/",
+    "pos": "adj./adv.",
+    "meaning": "adj. 有病的；坏的；恶意的；adv. 坏地；不利地",
+    "collocations": [
+      "fall ill 生病",
+      "speak ill of sb 说某人的坏话",
+      "ill health 健康不佳"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "illness": {
+    "word": "illness",
+    "phonetic": "/ˈɪlnəs/",
+    "pos": "n.",
+    "meaning": "疾病；病；患病状态",
+    "collocations": [
+      "suffer from a serious illness 患重病",
+      "mental illness 精神疾病",
+      "recover from an illness 病愈"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "imagine": {
+    "word": "imagine",
+    "phonetic": "/ɪˈmædʒɪn/",
+    "pos": "v.",
+    "meaning": "想象；设想；猜想；料想",
+    "collocations": [
+      "imagine doing sth 想象做某事",
+      "just imagine 试想一下",
+      "imagine that... 设想…"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "immediate": {
+    "word": "immediate",
+    "phonetic": "/ɪˈmiːdiət/",
+    "pos": "adj.",
+    "meaning": "立即的；即刻的；直接的；最接近的；目前的",
+    "collocations": [
+      "immediate action 立即行动",
+      "in the immediate future 在不久的将来",
+      "immediate family 直系亲属"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "impact": {
+    "word": "impact",
+    "phonetic": "/ˈɪmpækt/",
+    "pos": "n./v.",
+    "meaning": "n. 影响；冲击；撞击；v. 影响；冲击；撞击",
+    "collocations": [
+      "have an impact on 对…有影响",
+      "the impact of... …的影响",
+      "impact on 影响"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "importance": {
+    "word": "importance",
+    "phonetic": "/ɪmˈpɔːtns/",
+    "pos": "n.",
+    "meaning": "重要性；重要；重大",
+    "collocations": [
+      "of great importance 非常重要",
+      "attach importance to 重视",
+      "the importance of... …的重要性"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "important": {
+    "word": "important",
+    "phonetic": "/ɪmˈpɔːtnt/",
+    "pos": "adj.",
+    "meaning": "重要的；重大的；有权势的",
+    "collocations": [
+      "It is important to do sth 做某事很重要",
+      "play an important role 起重要作用",
+      "an important decision 重要决定"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "impossible": {
+    "word": "impossible",
+    "phonetic": "/ɪmˈpɒsəbl/",
+    "pos": "adj.",
+    "meaning": "不可能的；办不到的；难以忍受的",
+    "collocations": [
+      "nothing is impossible 没有什么不可能",
+      "It is impossible to do sth 不可能做某事",
+      "an impossible task 办不到的任务"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "improve": {
+    "word": "improve",
+    "phonetic": "/ɪmˈpruːv/",
+    "pos": "v.",
+    "meaning": "改善；提高；改进；好转",
+    "collocations": [
+      "improve one's English 提高英语水平",
+      "improve the environment 改善环境",
+      "improve on 对…加以改进"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "in": {
+    "word": "in",
+    "phonetic": "/ɪn/",
+    "pos": "prep./adv./adj.",
+    "meaning": "prep. 在…里面；在…期间；在…方面；用（语言、材料）；adv. 在家；流行；adj. 流行的；时髦的",
+    "collocations": [
+      "in the end 最后",
+      "in time 及时",
+      "be in 在家；流行"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "include": {
+    "word": "include",
+    "phonetic": "/ɪnˈkluːd/",
+    "pos": "v.",
+    "meaning": "包括；包含；使成为…的一部分",
+    "collocations": [
+      "include sb in... 把某人列入…",
+      "including prep. 包括",
+      "included adj. 包括在内"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "increase": {
+    "word": "increase",
+    "phonetic": "/ɪnˈkriːs; ˈɪŋkriːs/",
+    "pos": "v./n.",
+    "meaning": "v. 增加；提高；增长；n. 增加；增长；提高",
+    "collocations": [
+      "increase by 增加了",
+      "increase to 增加到",
+      "on the increase 在增加"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "independent": {
+    "word": "independent",
+    "phonetic": "/ˌɪndɪˈpendənt/",
+    "pos": "adj.",
+    "meaning": "独立的；自主的；不受约束的；有主见的",
+    "collocations": [
+      "be independent of 独立于…；不依赖…",
+      "independent thinking 独立思考",
+      "an independent country 独立国家"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "indicate": {
+    "word": "indicate",
+    "phonetic": "/ˈɪndɪkeɪt/",
+    "pos": "v.",
+    "meaning": "表明；显示；指示；指出",
+    "collocations": [
+      "indicate that... 表明…",
+      "indicate one's intention 表明意图",
+      "as indicated above 如上所示"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "industry": {
+    "word": "industry",
+    "phonetic": "/ˈɪndəstri/",
+    "pos": "n.",
+    "meaning": "工业；行业；产业；勤奋；勤勉",
+    "collocations": [
+      "the car industry 汽车工业",
+      "service industry 服务业",
+      "a man of industry 勤勉的人"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "influence": {
+    "word": "influence",
+    "phonetic": "/ˈɪnfluəns/",
+    "pos": "n./v.",
+    "meaning": "n. 影响；影响力；势力；v. 影响；左右",
+    "collocations": [
+      "have an influence on 对…有影响",
+      "under the influence of 在…影响下",
+      "influence sb to do sth 影响某人做某事"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "inform": {
+    "word": "inform",
+    "phonetic": "/ɪnˈfɔːm/",
+    "pos": "v.",
+    "meaning": "通知；告知；报告；了解",
+    "collocations": [
+      "inform sb of sth 通知某人某事",
+      "keep sb informed 随时告知某人",
+      "be well informed 消息灵通"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "information": {
+    "word": "information",
+    "phonetic": "/ˌɪnfəˈmeɪʃn/",
+    "pos": "n.",
+    "meaning": "信息；消息；资料；情报",
+    "collocations": [
+      "a piece of information 一条信息",
+      "information technology 信息技术",
+      "for your information 供你参考"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "instead": {
+    "word": "instead",
+    "phonetic": "/ɪnˈsted/",
+    "pos": "adv.",
+    "meaning": "代替；反而；却",
+    "collocations": [
+      "instead of 代替；而不是",
+      "instead of doing sth 而不是做某事",
+      "go there instead 改去那里"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "interest": {
+    "word": "interest",
+    "phonetic": "/ˈɪntrəst/",
+    "pos": "n./v.",
+    "meaning": "n. 兴趣；利益；利息；股份；v. 使感兴趣",
+    "collocations": [
+      "be interested in 对…感兴趣",
+      "in the interest of 为了…的利益",
+      "interest rate 利率"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "interesting": {
+    "word": "interesting",
+    "phonetic": "/ˈɪntrəstɪŋ/",
+    "pos": "adj.",
+    "meaning": "有趣的；引人入胜的；有意思的",
+    "collocations": [
+      "an interesting story 有趣的故事",
+      "It is interesting to do sth 做某事很有趣",
+      "find sth interesting 觉得某物有趣"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "international": {
+    "word": "international",
+    "phonetic": "/ˌɪntəˈnæʃnəl/",
+    "pos": "adj.",
+    "meaning": "国际的；世界的",
+    "collocations": [
+      "international trade 国际贸易",
+      "an international conference 国际会议",
+      "international cooperation 国际合作"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "interview": {
+    "word": "interview",
+    "phonetic": "/ˈɪntəvjuː/",
+    "pos": "n./v.",
+    "meaning": "n. 面试；采访；会见；v. 面试；采访",
+    "collocations": [
+      "a job interview 求职面试",
+      "interview sb 采访某人",
+      "give an interview 接受采访"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "into": {
+    "word": "into",
+    "phonetic": "/ˈɪntuː; ˈɪntə/",
+    "pos": "prep.",
+    "meaning": "进入；到…里；变成；成为；朝向；撞上",
+    "collocations": [
+      "run into 撞上；偶遇",
+      "turn into 变成",
+      "divide into 分成"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "introduce": {
+    "word": "introduce",
+    "phonetic": "/ˌɪntrəˈdjuːs/",
+    "pos": "v.",
+    "meaning": "介绍；引进；推行；提出",
+    "collocations": [
+      "introduce sb to sb 把某人介绍给某人",
+      "introduce a new law 推行新法律",
+      "introduce sth into... 把…引入…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "invite": {
+    "word": "invite",
+    "phonetic": "/ɪnˈvaɪt/",
+    "pos": "v.",
+    "meaning": "邀请；招待；招致",
+    "collocations": [
+      "invite sb to a party 邀请某人参加聚会",
+      "invite sb to do sth 邀请某人做某事",
+      "invite trouble 招致麻烦"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "involve": {
+    "word": "involve",
+    "phonetic": "/ɪnˈvɒlv/",
+    "pos": "v.",
+    "meaning": "涉及；包含；使参与；牵涉",
+    "collocations": [
+      "be involved in 参与；卷入",
+      "involve doing sth 需要做某事",
+      "get involved 参与"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "it": {
+    "word": "it",
+    "phonetic": "/ɪt/",
+    "pos": "pron.",
+    "meaning": "它；这；那（指代上文事物或情况，也作形式主语、形式宾语）",
+    "collocations": [
+      "It is said that... 据说…",
+      "It takes sb some time to do sth 做某事花费某人一些时间",
+      "make it 成功；做到"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "its": {
+    "word": "its",
+    "phonetic": "/ɪts/",
+    "pos": "pron.",
+    "meaning": "它的（形容词性物主代词）",
+    "collocations": [
+      "its own 它自己的",
+      "on its own 靠它自己",
+      "in its place 在它原来的位置"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "itself": {
+    "word": "itself",
+    "phonetic": "/ɪtˈself/",
+    "pos": "pron.",
+    "meaning": "它自己；它本身",
+    "collocations": [
+      "by itself 独自；自动地",
+      "in itself 本身；本质上",
+      "of itself 自行"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "job": {
+    "word": "job",
+    "phonetic": "/dʒɒb/",
+    "pos": "n.",
+    "meaning": "工作；职业；职位；职责；任务",
+    "collocations": [
+      "a part-time job 兼职工作",
+      "do a good job 干得好",
+      "out of a job 失业"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "join": {
+    "word": "join",
+    "phonetic": "/dʒɔɪn/",
+    "pos": "v.",
+    "meaning": "参加；加入；连接；会合；与…一起",
+    "collocations": [
+      "join in 参加（活动）",
+      "join the army 参军",
+      "join A to B 把A与B连接起来"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "joke": {
+    "word": "joke",
+    "phonetic": "/dʒəʊk/",
+    "pos": "n./v.",
+    "meaning": "n. 笑话；玩笑；v. 开玩笑",
+    "collocations": [
+      "play a joke on sb 开某人的玩笑",
+      "make a joke about 拿…开玩笑",
+      "tell a joke 讲笑话"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "journey": {
+    "word": "journey",
+    "phonetic": "/ˈdʒɜːni/",
+    "pos": "n./v.",
+    "meaning": "n. 旅行；旅程；历程；v. 旅行",
+    "collocations": [
+      "make a journey 旅行",
+      "a long journey 长途旅行",
+      "on the journey 在旅途中"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "judge": {
+    "word": "judge",
+    "phonetic": "/dʒʌdʒ/",
+    "pos": "n./v.",
+    "meaning": "n. 法官；裁判员；v. 判断；评判；审判；估计",
+    "collocations": [
+      "judge by/from 根据…判断",
+      "Judging from... 从…判断",
+      "as far as I can judge 据我判断"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "just": {
+    "word": "just",
+    "phonetic": "/dʒʌst/",
+    "pos": "adv./adj.",
+    "meaning": "adv. 刚才；恰好；仅仅；只是；adj. 公正的；正义的；合理的",
+    "collocations": [
+      "just now 刚才",
+      "just as 正如；正当…时",
+      "just in case 以防万一"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "keen": {
+    "word": "keen",
+    "phonetic": "/kiːn/",
+    "pos": "adj.",
+    "meaning": "热心的；渴望的；敏锐的；强烈的；锋利的",
+    "collocations": [
+      "be keen on 喜爱；热衷于",
+      "be keen to do sth 渴望做某事",
+      "a keen sense of smell 敏锐的嗅觉"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "keep": {
+    "word": "keep",
+    "phonetic": "/kiːp/",
+    "pos": "v.",
+    "meaning": "保持；保存；保留；遵守；饲养；经营；记账",
+    "collocations": [
+      "keep on doing sth 继续做某事",
+      "keep one's word 守信",
+      "keep a diary 记日记"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "key": {
+    "word": "key",
+    "phonetic": "/kiː/",
+    "pos": "n./adj.",
+    "meaning": "n. 钥匙；答案；关键；按键；adj. 关键的；主要的",
+    "collocations": [
+      "the key to... …的关键；…的答案",
+      "key words 关键词",
+      "a key figure 关键人物"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "kick": {
+    "word": "kick",
+    "phonetic": "/kɪk/",
+    "pos": "v./n.",
+    "meaning": "v. 踢；蹬；戒除；n. 踢；乐趣；刺激",
+    "collocations": [
+      "kick the ball 踢球",
+      "kick off 开始；开球",
+      "kick the habit 戒掉习惯"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "kill": {
+    "word": "kill",
+    "phonetic": "/kɪl/",
+    "pos": "v.",
+    "meaning": "杀死；致死；消磨（时间）；扼杀",
+    "collocations": [
+      "kill time 消磨时间",
+      "kill two birds with one stone 一石二鸟",
+      "be killed in an accident 在事故中丧生"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "kind": {
+    "word": "kind",
+    "phonetic": "/kaɪnd/",
+    "pos": "n./adj.",
+    "meaning": "n. 种类；adj. 友好的；和蔼的；体贴的",
+    "collocations": [
+      "a kind of 一种",
+      "kind of 有点儿；稍微",
+      "be kind to sb 对某人友好"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "king": {
+    "word": "king",
+    "phonetic": "/kɪŋ/",
+    "pos": "n.",
+    "meaning": "国王；君主；大王",
+    "collocations": [
+      "the king of... …之王",
+      "king and queen 国王和王后",
+      "the King of Pop 流行音乐之王"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "kitchen": {
+    "word": "kitchen",
+    "phonetic": "/ˈkɪtʃɪn/",
+    "pos": "n.",
+    "meaning": "厨房",
+    "collocations": [
+      "in the kitchen 在厨房里",
+      "kitchen table 餐桌",
+      "kitchen garden 菜园"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "knock": {
+    "word": "knock",
+    "phonetic": "/nɒk/",
+    "pos": "v./n.",
+    "meaning": "v. 敲；击；碰撞；n. 敲门声；撞击",
+    "collocations": [
+      "knock at/on the door 敲门",
+      "knock into sb 撞上某人",
+      "knock down 撞倒；拆除"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "know": {
+    "word": "know",
+    "phonetic": "/nəʊ/",
+    "pos": "v.",
+    "meaning": "知道；了解；认识；懂得；认出",
+    "collocations": [
+      "be known as 作为…而闻名",
+      "be known for 因…而闻名",
+      "as far as I know 据我所知"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "knowledge": {
+    "word": "knowledge",
+    "phonetic": "/ˈnɒlɪdʒ/",
+    "pos": "n.",
+    "meaning": "知识；学问；了解；认识",
+    "collocations": [
+      "have a good knowledge of 精通…",
+      "to my knowledge 据我所知",
+      "general knowledge 常识"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "lack": {
+    "word": "lack",
+    "phonetic": "/læk/",
+    "pos": "v./n.",
+    "meaning": "v. 缺乏；缺少；n. 缺乏；短缺",
+    "collocations": [
+      "lack of 缺乏",
+      "for lack of 因缺乏",
+      "lack confidence 缺乏信心"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "land": {
+    "word": "land",
+    "phonetic": "/lænd/",
+    "pos": "n./v.",
+    "meaning": "n. 陆地；土地；国家；v. 着陆；降落；登陆；使陷入",
+    "collocations": [
+      "by land 由陆路",
+      "land on 在…降落",
+      "land a job 找到工作"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "language": {
+    "word": "language",
+    "phonetic": "/ˈlæŋɡwɪdʒ/",
+    "pos": "n.",
+    "meaning": "语言；言语；措辞",
+    "collocations": [
+      "body language 肢体语言",
+      "native language 母语",
+      "foreign language 外语"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "large": {
+    "word": "large",
+    "phonetic": "/lɑːdʒ/",
+    "pos": "adj.",
+    "meaning": "大的；大型的；大量的；广泛的",
+    "collocations": [
+      "a large number of 大量的",
+      "at large 在逃；总体上",
+      "by and large 总的来说"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "last": {
+    "word": "last",
+    "phonetic": "/lɑːst/",
+    "pos": "adj./adv./v.",
+    "meaning": "adj. 最后的；最近的；adv. 最后；最近；v. 持续；延续",
+    "collocations": [
+      "at last 终于",
+      "last but not least 最后但同样重要的是",
+      "last for 持续…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "late": {
+    "word": "late",
+    "phonetic": "/leɪt/",
+    "pos": "adj./adv.",
+    "meaning": "adj. 迟到的；晚的；晚期的；已故的；adv. 迟；晚",
+    "collocations": [
+      "be late for 迟到",
+      "in the late 1990s 在20世纪90年代末",
+      "of late 最近"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "laugh": {
+    "word": "laugh",
+    "phonetic": "/lɑːf/",
+    "pos": "v./n.",
+    "meaning": "v. 笑；发笑；n. 笑；笑声",
+    "collocations": [
+      "laugh at 嘲笑",
+      "burst into laughter 突然大笑",
+      "laugh off 一笑了之"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "launch": {
+    "word": "launch",
+    "phonetic": "/lɔːntʃ/",
+    "pos": "v./n.",
+    "meaning": "v. 发射；发起；推出（产品）；使（船）下水；n. 发射；发起",
+    "collocations": [
+      "launch a satellite 发射卫星",
+      "launch a campaign 发起运动",
+      "launch a new product 推出新产品"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "law": {
+    "word": "law",
+    "phonetic": "/lɔː/",
+    "pos": "n.",
+    "meaning": "法律；法规；法学；定律；规律",
+    "collocations": [
+      "by law 依法",
+      "break the law 违法",
+      "the law of nature 自然规律"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "lay": {
+    "word": "lay",
+    "phonetic": "/leɪ/",
+    "pos": "v.",
+    "meaning": "放置；铺；产（卵）；下（蛋）；提出；奠定；设置",
+    "collocations": [
+      "lay the table 摆餐具",
+      "lay eggs 下蛋",
+      "lay the foundation for 为…奠定基础"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "lead": {
+    "word": "lead",
+    "phonetic": "/liːd/",
+    "pos": "v./n.",
+    "meaning": "v. 领导；带领；通向；导致；过（某种生活）；n. 领先地位；榜样；线索",
+    "collocations": [
+      "lead to 导致；通向",
+      "lead a happy life 过着幸福的生活",
+      "lead sb to do sth 带领/促使某人做某事"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "leader": {
+    "word": "leader",
+    "phonetic": "/ˈliːdə(r)/",
+    "pos": "n.",
+    "meaning": "领导者；领袖；领先者",
+    "collocations": [
+      "a team leader 队长",
+      "the leader of... …的领袖",
+      "market leader 市场领先者"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "leaf": {
+    "word": "leaf",
+    "phonetic": "/liːf/",
+    "pos": "n./v.",
+    "meaning": "n. 叶子；树叶；（书刊的）一页；v. 翻阅；快速翻看",
+    "collocations": [
+      "leaf through 翻阅",
+      "turn over a new leaf 改过自新",
+      "fallen leaves 落叶"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "learn": {
+    "word": "learn",
+    "phonetic": "/lɜːn/",
+    "pos": "v.",
+    "meaning": "学习；学会；得知；认识到",
+    "collocations": [
+      "learn from 向…学习",
+      "learn about 了解",
+      "learn by heart 背熟"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "least": {
+    "word": "least",
+    "phonetic": "/liːst/",
+    "pos": "adj./adv./pron.",
+    "meaning": "adj. 最少的；最小的；adv. 最少；最小；pron. 最少；最小",
+    "collocations": [
+      "at least 至少",
+      "not in the least 一点也不",
+      "last but not least 最后但同样重要的是"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "leg": {
+    "word": "leg",
+    "phonetic": "/leɡ/",
+    "pos": "n.",
+    "meaning": "腿；腿部；支柱",
+    "collocations": [
+      "break one's leg 摔断腿",
+      "leg of the table 桌腿",
+      "stretch one's legs 活动活动腿脚"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "lend": {
+    "word": "lend",
+    "phonetic": "/lend/",
+    "pos": "v.",
+    "meaning": "借出；借给；提供；增添",
+    "collocations": [
+      "lend sb sth 把某物借给某人",
+      "lend a hand 帮忙",
+      "lend an ear 倾听"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "lesson": {
+    "word": "lesson",
+    "phonetic": "/ˈlesn/",
+    "pos": "n.",
+    "meaning": "课；一节课；教训；经验",
+    "collocations": [
+      "have a lesson 上课",
+      "learn a lesson 吸取教训",
+      "teach sb a lesson 给某人一个教训"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "let": {
+    "word": "let",
+    "phonetic": "/let/",
+    "pos": "v.",
+    "meaning": "让；允许；出租；假设；使",
+    "collocations": [
+      "let sb do sth 让某人做某事",
+      "let alone 更不用说",
+      "let out 发出；泄露；出租"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "letter": {
+    "word": "letter",
+    "phonetic": "/ˈletə(r)/",
+    "pos": "n.",
+    "meaning": "信；信件；字母",
+    "collocations": [
+      "write a letter 写信",
+      "a capital letter 大写字母",
+      "to the letter 严格按照字面"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "level": {
+    "word": "level",
+    "phonetic": "/ˈlevl/",
+    "pos": "n./adj.",
+    "meaning": "n. 水平；级别；标准；层次；adj. 平的；水平的；平稳的",
+    "collocations": [
+      "at a high level 在高水平上",
+      "level off 趋于平稳",
+      "sea level 海平面"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "library": {
+    "word": "library",
+    "phonetic": "/ˈlaɪbrəri/",
+    "pos": "n.",
+    "meaning": "图书馆；藏书室；书库",
+    "collocations": [
+      "school library 学校图书馆",
+      "borrow books from the library 从图书馆借书",
+      "a library card 借书证"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "lie": {
+    "word": "lie",
+    "phonetic": "/laɪ/",
+    "pos": "v./n.",
+    "meaning": "v. 躺；位于；存在；撒谎；n. 谎言",
+    "collocations": [
+      "lie in 在于；位于",
+      "lie down 躺下",
+      "tell a lie 说谎"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "life": {
+    "word": "life",
+    "phonetic": "/laɪf/",
+    "pos": "n.",
+    "meaning": "生命；生活；一生；生机；生物",
+    "collocations": [
+      "way of life 生活方式",
+      "come to life 苏醒；变得活跃",
+      "lose one's life 丧生"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "light": {
+    "word": "light",
+    "phonetic": "/laɪt/",
+    "pos": "n./v./adj.",
+    "meaning": "n. 光；光线；灯；v. 点燃；照亮；adj. 明亮的；轻的；浅色的；轻松的",
+    "collocations": [
+      "light up 照亮；使容光焕发",
+      "in the light of 根据；鉴于",
+      "light music 轻音乐"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "like": {
+    "word": "like",
+    "phonetic": "/laɪk/",
+    "pos": "v./prep./n.",
+    "meaning": "v. 喜欢；喜爱；prep. 像；如同；n. 爱好；类似的人或物",
+    "collocations": [
+      "look like 看起来像",
+      "would like to do sth 想要做某事",
+      "feel like doing sth 想要做某事"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "likely": {
+    "word": "likely",
+    "phonetic": "/ˈlaɪkli/",
+    "pos": "adj./adv.",
+    "meaning": "adj. 可能的；有希望的；adv. 可能；大概",
+    "collocations": [
+      "be likely to do sth 可能做某事",
+      "It is likely that... 很可能…",
+      "most likely 很可能"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "limit": {
+    "word": "limit",
+    "phonetic": "/ˈlɪmɪt/",
+    "pos": "n./v.",
+    "meaning": "n. 限制；限度；界限；v. 限制；限定",
+    "collocations": [
+      "limit... to... 把…限制在…",
+      "within limits 在一定范围内",
+      "there is no limit to... …是无限的"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "line": {
+    "word": "line",
+    "phonetic": "/laɪn/",
+    "pos": "n./v.",
+    "meaning": "n. 线；线条；排；队伍；台词；路线；v. 沿…排列；排队",
+    "collocations": [
+      "in line with 与…一致",
+      "on line 在线；排队",
+      "line up 排队"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "link": {
+    "word": "link",
+    "phonetic": "/lɪŋk/",
+    "pos": "v./n.",
+    "meaning": "v. 连接；联系；n. 联系；纽带；链接",
+    "collocations": [
+      "link A to B 把A与B连接起来",
+      "a link between... …之间的联系",
+      "link up 连接；汇合"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "list": {
+    "word": "list",
+    "phonetic": "/lɪst/",
+    "pos": "n./v.",
+    "meaning": "n. 名单；清单；目录；v. 列出；列举",
+    "collocations": [
+      "make a list of 列出…的清单",
+      "on the list 在名单上",
+      "list the reasons 列举理由"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "listen": {
+    "word": "listen",
+    "phonetic": "/ˈlɪsn/",
+    "pos": "v.",
+    "meaning": "听；倾听；听从",
+    "collocations": [
+      "listen to 听",
+      "listen to sb 听某人的话",
+      "listen for 留神听"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "little": {
+    "word": "little",
+    "phonetic": "/ˈlɪtl/",
+    "pos": "adj./adv./pron.",
+    "meaning": "adj. 小的；少的；年幼的；adv. 很少；pron. 少量",
+    "collocations": [
+      "a little 一点儿",
+      "little by little 逐渐地",
+      "not a little 非常"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "live": {
+    "word": "live",
+    "phonetic": "/lɪv; laɪv/",
+    "pos": "v./adj.",
+    "meaning": "v. 居住；生活；活着；adj. 活的；现场直播的；实况的",
+    "collocations": [
+      "live on 以…为食；靠…生活",
+      "live up to 不辜负；达到",
+      "live a... life 过着…的生活"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "long": {
+    "word": "long",
+    "phonetic": "/lɒŋ/",
+    "pos": "adj./adv./v.",
+    "meaning": "adj. 长的；长久的；adv. 长久地；v. 渴望",
+    "collocations": [
+      "long for 渴望",
+      "as long as 只要",
+      "no longer 不再"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "look": {
+    "word": "look",
+    "phonetic": "/lʊk/",
+    "pos": "v./n.",
+    "meaning": "v. 看；看起来；寻找；n. 看；表情；外表",
+    "collocations": [
+      "look after 照顾",
+      "look forward to 期待",
+      "look into 调查"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "lose": {
+    "word": "lose",
+    "phonetic": "/luːz/",
+    "pos": "v.",
+    "meaning": "失去；丢失；输掉；迷路；损耗；错过",
+    "collocations": [
+      "lose heart 灰心",
+      "lose weight 减肥",
+      "lose one's way 迷路"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "loss": {
+    "word": "loss",
+    "phonetic": "/lɒs/",
+    "pos": "n.",
+    "meaning": "损失；丧失；亏损；失败",
+    "collocations": [
+      "at a loss 不知所措",
+      "make up for the loss 弥补损失",
+      "weight loss 减肥"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "lot": {
+    "word": "lot",
+    "phonetic": "/lɒt/",
+    "pos": "n./adv.",
+    "meaning": "n. 许多；大量；一块地；adv. 很；非常",
+    "collocations": [
+      "a lot of 许多",
+      "lots of 许多",
+      "a parking lot 停车场"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "love": {
+    "word": "love",
+    "phonetic": "/lʌv/",
+    "pos": "n./v.",
+    "meaning": "n. 爱；热爱；喜爱的事物；v. 爱；喜欢；热爱",
+    "collocations": [
+      "fall in love with 爱上",
+      "love to do sth 喜欢做某事",
+      "with love 怀着爱意"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "low": {
+    "word": "low",
+    "phonetic": "/ləʊ/",
+    "pos": "adj./adv.",
+    "meaning": "adj. 低的；矮的；低落的；低声的；adv. 低地；低声地",
+    "collocations": [
+      "low price 低价",
+      "in low spirits 情绪低落",
+      "low-carbon 低碳的"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "luck": {
+    "word": "luck",
+    "phonetic": "/lʌk/",
+    "pos": "n.",
+    "meaning": "运气；幸运；好运",
+    "collocations": [
+      "good luck 祝好运",
+      "by luck 侥幸",
+      "as luck would have it 碰巧"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "lucky": {
+    "word": "lucky",
+    "phonetic": "/ˈlʌki/",
+    "pos": "adj.",
+    "meaning": "幸运的；侥幸的；带来好运的",
+    "collocations": [
+      "be lucky to do 有幸做",
+      "a lucky dog 幸运儿",
+      "lucky number 幸运数字"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "lunch": {
+    "word": "lunch",
+    "phonetic": "/lʌntʃ/",
+    "pos": "n.",
+    "meaning": "午餐；午饭",
+    "collocations": [
+      "have lunch 吃午饭",
+      "for lunch 作为午餐",
+      "a lunch break 午休时间"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "machine": {
+    "word": "machine",
+    "phonetic": "/məˈʃiːn/",
+    "pos": "n.",
+    "meaning": "机器；机械；机构；机制",
+    "collocations": [
+      "washing machine 洗衣机",
+      "machine learning 机器学习",
+      "by machine 用机器"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "mail": {
+    "word": "mail",
+    "phonetic": "/meɪl/",
+    "pos": "n./v.",
+    "meaning": "n. 邮件；邮政；信件；v. 邮寄；发送",
+    "collocations": [
+      "by mail 通过邮寄",
+      "send mail 寄邮件",
+      "mail a letter 寄信"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "main": {
+    "word": "main",
+    "phonetic": "/meɪn/",
+    "pos": "adj./n.",
+    "meaning": "adj. 主要的；最重要的；n. 主要部分；干线；总管道",
+    "collocations": [
+      "main idea 主旨；大意",
+      "main road 主干道",
+      "in the main 大体上"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "maintain": {
+    "word": "maintain",
+    "phonetic": "/meɪnˈteɪn/",
+    "pos": "v.",
+    "meaning": "维持；保持；维修；保养；坚持认为；主张",
+    "collocations": [
+      "maintain a balance 保持平衡",
+      "maintain that... 坚持认为…",
+      "maintain good health 保持健康"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "major": {
+    "word": "major",
+    "phonetic": "/ˈmeɪdʒə(r)/",
+    "pos": "adj./n./v.",
+    "meaning": "adj. 主要的；重大的；n. 专业；主修课程；v. 主修",
+    "collocations": [
+      "major in 主修",
+      "a major problem 一个重大问题",
+      "play a major role 起重要作用"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "make": {
+    "word": "make",
+    "phonetic": "/meɪk/",
+    "pos": "v./n.",
+    "meaning": "v. 制造；做；使；让；成为；准备；n. 品牌；型号",
+    "collocations": [
+      "make sense 有意义；讲得通",
+      "make sure 确保",
+      "make a difference 有影响"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "man": {
+    "word": "man",
+    "phonetic": "/mæn/",
+    "pos": "n./v.",
+    "meaning": "n. 男人；人；人类；v. 为…配备人员；操纵",
+    "collocations": [
+      "a young man 一个年轻人",
+      "man-made 人造的",
+      "the origins of man 人类的起源"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "manage": {
+    "word": "manage",
+    "phonetic": "/ˈmænɪdʒ/",
+    "pos": "v.",
+    "meaning": "管理；经营；设法做到；应付",
+    "collocations": [
+      "manage to do sth 设法做成某事",
+      "manage a company 管理公司",
+      "manage without 在没有…的情况下应付"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "many": {
+    "word": "many",
+    "phonetic": "/ˈmeni/",
+    "pos": "adj./pron.",
+    "meaning": "adj. 许多的；大量的；pron. 许多人；许多",
+    "collocations": [
+      "a good many 很多",
+      "many a 许多（接单数）",
+      "many times 多次"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "map": {
+    "word": "map",
+    "phonetic": "/mæp/",
+    "pos": "n./v.",
+    "meaning": "n. 地图；图；v. 绘制地图；映射；规划",
+    "collocations": [
+      "on the map 在地图上",
+      "map out 规划；制定",
+      "a map of China 中国地图"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mark": {
+    "word": "mark",
+    "phonetic": "/mɑːk/",
+    "pos": "n./v.",
+    "meaning": "n. 记号；标记；分数；痕迹；v. 标记；打分；表明；纪念",
+    "collocations": [
+      "full marks 满分",
+      "mark the beginning of 标志着…的开始",
+      "leave a mark 留下痕迹"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "market": {
+    "word": "market",
+    "phonetic": "/ˈmɑːkɪt/",
+    "pos": "n./v.",
+    "meaning": "n. 市场；集市；行情；v. 推销；营销",
+    "collocations": [
+      "on the market 在市场上出售",
+      "market research 市场调查",
+      "a market economy 市场经济"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "material": {
+    "word": "material",
+    "phonetic": "/məˈtɪəriəl/",
+    "pos": "n./adj.",
+    "meaning": "n. 材料；原料；素材；布料；adj. 物质的；具体的；重要的",
+    "collocations": [
+      "raw materials 原材料",
+      "teaching materials 教学材料",
+      "material possessions 物质财富"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "matter": {
+    "word": "matter",
+    "phonetic": "/ˈmætə(r)/",
+    "pos": "n./v.",
+    "meaning": "n. 事情；问题；物质；v. 要紧；有关系",
+    "collocations": [
+      "It doesn't matter. 没关系",
+      "as a matter of fact 事实上",
+      "no matter 无论"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "may": {
+    "word": "may",
+    "phonetic": "/meɪ/",
+    "pos": "modal v.",
+    "meaning": "可能；也许；可以；祝愿",
+    "collocations": [
+      "may well 很可能",
+      "may as well 不妨",
+      "May you succeed! 祝你成功！"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "me": {
+    "word": "me",
+    "phonetic": "/miː/",
+    "pos": "pron.",
+    "meaning": "我（宾格）",
+    "collocations": [
+      "excuse me 打扰一下",
+      "let me see 让我想想",
+      "between you and me 你我之间"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "meaning": {
+    "word": "meaning",
+    "phonetic": "/ˈmiːnɪŋ/",
+    "pos": "n./adj.",
+    "meaning": "n. 意思；含义；意义；价值；adj. 意味深长的",
+    "collocations": [
+      "the meaning of... …的意思",
+      "meaningful 有意义的",
+      "a look full of meaning 意味深长的表情"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "measure": {
+    "word": "measure",
+    "phonetic": "/ˈmeʒə(r)/",
+    "pos": "v./n.",
+    "meaning": "v. 测量；衡量；估量；n. 措施；办法；尺寸；量度",
+    "collocations": [
+      "take measures to do sth 采取措施做某事",
+      "measure... by... 以…衡量…",
+      "beyond measure 无可估量"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "meat": {
+    "word": "meat",
+    "phonetic": "/miːt/",
+    "pos": "n.",
+    "meaning": "肉；肉类",
+    "collocations": [
+      "eat meat 吃肉",
+      "meat and vegetables 肉和蔬菜",
+      "a piece of meat 一块肉"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "medical": {
+    "word": "medical",
+    "phonetic": "/ˈmedɪkl/",
+    "pos": "adj./n.",
+    "meaning": "adj. 医学的；医疗的；内科的；n. 体格检查",
+    "collocations": [
+      "medical care 医疗护理",
+      "medical research 医学研究",
+      "a medical examination 体检"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "medicine": {
+    "word": "medicine",
+    "phonetic": "/ˈmedsn/",
+    "pos": "n.",
+    "meaning": "药；药物；医学；医术",
+    "collocations": [
+      "take medicine 吃药",
+      "study medicine 学医",
+      "traditional Chinese medicine 中医/中药"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "meet": {
+    "word": "meet",
+    "phonetic": "/miːt/",
+    "pos": "v./n.",
+    "meaning": "v. 遇见；见面；满足；迎接；n. 运动会",
+    "collocations": [
+      "meet the needs of 满足…的需求",
+      "meet with 遭遇；与…会面",
+      "a sports meet 运动会"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "member": {
+    "word": "member",
+    "phonetic": "/ˈmembə(r)/",
+    "pos": "n.",
+    "meaning": "成员；会员；组成部分",
+    "collocations": [
+      "a member of... …的一员",
+      "team member 队员",
+      "family member 家庭成员"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "memory": {
+    "word": "memory",
+    "phonetic": "/ˈmeməri/",
+    "pos": "n.",
+    "meaning": "记忆；记忆力；回忆；纪念；内存",
+    "collocations": [
+      "in memory of 为了纪念",
+      "from memory 凭记忆",
+      "have a good memory 记性好"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "message": {
+    "word": "message",
+    "phonetic": "/ˈmesɪdʒ/",
+    "pos": "n./v.",
+    "meaning": "n. 信息；消息；留言；寓意；v. 给…发消息",
+    "collocations": [
+      "leave a message 留言",
+      "take a message 捎个口信",
+      "get the message 明白意思"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "method": {
+    "word": "method",
+    "phonetic": "/ˈmeθəd/",
+    "pos": "n.",
+    "meaning": "方法；办法；教学法",
+    "collocations": [
+      "a method of doing sth 做某事的方法",
+      "scientific method 科学方法",
+      "teaching method 教学方法"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "middle": {
+    "word": "middle",
+    "phonetic": "/ˈmɪdl/",
+    "pos": "n./adj.",
+    "meaning": "n. 中间；中部；中期；adj. 中间的；中等的",
+    "collocations": [
+      "in the middle of 在…中间",
+      "middle school 中学",
+      "the middle class 中产阶级"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "might": {
+    "word": "might",
+    "phonetic": "/maɪt/",
+    "pos": "modal v./n.",
+    "meaning": "modal v. 可能；也许（may 的过去式）；n. 力量；威力",
+    "collocations": [
+      "might as well 不妨",
+      "with all one's might 竭尽全力",
+      "might have done 本可能做（而未做）"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mile": {
+    "word": "mile",
+    "phonetic": "/maɪl/",
+    "pos": "n.",
+    "meaning": "英里；很远的距离",
+    "collocations": [
+      "miles away 很远",
+      "a mile long 一英里长",
+      "go the extra mile 加倍努力"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "milk": {
+    "word": "milk",
+    "phonetic": "/mɪlk/",
+    "pos": "n./v.",
+    "meaning": "n. 牛奶；奶；v. 挤奶",
+    "collocations": [
+      "a glass of milk 一杯牛奶",
+      "milk tea 奶茶",
+      "milk the cow 挤牛奶"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "million": {
+    "word": "million",
+    "phonetic": "/ˈmɪljən/",
+    "pos": "num.",
+    "meaning": "百万；无数",
+    "collocations": [
+      "millions of 数以百万计的",
+      "a million dollars 一百万美元",
+      "one in a million 百里挑一"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "mind": {
+    "word": "mind",
+    "phonetic": "/maɪnd/",
+    "pos": "n./v.",
+    "meaning": "n. 头脑；心思；想法；v. 介意；注意；照看",
+    "collocations": [
+      "make up one's mind 下定决心",
+      "keep in mind 记住",
+      "Would you mind...? 你介意…吗？"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "minute": {
+    "word": "minute",
+    "phonetic": "/ˈmɪnɪt/",
+    "pos": "n./adj.",
+    "meaning": "n. 分钟；片刻；时刻；adj. /maɪˈnjuːt/ 微小的；细致的",
+    "collocations": [
+      "in a minute 马上",
+      "wait a minute 等一下",
+      "at the last minute 在最后一刻"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "miss": {
+    "word": "miss",
+    "phonetic": "/mɪs/",
+    "pos": "v./n.",
+    "meaning": "v. 想念；错过；未击中；未赶上；n. 小姐；未击中",
+    "collocations": [
+      "miss doing sth 错过做某事",
+      "miss the train 错过火车",
+      "miss out 错过；遗漏"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mistake": {
+    "word": "mistake",
+    "phonetic": "/mɪˈsteɪk/",
+    "pos": "n./v.",
+    "meaning": "n. 错误；误解；v. 弄错；把…误认为",
+    "collocations": [
+      "make a mistake 犯错误",
+      "by mistake 错误地",
+      "mistake A for B 把A误认为B"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mix": {
+    "word": "mix",
+    "phonetic": "/mɪks/",
+    "pos": "v./n.",
+    "meaning": "v. 混合；融合；交往；n. 混合物；混合",
+    "collocations": [
+      "mix up 混淆；弄乱",
+      "mix with 与…混合/交往",
+      "a mix of... …的混合"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "model": {
+    "word": "model",
+    "phonetic": "/ˈmɒdl/",
+    "pos": "n./v.",
+    "meaning": "n. 模型；模特；模范；型号；v. 模仿；做模特；塑造",
+    "collocations": [
+      "role model 榜样",
+      "model oneself on 以…为榜样",
+      "a model student 模范学生"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "modern": {
+    "word": "modern",
+    "phonetic": "/ˈmɒdn/",
+    "pos": "adj./n.",
+    "meaning": "adj. 现代的；近代的；新式的；n. 现代人",
+    "collocations": [
+      "modern technology 现代技术",
+      "modern society 现代社会",
+      "modern times 现代"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "moment": {
+    "word": "moment",
+    "phonetic": "/ˈməʊmənt/",
+    "pos": "n.",
+    "meaning": "时刻；片刻；瞬间；时机",
+    "collocations": [
+      "at the moment 此刻",
+      "in a moment 立刻",
+      "the moment... 一…就…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "money": {
+    "word": "money",
+    "phonetic": "/ˈmʌni/",
+    "pos": "n.",
+    "meaning": "钱；货币；财富",
+    "collocations": [
+      "make money 赚钱",
+      "save money 存钱",
+      "pocket money 零花钱"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "month": {
+    "word": "month",
+    "phonetic": "/mʌnθ/",
+    "pos": "n.",
+    "meaning": "月；月份；一个月的时间",
+    "collocations": [
+      "last month 上个月",
+      "once a month 每月一次",
+      "month by month 逐月"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "moon": {
+    "word": "moon",
+    "phonetic": "/muːn/",
+    "pos": "n.",
+    "meaning": "月亮；月球；卫星",
+    "collocations": [
+      "the full moon 满月",
+      "moon cake 月饼",
+      "land on the moon 登月"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "more": {
+    "word": "more",
+    "phonetic": "/mɔː(r)/",
+    "pos": "adj./adv./pron.",
+    "meaning": "adj. 更多的；adv. 更；更多地；pron. 更多",
+    "collocations": [
+      "more and more 越来越多",
+      "what's more 而且",
+      "the more..., the more... 越…越…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "morning": {
+    "word": "morning",
+    "phonetic": "/ˈmɔːnɪŋ/",
+    "pos": "n.",
+    "meaning": "早晨；上午",
+    "collocations": [
+      "in the morning 在上午",
+      "Good morning! 早上好！",
+      "from morning till night 从早到晚"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "most": {
+    "word": "most",
+    "phonetic": "/məʊst/",
+    "pos": "adj./adv./pron.",
+    "meaning": "adj. 最多的；大多数的；adv. 最；非常；pron. 大多数；大部分",
+    "collocations": [
+      "at most 至多",
+      "make the most of 充分利用",
+      "what's most important 最重要的是"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mother": {
+    "word": "mother",
+    "phonetic": "/ˈmʌðə(r)/",
+    "pos": "n./v.",
+    "meaning": "n. 母亲；妈妈；v. 像母亲般照顾；养育",
+    "collocations": [
+      "mother tongue 母语",
+      "Mother's Day 母亲节",
+      "mother country 祖国"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mountain": {
+    "word": "mountain",
+    "phonetic": "/ˈmaʊntən/",
+    "pos": "n.",
+    "meaning": "山；山脉；大量",
+    "collocations": [
+      "climb a mountain 爬山",
+      "a mountain of 大量的",
+      "mountain range 山脉"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mouse": {
+    "word": "mouse",
+    "phonetic": "/maʊs/",
+    "pos": "n.",
+    "meaning": "老鼠；鼠标（复数：mice）",
+    "collocations": [
+      "a computer mouse 电脑鼠标",
+      "click the mouse 点击鼠标",
+      "as quiet as a mouse 非常安静"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "mouth": {
+    "word": "mouth",
+    "phonetic": "/maʊθ/",
+    "pos": "n.",
+    "meaning": "嘴；口；河口；入口",
+    "collocations": [
+      "by word of mouth 口头地",
+      "open one's mouth 张嘴",
+      "the mouth of the river 河口"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "move": {
+    "word": "move",
+    "phonetic": "/muːv/",
+    "pos": "v./n.",
+    "meaning": "v. 移动；搬家；感动；行动；n. 行动；举措；移动",
+    "collocations": [
+      "move on 继续前进",
+      "be moved to tears 感动得流泪",
+      "make a move 采取行动"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "movie": {
+    "word": "movie",
+    "phonetic": "/ˈmuːvi/",
+    "pos": "n.",
+    "meaning": "电影；电影院",
+    "collocations": [
+      "see a movie 看电影",
+      "movie star 电影明星",
+      "go to the movies 去看电影"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "much": {
+    "word": "much",
+    "phonetic": "/mʌtʃ/",
+    "pos": "adj./adv./pron.",
+    "meaning": "adj. 许多的；adv. 非常；…得多；pron. 许多",
+    "collocations": [
+      "too much 太多",
+      "as much as 多达",
+      "much to one's surprise 令某人非常惊讶的是"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "music": {
+    "word": "music",
+    "phonetic": "/ˈmjuːzɪk/",
+    "pos": "n.",
+    "meaning": "音乐；乐曲；音乐艺术",
+    "collocations": [
+      "listen to music 听音乐",
+      "pop music 流行音乐",
+      "face the music 承担后果"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "must": {
+    "word": "must",
+    "phonetic": "/mʌst/",
+    "pos": "modal v./n.",
+    "meaning": "modal v. 必须；一定；偏偏；n. 必须做的事；必需品",
+    "collocations": [
+      "must have done 一定做过（表推测）",
+      "must be 一定是",
+      "a must 必备之物"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "my": {
+    "word": "my",
+    "phonetic": "/maɪ/",
+    "pos": "pron.",
+    "meaning": "我的（形容词性物主代词）",
+    "collocations": [
+      "my pleasure 不客气",
+      "in my opinion 在我看来",
+      "my dear 亲爱的"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "myself": {
+    "word": "myself",
+    "phonetic": "/maɪˈself/",
+    "pos": "pron.",
+    "meaning": "我自己；我亲自",
+    "collocations": [
+      "by myself 独自；靠自己",
+      "enjoy myself 玩得开心",
+      "help myself to 自便吃/用"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "name": {
+    "word": "name",
+    "phonetic": "/neɪm/",
+    "pos": "n./v.",
+    "meaning": "n. 名字；名称；名声；v. 命名；给…取名；提名",
+    "collocations": [
+      "in the name of 以…的名义",
+      "first name 名字",
+      "name sb after 以…的名字给某人取名"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "natural": {
+    "word": "natural",
+    "phonetic": "/ˈnætʃrəl/",
+    "pos": "adj./n.",
+    "meaning": "adj. 自然的；天然的；天生的；正常的；n. 有天赋的人；自然的事",
+    "collocations": [
+      "natural resources 自然资源",
+      "natural disaster 自然灾害",
+      "It is natural to do sth 做某事很自然"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "nature": {
+    "word": "nature",
+    "phonetic": "/ˈneɪtʃə(r)/",
+    "pos": "n.",
+    "meaning": "自然；大自然；本性；性质；种类",
+    "collocations": [
+      "in nature 本质上；在自然界",
+      "by nature 天生地",
+      "human nature 人性"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "near": {
+    "word": "near",
+    "phonetic": "/nɪə(r)/",
+    "pos": "prep./adj./adv./v.",
+    "meaning": "prep. 在…附近；接近；adj. 近的；adv. 在附近；接近；v. 接近；靠近",
+    "collocations": [
+      "near by 在附近",
+      "in the near future 在不久的将来",
+      "a near miss 侥幸脱险"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "nearly": {
+    "word": "nearly",
+    "phonetic": "/ˈnɪəli/",
+    "pos": "adv.",
+    "meaning": "几乎；差不多；将近",
+    "collocations": [
+      "nearly every day 几乎每天",
+      "not nearly 远非；远远不",
+      "nearly impossible 几乎不可能"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "necessary": {
+    "word": "necessary",
+    "phonetic": "/ˈnesəsəri/",
+    "pos": "adj./n.",
+    "meaning": "adj. 必要的；必需的；必然的；n. 必需品",
+    "collocations": [
+      "if necessary 如果必要的话",
+      "It is necessary to do sth 做某事是必要的",
+      "necessary for 对…是必要的"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "need": {
+    "word": "need",
+    "phonetic": "/niːd/",
+    "pos": "v./n./modal v.",
+    "meaning": "v. 需要；n. 需要；需求；贫困；modal v. 需要；必须",
+    "collocations": [
+      "in need of 需要",
+      "meet the needs of 满足…的需求",
+      "needn't do sth 不必做某事"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "negative": {
+    "word": "negative",
+    "phonetic": "/ˈneɡətɪv/",
+    "pos": "adj./n.",
+    "meaning": "adj. 消极的；负面的；否定的；负的；n. 否定；负面；底片",
+    "collocations": [
+      "negative effect 负面影响",
+      "a negative attitude 消极态度",
+      "negative impact on 对…的负面影响"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "neighbor": {
+    "word": "neighbor",
+    "phonetic": "/ˈneɪbə(r)/",
+    "pos": "n./v.",
+    "meaning": "n. 邻居；邻国；邻人；v. 与…为邻",
+    "collocations": [
+      "next-door neighbor 隔壁邻居",
+      "neighboring country 邻国",
+      "be a good neighbor 做个好邻居"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "neither": {
+    "word": "neither",
+    "phonetic": "/ˈnaɪðə(r)/",
+    "pos": "pron./adj./adv./conj.",
+    "meaning": "pron. 两者都不；adj. 两者都不的；adv. 也不；conj. 既不…也不…",
+    "collocations": [
+      "neither... nor... 既不…也不…",
+      "neither of 两者都不",
+      "Me neither. 我也不"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "nervous": {
+    "word": "nervous",
+    "phonetic": "/ˈnɜːvəs/",
+    "pos": "adj.",
+    "meaning": "紧张的；焦虑的；神经的",
+    "collocations": [
+      "feel nervous 感到紧张",
+      "be nervous about 对…感到紧张",
+      "nervous system 神经系统"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "never": {
+    "word": "never",
+    "phonetic": "/ˈnevə(r)/",
+    "pos": "adv.",
+    "meaning": "从不；绝不；从未",
+    "collocations": [
+      "never mind 没关系",
+      "never again 再也不",
+      "never... before 从未…过"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "new": {
+    "word": "new",
+    "phonetic": "/njuː/",
+    "pos": "adj.",
+    "meaning": "新的；崭新的；新鲜的；新来的；不熟悉的",
+    "collocations": [
+      "be new to 对…不熟悉",
+      "a new start 新的开始",
+      "What's new? 有什么新闻？"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "news": {
+    "word": "news",
+    "phonetic": "/njuːz/",
+    "pos": "n.",
+    "meaning": "新闻；消息；报道",
+    "collocations": [
+      "good news 好消息",
+      "in the news 成为新闻",
+      "a piece of news 一则新闻"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "newspaper": {
+    "word": "newspaper",
+    "phonetic": "/ˈnjuːzpeɪpə(r)/",
+    "pos": "n.",
+    "meaning": "报纸；报社",
+    "collocations": [
+      "read a newspaper 看报纸",
+      "in the newspaper 在报纸上",
+      "a daily newspaper 日报"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "next": {
+    "word": "next",
+    "phonetic": "/nekst/",
+    "pos": "adj./adv./prep./n.",
+    "meaning": "adj. 下一个的；紧接着的；adv. 接下来；prep. 在…旁边；n. 下一个",
+    "collocations": [
+      "next to 紧挨着；几乎",
+      "next week 下周",
+      "the next day 第二天"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "nice": {
+    "word": "nice",
+    "phonetic": "/naɪs/",
+    "pos": "adj.",
+    "meaning": "友好的；和蔼的；令人愉快的；漂亮的；精细的",
+    "collocations": [
+      "be nice to sb 对某人友好",
+      "nice to meet you 很高兴见到你",
+      "a nice day 美好的一天"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "night": {
+    "word": "night",
+    "phonetic": "/naɪt/",
+    "pos": "n.",
+    "meaning": "夜晚；夜间；晚上",
+    "collocations": [
+      "at night 在夜里",
+      "all night long 整夜",
+      "day and night 日夜"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "no": {
+    "word": "no",
+    "phonetic": "/nəʊ/",
+    "pos": "adv./adj./n.",
+    "meaning": "adv. 不；不是；adj. 没有；无；n. 不；否定",
+    "collocations": [
+      "no longer 不再",
+      "no more than 不超过；仅仅",
+      "no wonder 难怪"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "nobody": {
+    "word": "nobody",
+    "phonetic": "/ˈnəʊbədi/",
+    "pos": "pron./n.",
+    "meaning": "pron. 没有人；谁也不；n. 小人物；无名之辈",
+    "collocations": [
+      "nobody knows 没人知道",
+      "a nobody 无名小卒",
+      "Nobody is perfect. 人无完人"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "noise": {
+    "word": "noise",
+    "phonetic": "/nɔɪz/",
+    "pos": "n.",
+    "meaning": "噪音；噪声；声音；喧闹声",
+    "collocations": [
+      "make a noise 制造噪音",
+      "noise pollution 噪音污染",
+      "stop the noise 停止喧闹"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "none": {
+    "word": "none",
+    "phonetic": "/nʌn/",
+    "pos": "pron./adv.",
+    "meaning": "pron. 没有一个；毫无；adv. 一点也不；毫不",
+    "collocations": [
+      "none of 没有一个",
+      "none other than 正是；不外乎",
+      "second to none 首屈一指"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "nor": {
+    "word": "nor",
+    "phonetic": "/nɔː(r)/",
+    "pos": "conj./adv.",
+    "meaning": "conj. 也不；adv. 也不",
+    "collocations": [
+      "neither... nor... 既不…也不…",
+      "nor do I 我也不",
+      "not... nor... 既不…也不…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "normal": {
+    "word": "normal",
+    "phonetic": "/ˈnɔːml/",
+    "pos": "adj./n.",
+    "meaning": "adj. 正常的；普通的；标准的；n. 常态；正常水平",
+    "collocations": [
+      "return to normal 恢复正常",
+      "as normal 像往常一样",
+      "above normal 高于正常"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "normally": {
+    "word": "normally",
+    "phonetic": "/ˈnɔːməli/",
+    "pos": "adv.",
+    "meaning": "通常；正常情况下；正常地",
+    "collocations": [
+      "normally speaking 一般来说",
+      "work normally 正常工作",
+      "than normally 比平时"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "north": {
+    "word": "north",
+    "phonetic": "/nɔːθ/",
+    "pos": "n./adj./adv.",
+    "meaning": "n. 北；北方；北部；adj. 北方的；向北的；adv. 向北",
+    "collocations": [
+      "in the north of 在…的北部",
+      "to the north of 在…的北面",
+      "north wind 北风"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "northern": {
+    "word": "northern",
+    "phonetic": "/ˈnɔːðən/",
+    "pos": "adj.",
+    "meaning": "北方的；北部的；向北的",
+    "collocations": [
+      "northern China 中国北方",
+      "the northern part of 在…的北部",
+      "northern lights 北极光"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "nose": {
+    "word": "nose",
+    "phonetic": "/nəʊz/",
+    "pos": "n./v.",
+    "meaning": "n. 鼻子；嗅觉；鼻状物；v. 嗅；探听",
+    "collocations": [
+      "blow one's nose 擤鼻涕",
+      "nose around 四处打听",
+      "under one's nose 就在某人眼皮底下"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "not": {
+    "word": "not",
+    "phonetic": "/nɒt/",
+    "pos": "adv.",
+    "meaning": "不；没有；并非",
+    "collocations": [
+      "not... at all 一点也不",
+      "not only... but also... 不仅…而且…",
+      "not yet 还没有"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "nothing": {
+    "word": "nothing",
+    "phonetic": "/ˈnʌθɪŋ/",
+    "pos": "pron./n.",
+    "meaning": "pron. 没有什么；无；n. 无关紧要的事；零",
+    "collocations": [
+      "nothing but 只有；只不过",
+      "for nothing 免费；白费",
+      "have nothing to do with 与…无关"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "notice": {
+    "word": "notice",
+    "phonetic": "/ˈnəʊtɪs/",
+    "pos": "v./n.",
+    "meaning": "v. 注意到；察觉；n. 通知；布告；注意；警告",
+    "collocations": [
+      "take notice of 注意到",
+      "notice sb do/doing sth 注意到某人做某事",
+      "at short notice 在短时间内"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "novel": {
+    "word": "novel",
+    "phonetic": "/ˈnɒvl/",
+    "pos": "n./adj.",
+    "meaning": "n. 小说；adj. 新奇的；新颖的",
+    "collocations": [
+      "a novel idea 新颖的想法",
+      "read a novel 读小说",
+      "a best-selling novel 畅销小说"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "now": {
+    "word": "now",
+    "phonetic": "/naʊ/",
+    "pos": "adv./conj./n.",
+    "meaning": "adv. 现在；目前；此刻；conj. 既然；由于；n. 现在",
+    "collocations": [
+      "now and then 时而；偶尔",
+      "from now on 从现在起",
+      "now that 既然"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "number": {
+    "word": "number",
+    "phonetic": "/ˈnʌmbə(r)/",
+    "pos": "n./v.",
+    "meaning": "n. 数字；号码；数量；v. 给…编号；总计",
+    "collocations": [
+      "a number of 许多",
+      "the number of …的数量",
+      "a large number of 大量的"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "nurse": {
+    "word": "nurse",
+    "phonetic": "/nɜːs/",
+    "pos": "n./v.",
+    "meaning": "n. 护士；保姆；v. 护理；照顾；怀有（情绪）",
+    "collocations": [
+      "a nurse 护士",
+      "nurse the sick 照料病人",
+      "nurse a hope 怀有希望"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "object": {
+    "word": "object",
+    "phonetic": "/ˈɒbdʒɪkt; əbˈdʒekt/",
+    "pos": "n./v.",
+    "meaning": "n. 物体；对象；目标；宾语；v. 反对；不赞成",
+    "collocations": [
+      "object to 反对",
+      "a direct object 直接宾语",
+      "with the object of 以…为目的"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "obvious": {
+    "word": "obvious",
+    "phonetic": "/ˈɒbviəs/",
+    "pos": "adj.",
+    "meaning": "明显的；显而易见的；易理解的",
+    "collocations": [
+      "It is obvious that... 很明显…",
+      "an obvious mistake 明显的错误",
+      "for obvious reasons 出于显而易见的原因"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "occur": {
+    "word": "occur",
+    "phonetic": "/əˈkɜː(r)/",
+    "pos": "v.",
+    "meaning": "发生；出现；存在；被想到",
+    "collocations": [
+      "occur to sb 某人想到",
+      "It occurs to sb that... 某人想到…",
+      "occur in 出现在…中"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "of": {
+    "word": "of",
+    "phonetic": "/ɒv; əv/",
+    "pos": "prep.",
+    "meaning": "…的；属于；由…组成；关于；来自；在…方面",
+    "collocations": [
+      "of course 当然",
+      "a friend of mine 我的一个朋友",
+      "be made of 由…制成"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "off": {
+    "word": "off",
+    "phonetic": "/ɒf/",
+    "pos": "adv./prep./adj.",
+    "meaning": "adv. 离开；偏离；关掉；休息；prep. 离开；从…离开；adj. 关着的；休息的；不新鲜的",
+    "collocations": [
+      "set off 出发；引爆",
+      "take off 起飞；脱下",
+      "day off 休息日"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "offer": {
+    "word": "offer",
+    "phonetic": "/ˈɒfə(r)/",
+    "pos": "v./n.",
+    "meaning": "v. 提供；给予；主动提出；n. 提议；报价；录取通知",
+    "collocations": [
+      "offer sb sth 给某人提供某物",
+      "offer to do sth 主动提出做某事",
+      "a job offer 工作录用通知"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "office": {
+    "word": "office",
+    "phonetic": "/ˈɒfɪs/",
+    "pos": "n.",
+    "meaning": "办公室；办事处；职务；政府机关；营业处",
+    "collocations": [
+      "in the office 在办公室",
+      "take office 就职",
+      "post office 邮局"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "officer": {
+    "word": "officer",
+    "phonetic": "/ˈɒfɪsə(r)/",
+    "pos": "n.",
+    "meaning": "军官；警官；官员；高级职员",
+    "collocations": [
+      "police officer 警官",
+      "a military officer 军官",
+      "chief officer 主管"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "official": {
+    "word": "official",
+    "phonetic": "/əˈfɪʃl/",
+    "pos": "adj./n.",
+    "meaning": "adj. 官方的；正式的；公务的；n. 官员；高级职员",
+    "collocations": [
+      "official language 官方语言",
+      "official website 官方网站",
+      "government official 政府官员"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "often": {
+    "word": "often",
+    "phonetic": "/ˈɒfn/",
+    "pos": "adv.",
+    "meaning": "经常；常常；往往",
+    "collocations": [
+      "how often 多久一次",
+      "more often than not 多半；通常",
+      "as often as 每当"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "oil": {
+    "word": "oil",
+    "phonetic": "/ɔɪl/",
+    "pos": "n./v.",
+    "meaning": "n. 油；石油；食用油；v. 给…上油；涂油",
+    "collocations": [
+      "oil painting 油画",
+      "crude oil 原油",
+      "oil and gas 石油和天然气"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "old": {
+    "word": "old",
+    "phonetic": "/əʊld/",
+    "pos": "adj.",
+    "meaning": "老的；年老的；旧的；古老的；…岁的；从前的",
+    "collocations": [
+      "how old 多大年纪",
+      "in the old days 在过去",
+      "of old 从前的"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "on": {
+    "word": "on",
+    "phonetic": "/ɒn/",
+    "pos": "prep./adv./adj.",
+    "meaning": "prep. 在…上；关于；在（某时）；通过；adv. 继续；穿着；开着；adj. 开着的；正在进行的",
+    "collocations": [
+      "on time 准时",
+      "on foot 步行",
+      "on the way 在路上"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "once": {
+    "word": "once",
+    "phonetic": "/wʌns/",
+    "pos": "adv./conj./n.",
+    "meaning": "adv. 一次；曾经；一度；conj. 一旦；n. 一次",
+    "collocations": [
+      "once upon a time 从前",
+      "at once 立刻",
+      "once in a while 偶尔"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "one": {
+    "word": "one",
+    "phonetic": "/wʌn/",
+    "pos": "num./pron./adj.",
+    "meaning": "num. 一；pron. 一个（人）；adj. 同一个的；唯一的；某一的",
+    "collocations": [
+      "one by one 一个接一个",
+      "one another 互相",
+      "one of the... …之一"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "online": {
+    "word": "online",
+    "phonetic": "/ˌɒnˈlaɪn/",
+    "pos": "adj./adv.",
+    "meaning": "adj. 在线的；联网的；线上的；adv. 在线地；联机地",
+    "collocations": [
+      "online shopping 网上购物",
+      "online course 在线课程",
+      "go online 上网"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "only": {
+    "word": "only",
+    "phonetic": "/ˈəʊnli/",
+    "pos": "adv./adj./conj.",
+    "meaning": "adv. 只；仅仅；才；adj. 唯一的；仅有的；conj. 可是；不过",
+    "collocations": [
+      "not only... but also... 不仅…而且…",
+      "if only 要是…就好了",
+      "only too 非常"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "open": {
+    "word": "open",
+    "phonetic": "/ˈəʊpən/",
+    "pos": "v./adj.",
+    "meaning": "v. 打开；开始；开放；开业；adj. 开着的；开放的；坦率的；未解决的",
+    "collocations": [
+      "open up 打开；开发；敞开心扉",
+      "in the open 在户外",
+      "open to 对…开放；愿意考虑"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "opinion": {
+    "word": "opinion",
+    "phonetic": "/əˈpɪnjən/",
+    "pos": "n.",
+    "meaning": "意见；看法；观点；主张；舆论",
+    "collocations": [
+      "in my opinion 在我看来",
+      "have a good opinion of 对…评价很高",
+      "be of the opinion that... 认为…"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "opportunity": {
+    "word": "opportunity",
+    "phonetic": "/ˌɒpəˈtjuːnəti/",
+    "pos": "n.",
+    "meaning": "机会；时机；良机",
+    "collocations": [
+      "a good opportunity 好机会",
+      "take the opportunity to do sth 抓住机会做某事",
+      "opportunity for 做…的机会"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "opposite": {
+    "word": "opposite",
+    "phonetic": "/ˈɒpəzɪt/",
+    "pos": "adj./prep./n./adv.",
+    "meaning": "adj. 相反的；对面的；prep. 在…对面；n. 对立面；反义词；adv. 在对面",
+    "collocations": [
+      "opposite to 与…相反",
+      "the opposite of …的反面",
+      "sit opposite sb 坐在某人对面"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "or": {
+    "word": "or",
+    "phonetic": "/ɔː(r)/",
+    "pos": "conj.",
+    "meaning": "或者；还是；否则；也不；即",
+    "collocations": [
+      "or so 大约",
+      "either... or... 要么…要么…",
+      "or else 否则"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "order": {
+    "word": "order",
+    "phonetic": "/ˈɔːdə(r)/",
+    "pos": "n./v.",
+    "meaning": "n. 顺序；秩序；命令；订单；点菜；v. 命令；点（菜）；订购；整理",
+    "collocations": [
+      "in order to 为了",
+      "in order that 以便",
+      "out of order 出故障"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "ordinary": {
+    "word": "ordinary",
+    "phonetic": "/ˈɔːdnri/",
+    "pos": "adj./n.",
+    "meaning": "adj. 普通的；平常的；平凡的；n. 普通人；平常的事",
+    "collocations": [
+      "ordinary people 普通人",
+      "in ordinary life 在日常生活中",
+      "out of the ordinary 不寻常的"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "organize": {
+    "word": "organize",
+    "phonetic": "/ˈɔːɡənaɪz/",
+    "pos": "v.",
+    "meaning": "组织；筹备；安排；整理；使有条理",
+    "collocations": [
+      "organize an activity 组织活动",
+      "organize one's thoughts 理清思路",
+      "well-organized 有条理的"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "other": {
+    "word": "other",
+    "phonetic": "/ˈʌðə(r)/",
+    "pos": "adj./pron.",
+    "meaning": "adj. 其他的；另外的；pron. 其他人；其他物",
+    "collocations": [
+      "each other 彼此",
+      "the other day 前几天",
+      "in other words 换句话说"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "our": {
+    "word": "our",
+    "phonetic": "/ˈaʊə(r)/",
+    "pos": "pron.",
+    "meaning": "我们的（形容词性物主代词）",
+    "collocations": [
+      "our country 我们的国家",
+      "in our daily life 在我们的日常生活中",
+      "our own 我们自己的"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "ours": {
+    "word": "ours",
+    "phonetic": "/ˈaʊəz/",
+    "pos": "pron.",
+    "meaning": "我们的（名词性物主代词）",
+    "collocations": [
+      "a friend of ours 我们的一个朋友",
+      "The choice is ours. 选择权在我们",
+      "ours is... 我们的是…"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "out": {
+    "word": "out",
+    "phonetic": "/aʊt/",
+    "pos": "adv./prep./adj.",
+    "meaning": "adv. 出去；在外；出来；prep. 从…出去；adj. 外出的；过时的；公开的",
+    "collocations": [
+      "find out 查明",
+      "carry out 执行",
+      "out of date 过时的"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "outside": {
+    "word": "outside",
+    "phonetic": "/ˌaʊtˈsaɪd/",
+    "pos": "n./adj./adv./prep.",
+    "meaning": "n. 外面；外部；adj. 外部的；外面的；adv. 在外面；prep. 在…外面",
+    "collocations": [
+      "outside the door 在门外",
+      "from the outside 从外面",
+      "outside world 外部世界"
+    ],
+    "isFamiliarWordNewMeaning": false
+  },
+  "over": {
+    "word": "over",
+    "phonetic": "/ˈəʊvə(r)/",
+    "pos": "prep./adv./adj.",
+    "meaning": "prep. 在…上方；超过；遍及；在…期间；adv. 结束；越过；adj. 结束的",
+    "collocations": [
+      "over and over 反复",
+      "all over the world 全世界",
+      "over the past years 在过去几年里"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "overcome": {
+    "word": "overcome",
+    "phonetic": "/ˌəʊvəˈkʌm/",
+    "pos": "v.",
+    "meaning": "克服；战胜；解决；使无法自持",
+    "collocations": [
+      "overcome difficulties 克服困难",
+      "overcome one's fear 战胜恐惧",
+      "be overcome with 因…而难以自持"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "own": {
+    "word": "own",
+    "phonetic": "/əʊn/",
+    "pos": "adj./pron./v.",
+    "meaning": "adj. 自己的；pron. 自己的东西；v. 拥有；承认",
+    "collocations": [
+      "on one's own 独自；靠自己",
+      "of one's own 属于某人自己的",
+      "own up to 承认"
+    ],
+    "isFamiliarWordNewMeaning": true
+  },
+  "owner": {
+    "word": "owner",
+    "phonetic": "/ˈəʊnə(r)/",
+    "pos": "n.",
+    "meaning": "所有者；物主；主人",
+    "collocations": [
+      "the owner of... …的主人",
+      "car owner 车主",
+      "pet owner 宠物主人"
+    ],
+    "isFamiliarWordNewMeaning": false
+  }
+}
