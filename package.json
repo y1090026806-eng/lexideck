@@ -8,7 +8,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "vite build"
+    "build": "vite build",
+    "build:usb": "vite build && node scripts/build-usb.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
