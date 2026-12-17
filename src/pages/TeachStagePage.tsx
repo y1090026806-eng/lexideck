@@ -22,6 +22,7 @@ import { PrepPanel } from './teach/PrepPanel';
 import { StepperCapsule } from './teach/StepperCapsule';
 import { TeachReader } from './teach/TeachReader';
 import { TeachTopbar } from './teach/TeachTopbar';
+import { WhiteboardOverlay } from './teach/WhiteboardOverlay';
 import { appendPhraseToBlock, upsertContextVocab } from './teach/stage-save-helpers';
 import type { PhraseInput, SaveOutcome } from './teach/stage-save-helpers';
 import { useFullscreen } from './teach/useFullscreen';
@@ -95,6 +96,7 @@ export function TeachStagePage(): ReactNode {
   const [memoryCallback, setMemoryCallback] = useState<MemoryCallbackResult | null>(null);
   const [memoryCallbackOpen, setMemoryCallbackOpen] = useState(false);
   const [handoutOpen, setHandoutOpen] = useState(false);
+  const [whiteboardOpen, setWhiteboardOpen] = useState(false);
 
   useEffect(() => {
     setHandoutOpen(false);
@@ -136,6 +138,12 @@ export function TeachStagePage(): ReactNode {
   useEffect(() => {
     clearFocus();
   }, [focusScopeKey, clearFocus]);
+
+  // Temporary whiteboard never survives a block / material / class switch or
+  // leaving the teaching stage (the overlay unmounts, dropping its strokes).
+  useEffect(() => {
+    setWhiteboardOpen(false);
+  }, [currentClassId, material?.id, activeBlock?.id]);
 
   const saveBlock = actions.saveBlockEdit;
   const handleSavePhrase = useCallback(
@@ -219,6 +227,7 @@ export function TeachStagePage(): ReactNode {
         isFullscreen={isFullscreen}
         memoryCallbackCount={memoryCallbackCount}
         memoryCallbackOpen={memoryCallbackOpen}
+        whiteboardActive={whiteboardOpen}
         onBack={handleBack}
         onToggleMemoryCallback={() => setMemoryCallbackOpen((open) => !open)}
         onOpenHandout={() => setHandoutOpen(true)}
@@ -232,6 +241,7 @@ export function TeachStagePage(): ReactNode {
         onToggleTranslation={toggleTranslation}
         onToggleFullscreen={toggleFullscreen}
         onToggleStageMode={handleToggleStageMode}
+        onToggleWhiteboard={() => setWhiteboardOpen((open) => !open)}
       />
 
       {memoryCallbackOpen && memoryCallback !== null && memoryCallbackCount > 0 ? (
@@ -309,8 +319,17 @@ export function TeachStagePage(): ReactNode {
         </MediaAssetProvider>
       </div>
 
+      {whiteboardOpen ? (
+        <WhiteboardOverlay onExit={() => setWhiteboardOpen(false)} />
+      ) : null}
+
       {stageMode === 'teach' && activeBlock !== undefined ? (
-        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center px-4">
+        <div
+          className={[
+            'pointer-events-none fixed inset-x-0 z-20 flex justify-center px-4',
+            whiteboardOpen ? 'bottom-24' : 'bottom-4',
+          ].join(' ')}
+        >
           <div className="pointer-events-auto">
             <StepperCapsule
               snapshot={snapshot}

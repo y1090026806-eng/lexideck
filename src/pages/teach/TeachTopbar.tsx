@@ -3,6 +3,7 @@
  * row 2 = single-line horizontally scrollable block tabs. No import,
  * statistics or config controls live here. Fullscreen tightens padding.
  */
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import type { Material } from '../../core/schema';
 import {
@@ -28,6 +29,7 @@ export interface TeachTopbarProps {
   isFullscreen: boolean;
   memoryCallbackCount: number;
   memoryCallbackOpen: boolean;
+  whiteboardActive: boolean;
   onBack: () => void;
   onToggleMemoryCallback: () => void;
   onOpenHandout: () => void;
@@ -41,6 +43,7 @@ export interface TeachTopbarProps {
   onToggleTranslation: () => void;
   onToggleFullscreen: () => void;
   onToggleStageMode: () => void;
+  onToggleWhiteboard: () => void;
 }
 
 const TOOL_BUTTON =
@@ -72,6 +75,7 @@ export function TeachTopbar({
   isFullscreen,
   memoryCallbackCount,
   memoryCallbackOpen,
+  whiteboardActive,
   onBack,
   onToggleMemoryCallback,
   onOpenHandout,
@@ -85,8 +89,24 @@ export function TeachTopbar({
   onToggleTranslation,
   onToggleFullscreen,
   onToggleStageMode,
+  onToggleWhiteboard,
 }: TeachTopbarProps): ReactNode {
   const annotation = useAnnotations();
+
+  // Whiteboard and paragraph annotation are mutually exclusive tools: while
+  // the whiteboard overlay is open, any active annotation tool is switched off.
+  useEffect(() => {
+    if (whiteboardActive && annotation !== null && annotation.tool !== 'off') {
+      annotation.setTool('off');
+    }
+  }, [whiteboardActive, annotation]);
+
+  const handleToggleWhiteboard = (): void => {
+    if (!whiteboardActive) {
+      annotation?.setTool('off');
+    }
+    onToggleWhiteboard();
+  };
 
   return (
     <header
@@ -201,7 +221,14 @@ export function TeachTopbar({
                 data-testid="annotation-toggle"
                 aria-pressed={annotation.tool !== 'off'}
                 title="开启后可在正文中划词添加批注"
-                onClick={() => annotation.setTool(annotation.tool === 'off' ? 'highlight' : 'off')}
+                onClick={() => {
+                  if (annotation.tool === 'off') {
+                    if (whiteboardActive) onToggleWhiteboard();
+                    annotation.setTool('highlight');
+                  } else {
+                    annotation.setTool('off');
+                  }
+                }}
                 className={[
                   TOOL_BUTTON,
                   annotation.tool !== 'off' ? ACTIVE_TOOL : IDLE_TOOL,
@@ -260,6 +287,16 @@ export function TeachTopbar({
               ) : null}
             </>
           ) : null}
+          <button
+            type="button"
+            data-testid="whiteboard-toggle"
+            aria-pressed={whiteboardActive}
+            title="开启临时板书画笔（退出即清空，不保存）"
+            onClick={handleToggleWhiteboard}
+            className={[TOOL_BUTTON, whiteboardActive ? ACTIVE_TOOL : IDLE_TOOL].join(' ')}
+          >
+            板书
+          </button>
           <button
             type="button"
             data-testid="fullscreen-toggle"
