@@ -23,6 +23,8 @@ if (!fs.existsSync(path.join(distDir, 'index.html'))) {
 // 1. 清空并重建 release/LexiDeck-USB
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(runtimeDir, { recursive: true });
+// U 盘独立浏览器数据目录：纯英文路径，避免部分系统下中文路径兼容问题。
+fs.mkdirSync(path.join(outDir, 'browser-data'), { recursive: true });
 
 // 2. 复制构建产物 dist/ → runtime/app/
 fs.cpSync(distDir, appDir, { recursive: true, force: true });
@@ -38,12 +40,17 @@ const serverSource = String.raw`'use strict';
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { exec } = require('child_process');
+const os = require('os');
+const { exec, spawn } = require('child_process');
 
 const HOST = '127.0.0.1';
 const PORT = 5173;
 const APP_URL = 'http://localhost:5173/';
 const APP_ROOT = path.join(__dirname, 'app');
+const USB_ROOT = path.resolve(__dirname, '..');
+const BROWSER_DATA_DIR = path.join(USB_ROOT, 'browser-data');
+const CACHE_DIR = path.join(os.tmpdir(), 'lexideck-usb-cache');
+const UNPLUG_HINT = '【重要】拔出 U 盘前，请先关闭 LexiDeck 浏览器窗口，再关闭本黑框并等待 3 秒！';
 
 // .mjs 必须返回 application/javascript，否则 PDF Worker（module worker）无法加载。
 const MIME_TYPES = {
@@ -64,13 +71,71 @@ const MIME_TYPES = {
   '.map': 'application/json; charset=utf-8',
 };
 
-function openBrowser() {
+function findBrowser() {
+  if (process.platform !== 'win32') return null;
+  const localAppData = process.env.LOCALAPPDATA || '';
+  const programFilesX86 = process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)';
+  const programFiles = process.env.ProgramFiles || 'C:\\Program Files';
+  const candidates = [
+    path.join(programFilesX86, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+    path.join(programFiles, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+    path.join(programFiles, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+    path.join(programFilesX86, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+    localAppData ? path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe') : null,
+  ];
+  for (let i = 0; i < candidates.length; i++) {
+    const candidate = candidates[i];
+    if (candidate && fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+function openDefaultBrowser() {
   if (process.platform === 'win32') {
     exec('start "" "' + APP_URL + '"', { windowsHide: true }, function () {});
   } else if (process.platform === 'darwin') {
     exec('open "' + APP_URL + '"', function () {});
   } else {
     exec('xdg-open "' + APP_URL + '"', function () {});
+  }
+}
+
+function openBrowser() {
+  if (process.platform !== 'win32') {
+    openDefaultBrowser();
+    return;
+  }
+  const browserExe = findBrowser();
+  if (!browserExe) {
+    console.log('================================================================');
+    console.log('未检测到 Edge/Chrome，已回退系统默认浏览器，本次数据不会存在 U 盘，下课请手动导出 .zip');
+    console.log('================================================================');
+    openDefaultBrowser();
+    return;
+  }
+  try {
+    fs.mkdirSync(BROWSER_DATA_DIR, { recursive: true });
+    fs.mkdirSync(CACHE_DIR, { recursive: true });
+  } catch (err) {}
+  console.log('已检测到浏览器：' + browserExe);
+  console.log('浏览器数据目录：' + BROWSER_DATA_DIR);
+  try {
+    const child = spawn(browserExe, [
+      '--user-data-dir=' + BROWSER_DATA_DIR,
+      '--disk-cache-dir=' + CACHE_DIR,
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-background-mode',
+      APP_URL,
+    ], { detached: true, stdio: 'ignore' });
+    child.on('error', function () {
+      console.log('未检测到 Edge/Chrome，已回退系统默认浏览器，本次数据不会存在 U 盘，下课请手动导出 .zip');
+      openDefaultBrowser();
+    });
+    child.unref();
+  } catch (err) {
+    console.log('未检测到 Edge/Chrome，已回退系统默认浏览器，本次数据不会存在 U 盘，下课请手动导出 .zip');
+    openDefaultBrowser();
   }
 }
 
@@ -148,16 +213,11 @@ const server = http.createServer(function (req, res) {
 server.on('error', function (err) {
   if (err && err.code === 'EADDRINUSE') {
     console.log('检测到 5173 端口已被占用，正在直接打开 LexiDeck 页面…');
-    if (process.platform === 'win32') {
-      exec('start "" "' + APP_URL + '"', { windowsHide: true }, function () {
-        process.exit(0);
-      });
-    } else {
-      openBrowser();
-      setTimeout(function () {
-        process.exit(0);
-      }, 800);
-    }
+    console.log(UNPLUG_HINT);
+    openBrowser();
+    setTimeout(function () {
+      process.exit(0);
+    }, 1500);
     return;
   }
   console.error('LexiDeck 启动失败：' + (err && err.message ? err.message : String(err)));
@@ -167,6 +227,7 @@ server.on('error', function (err) {
 server.listen(PORT, HOST, function () {
   console.log('LexiDeck 已启动，上课期间请最小化此窗口，下课直接关闭即可');
   console.log('访问地址：' + APP_URL);
+  console.log(UNPLUG_HINT);
   console.log('如浏览器没有自动打开，请手动在浏览器中访问上面的地址。');
   openBrowser();
 });
@@ -194,24 +255,31 @@ fs.mkdirSync(backupDir, { recursive: true });
 const guideText = [
   'LexiDeck 教室使用说明（U 盘便携版）',
   '',
-  '一、插盘启动',
+  '一、插盘即用（免每日导入导出）',
   '1. 将 U 盘插入教室电脑，打开 U 盘中的 LexiDeck 文件夹。',
-  '2. 双击「双击启动LexiDeck.bat」，等待黑色窗口出现启动提示，浏览器会自动打开 http://localhost:5173/ 。',
-  '3. 若浏览器没有自动打开，请手动打开浏览器（推荐 Edge / Chrome），在地址栏输入 http://localhost:5173/ 并回车。',
+  '2. 双击「双击启动LexiDeck.bat」，黑色窗口会自动检测 Edge / Chrome，并用 U 盘中的独立浏览器数据启动 http://localhost:5173/ 。',
+  '3. 你的课堂数据（班级、资料、学情记忆等）保存在 U 盘 LexiDeck-USB\\browser-data 文件夹中，插到其他教室电脑也能直接接着用，无需每天导入导出。',
+  '4. 网页缓存放在教室电脑临时目录（lexideck-usb-cache），以加快速度并延长 U 盘寿命。',
+  '5. 若电脑未安装 Edge / Chrome，黑色窗口会给出警告并回退系统默认浏览器。此时本次数据不会存在 U 盘，下课前请务必手动导出 .zip 备份。',
   '',
-  '二、课前导入 .zip 备份',
-  '1. 在 LexiDeck 页面进入「学情与备份」→「教学库备份」区域。',
-  '2. 点击「导入 .zip 恢复」，选择你课前准备好的 .zip 备份文件（例如本 U 盘「备份放这里」文件夹里的文件）。',
-  '3. 导入采用合并方式，等待页面提示导入完成后再开始上课。',
+  '二、下课安全拔盘（必须遵守）',
+  '1. 先关闭 LexiDeck 浏览器窗口（务必确认窗口已完全关闭，不能只最小化）。',
+  '2. 再关闭黑色窗口，并等待至少 3 秒。',
+  '3. 上述两步完成后再拔出 U 盘，避免数据损坏或 U 盘被后台进程占用。',
   '',
-  '三、课后导出 .zip 备份',
-  '1. 下课前进入「学情与备份」→「教学库备份」，点击「导出 .zip 备份」。',
-  '2. 将下载的 .zip 文件复制到本 U 盘「备份放这里」文件夹，避免只留在教室电脑上。',
-  '3. 备份包含班级、资料、学情记忆和音频，不包含本地 API Key。',
+  '三、每周 .zip 备份（建议）',
+  '1. 每周在办公室电脑上保留一份 .zip 备份：打开 LexiDeck，进入「学情与备份」→「教学库备份」，点击「导出 .zip 备份」。',
+  '2. 将下载的 .zip 文件复制到本 U 盘「备份放这里」文件夹，并同步在办公室电脑保存一份，防止 U 盘丢失或损坏。',
+  '3. 需要恢复时，在「学情与备份」→「教学库备份」点击「导入 .zip 恢复」，选择备份文件，导入采用合并方式，等待提示完成后再上课。',
+  '4. 备份包含班级、资料、学情记忆和音频，不包含本地 API Key。',
   '',
-  '四、注意事项',
+  '四、日后升级软件时的注意事项',
+  '- 升级软件时，切勿覆盖或删除 U 盘里的 browser-data 文件夹！该文件夹保存着你的课堂浏览器数据。',
+  '- 升级时只替换 runtime、双击启动LexiDeck.bat 等程序文件，保留 browser-data 和「备份放这里」文件夹。',
+  '',
+  '五、其他注意事项',
   '- 上课期间请最小化黑色窗口，不要提前关闭！关闭黑色窗口后网页将无法访问，课堂数据也可能无法保存。',
-  '- 下课后关闭浏览器，再直接关闭黑色窗口即可。',
+  '- 拔出 U 盘前，请先关闭 LexiDeck 浏览器窗口，再关闭本黑框并等待 3 秒！',
   '- 若 5173 端口已被占用，程序会自动打开已在运行的 LexiDeck 页面后退出，无需重复启动。',
   '- U 盘中的备份 .zip 含学生数据，请勿上传到公开网络或 GitHub 仓库。',
   '',
