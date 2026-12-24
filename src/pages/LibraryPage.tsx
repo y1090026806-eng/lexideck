@@ -7,6 +7,7 @@ import { LibraryFilters } from './library/LibraryFilters';
 import { LibraryEmptyState, LibraryNoResults } from './library/LibraryStates';
 import { LibraryTopbar } from './library/LibraryTopbar';
 import { MaterialCard } from './library/MaterialCard';
+import { QuarantineNotice } from './library/QuarantineNotice';
 import { ApiSettingsModal } from './shared/ApiSettingsModal';
 import {
   filterMaterials,
@@ -142,6 +143,7 @@ export function LibraryPage(): ReactNode {
           onKeywordChange={handleKeywordChange}
           onSourceFilterChange={handleSourceFilterChange}
         />
+        <QuarantineNotice storage={storage} onOpenAnalytics={openAnalytics} />
         {deleteError !== null ? (
           <p
             role="alert"

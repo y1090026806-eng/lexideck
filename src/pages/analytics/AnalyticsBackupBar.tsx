@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 import { Download, Upload } from 'lucide-react';
 import { useStorage } from '../../app/storage-context';
 import { useAppStore } from '../../app/useAppStore';
 import { exportLibraryZip, importLibraryZip } from '../../core/services/backup/zip-backup';
+import { formatBytes, getStorageHealth } from '../../core/services/storage-health/persistence';
+import type { StorageHealth } from '../../core/services/storage-health/persistence';
 
 interface BackupStatus {
   tone: 'ok' | 'error';
@@ -16,6 +18,50 @@ function describeError(error: unknown): string {
 
 export interface AnalyticsBackupBarProps {
   onImported: () => void;
+}
+
+const HEALTH_COPY: Record<StorageHealth['state'], { tone: string; text: string }> = {
+  persisted: {
+    tone: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    text: '浏览器已将本机资料标记为持久保存，不会因磁盘空间紧张被自动清理；手动清除浏览器数据仍会删除资料，请定期导出备份。',
+  },
+  'not-persisted': {
+    tone: 'border-amber-200 bg-amber-50 text-amber-800',
+    text: '浏览器未授予持久保存：磁盘空间紧张时，浏览器可能自动清理本机资料与学情记录。请定期导出 .zip 备份；把本页加入书签通常能提高授权概率。',
+  },
+  unsupported: {
+    tone: 'border-amber-200 bg-amber-50 text-amber-800',
+    text: '当前浏览器不支持持久保存标记，本机资料可能被浏览器自动清理，请定期导出 .zip 备份。',
+  },
+};
+
+function StorageHealthNote(): ReactNode {
+  const [health, setHealth] = useState<StorageHealth | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    void getStorageHealth().then((result) => {
+      if (!cancelled) setHealth(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  if (health === null) return null;
+  const copy = HEALTH_COPY[health.state];
+  const usage =
+    health.usageBytes !== undefined && health.quotaBytes !== undefined
+      ? `（已用 ${formatBytes(health.usageBytes)} / 可用约 ${formatBytes(health.quotaBytes)}）`
+      : '';
+  return (
+    <p
+      data-testid="storage-health"
+      data-storage-state={health.state}
+      className={`rounded-lg border px-3 py-2 text-xs ${copy.tone}`}
+    >
+      {copy.text}
+      {usage}
+    </p>
+  );
 }
 
 /** Teaching-library .zip export/import controls for the analytics center. */
@@ -47,7 +93,7 @@ export function AnalyticsBackupBar({ onImported }: AnalyticsBackupBarProps): Rea
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setStatus({
         tone: 'ok',
-        text: `已导出 ${result.filename}（班级 ${result.stats.classes} · 资料 ${result.stats.materials} · 记忆 ${result.stats.memoryEvents} · 音频 ${result.stats.mediaAssets}）`,
+        text: `已导出 ${result.filename}（班级 ${result.stats.classes} · 资料 ${result.stats.materials} · 记忆 ${result.stats.memoryEvents} · 音频 ${result.stats.mediaAssets}${result.quarantined > 0 ? ` · 另含 ${result.quarantined} 条损坏记录原样存档` : ''}）`,
       });
     } catch (error) {
       setStatus({ tone: 'error', text: `导出失败：${describeError(error)}` });
@@ -118,6 +164,7 @@ export function AnalyticsBackupBar({ onImported }: AnalyticsBackupBarProps): Rea
       <p className="text-xs text-slate-500">
         备份仅包含班级、资料、学情记忆与音频文件，不包含本地 API Key。
       </p>
+      <StorageHealthNote />
       {status !== null ? (
         <p
           data-testid="backup-status"

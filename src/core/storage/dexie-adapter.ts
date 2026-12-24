@@ -16,6 +16,7 @@ import type {
   StorageMetaStore,
 } from './adapter';
 import { createMetaRecord, type MetaRecord } from './dexie-db';
+import { QuarantineLog, type QuarantinedRecord } from './quarantine';
 import {
   compareClassProfiles,
   compareEvents,
@@ -46,10 +47,19 @@ import {
 export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
   readonly db: Dexie;
   readonly dbName: string;
+  private readonly quarantine = new QuarantineLog();
 
   constructor(db: Dexie, dbName: string = db.name) {
     this.db = db;
     this.dbName = dbName;
+  }
+
+  /**
+   * Rows skipped by list reads because they failed migration/validation.
+   * They remain untouched in IndexedDB; see `quarantine.ts`.
+   */
+  listQuarantined(): QuarantinedRecord[] {
+    return this.quarantine.list();
   }
 
   /** Releases the underlying Dexie/IndexedDB connection. */
@@ -66,12 +76,13 @@ export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
 
   async listMaterials(): Promise<Material[]> {
     const raw = await this.db.table<Material, string>('materials').toArray();
-    return raw.map((record) => migrateMaterial(record)).sort(compareMaterials);
+    return this.quarantine.migrateAll('materials', raw, migrateMaterial).sort(compareMaterials);
   }
 
   async saveMaterial(material: Material): Promise<void> {
     const migrated = migrateMaterial(material);
     await this.db.table<Material, string>('materials').put(migrated);
+    this.quarantine.resolve('materials', migrated.id);
   }
 
   /**
@@ -109,23 +120,28 @@ export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
         }
       },
     );
+    this.quarantine.resolve('materials', id);
   }
 
   // --- Class profiles ----------------------------------------------------
 
   async listClasses(): Promise<ClassProfile[]> {
     const raw = await this.db.table<ClassProfile, string>('class_profiles').toArray();
-    return raw.map((record) => migrateClassProfile(record)).sort(compareClassProfiles);
+    return this.quarantine
+      .migrateAll('class_profiles', raw, migrateClassProfile)
+      .sort(compareClassProfiles);
   }
 
   async saveClass(profile: ClassProfile): Promise<void> {
     const migrated = migrateClassProfile(profile);
     await this.db.table<ClassProfile, string>('class_profiles').put(migrated);
+    this.quarantine.resolve('class_profiles', migrated.id);
   }
 
   /** Deletes only the class profile; memory events remain long-term assets. */
   async deleteClass(id: string): Promise<void> {
     await this.db.table<ClassProfile, string>('class_profiles').delete(id);
+    this.quarantine.resolve('class_profiles', id);
   }
 
   // --- Concrete-only class aliases (not part of IStorageAdapter) ----------
@@ -146,6 +162,7 @@ export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
   async appendMemoryEvent(event: MemoryEvent): Promise<void> {
     const migrated = migrateMemoryEvent(event);
     await this.db.table<MemoryEvent, string>('memory_events').put(migrated);
+    this.quarantine.resolve('memory_events', migrated.id);
   }
 
   /**
@@ -156,8 +173,8 @@ export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
    */
   async queryMemoryEvents(filter: MemoryQueryFilter = {}): Promise<MemoryEvent[]> {
     const raw = await this.memoryCandidates(filter);
-    return raw
-      .map((record) => migrateMemoryEvent(record))
+    return this.quarantine
+      .migrateAll('memory_events', raw, migrateMemoryEvent)
       .filter((event) => matchesFilter(event, filter))
       .sort(compareEvents);
   }
@@ -202,6 +219,7 @@ export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
   /** Deletes one memory event by id; a missing id is a safe no-op. */
   async deleteMemoryEvent(id: string): Promise<void> {
     await this.db.table<MemoryEvent, string>('memory_events').delete(id);
+    this.quarantine.resolve('memory_events', id);
   }
 
   /**
@@ -238,6 +256,7 @@ export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
   async saveMediaAsset(asset: MediaAsset): Promise<void> {
     const migrated = migrateMediaAsset(asset);
     await this.db.table<MediaAsset, string>('media_assets').put(migrated);
+    this.quarantine.resolve('media_assets', migrated.id);
   }
 
   async getMediaAsset(id: string): Promise<MediaAsset | undefined> {
@@ -251,13 +270,16 @@ export class DexieStorageAdapter implements IStorageAdapter, StorageMetaStore {
       .where('materialId')
       .equals(materialId)
       .toArray();
-    return raw.map((record) => migrateMediaAsset(record)).sort(compareMediaAssets);
+    return this.quarantine
+      .migrateAll('media_assets', raw, migrateMediaAsset)
+      .sort(compareMediaAssets);
   }
 
   listMediaAssets(materialId: string): Promise<MediaAsset[]> { return this.listMediaByMaterial(materialId); }
 
   async deleteMediaAsset(id: string): Promise<void> {
     await this.db.table<MediaAsset, string>('media_assets').delete(id);
+    this.quarantine.resolve('media_assets', id);
   }
 
   // --- Meta (seed marker / future backup manifests) ----------------------

@@ -8,7 +8,9 @@ import {
   mediaAssetToMeta,
   MediaAssetMetaSchema,
 } from '../../schema';
-import type { MemoryEvent } from '../../schema';
+import type { ClassProfile, Material, MediaAsset, MediaAssetMeta, MemoryEvent } from '../../schema';
+import { createImportJournal, rollbackImport } from './import-journal';
+import type { ImportJournal } from './import-journal';
 
 const MANIFEST_VERSION = 1;
 
@@ -41,6 +43,8 @@ export interface BackupExportResult {
   blob: Blob;
   filename: string;
   stats: BackupStats;
+  /** Corrupted rows preserved verbatim in `db.json#quarantined` (not restorable as-is). */
+  quarantined: number;
 }
 
 export interface ImportSummary extends BackupStats {
@@ -100,14 +104,9 @@ export async function exportLibraryZip(storage: IStorageAdapter): Promise<Backup
   const classes = await storage.listClasses();
   const materials = await storage.listMaterials();
 
-  const eventsById = new Map<string, MemoryEvent>();
-  for (const profile of classes) {
-    const events = await storage.queryMemoryEvents({ classId: profile.id });
-    for (const event of events) {
-      eventsById.set(event.id, event);
-    }
-  }
-  const memoryEvents = [...eventsById.values()];
+  // All events, including those whose class profile was deleted: memory
+  // events are long-term assets and outlive their class row.
+  const memoryEvents: MemoryEvent[] = await storage.queryMemoryEvents({});
 
   const assetIds = new Set<string>();
   for (const material of materials) {
@@ -118,10 +117,16 @@ export async function exportLibraryZip(storage: IStorageAdapter): Promise<Backup
     }
   }
   const mediaAssets = [];
+  const mediaFailures: { table: 'media_assets'; id: string; detail: string; raw: null }[] = [];
   for (const assetId of assetIds) {
-    const asset = await storage.getMediaAsset(assetId);
-    if (asset !== undefined && asset !== null) {
-      mediaAssets.push(asset);
+    try {
+      const asset = await storage.getMediaAsset(assetId);
+      if (asset !== undefined && asset !== null) {
+        mediaAssets.push(asset);
+      }
+    } catch (error) {
+      // A corrupted audio row must not abort the whole backup.
+      mediaFailures.push({ table: 'media_assets', id: assetId, detail: describeError(error), raw: null });
     }
   }
   const mediaMeta = mediaAssets.map(mediaAssetToMeta);
@@ -138,22 +143,39 @@ export async function exportLibraryZip(storage: IStorageAdapter): Promise<Backup
     counts,
   };
   const db: BackupDb = { classes, materials, memoryEvents, mediaMeta };
+  // Corrupted rows skipped by the reads above travel along verbatim so a
+  // backup never loses data; importers ignore this key. Audio blobs are not
+  // JSON-serialisable, so quarantined media rows carry only their error.
+  const quarantined = [
+    ...(storage.listQuarantined?.() ?? []).map((record) => ({
+      table: record.table,
+      id: record.id,
+      detail: record.detail,
+      raw: record.table === 'media_assets' ? null : record.raw,
+    })),
+    ...mediaFailures,
+  ];
 
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   zip.file('manifest.json', JSON.stringify(manifest, null, 2));
-  zip.file('db.json', JSON.stringify(db, null, 2));
+  zip.file('db.json', JSON.stringify(quarantined.length > 0 ? { ...db, quarantined } : db, null, 2));
   for (const asset of mediaAssets) {
     const buffer = await asset.blob.arrayBuffer();
     zip.file(`media/${asset.id}`, buffer);
   }
   const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
-  return { blob, filename: backupFilename(new Date()), stats: counts };
+  return { blob, filename: backupFilename(new Date()), stats: counts, quarantined: quarantined.length };
 }
 
 /**
  * Imports a .zip backup using merge/upsert semantics: records with the same id
  * overwrite local ones while unrelated local data is preserved.
+ *
+ * Two phases: every record is validated first (invalid ones are reported in
+ * `skipped` and never written); then the valid set is written with an undo
+ * journal. If any write fails, everything written so far is rolled back and
+ * the import rejects, so the library is never left half-imported.
  */
 export async function importLibraryZip(
   storage: IStorageAdapter,
@@ -211,53 +233,85 @@ export async function importLibraryZip(
     }
   }
 
-  for (const raw of db.classes) {
+  // Phase 1 — validate everything; nothing is written yet. Audio bytes are
+  // only checked for presence here and read one at a time while writing, so
+  // a large backup never holds every audio file in memory at once.
+  const classes: ClassProfile[] = [];
+  const materials: Material[] = [];
+  const mediaMetas: MediaAssetMeta[] = [];
+  const events: MemoryEvent[] = [];
+  const collect = <T>(list: T[], raw: unknown, label: string, parse: (value: unknown) => T): void => {
     try {
-      await storage.saveClass(migrateClassProfile(raw));
-      summary.classes += 1;
+      list.push(parse(raw));
     } catch (error) {
-      summary.skipped.push(`${rawLabel('班级', raw)}：${describeError(error)}`);
+      summary.skipped.push(`${rawLabel(label, raw)}：${describeError(error)}`);
     }
-  }
-  for (const raw of db.materials) {
-    try {
-      await storage.saveMaterial(migrateMaterial(raw));
-      summary.materials += 1;
-    } catch (error) {
-      summary.skipped.push(`${rawLabel('资料', raw)}：${describeError(error)}`);
-    }
-  }
+  };
+  for (const raw of db.classes) collect(classes, raw, '班级', migrateClassProfile);
+  for (const raw of db.materials) collect(materials, raw, '资料', migrateMaterial);
+  for (const raw of db.memoryEvents) collect(events, raw, '记忆记录', migrateMemoryEvent);
   for (const raw of db.mediaMeta) {
-    try {
-      const meta = MediaAssetMetaSchema.parse(raw);
+    collect(mediaMetas, raw, '音频', (value) => {
+      const meta = MediaAssetMetaSchema.parse(value);
+      if (zip.file(`media/${meta.id}`) === null) throw new Error('备份中缺少音频文件');
+      return meta;
+    });
+  }
+
+  // Phase 2 — journal the local state these records will overwrite.
+  let journal: ImportJournal;
+  try {
+    journal = await createImportJournal(storage, {
+      classIds: classes.map((item) => item.id),
+      materialIds: materials.map((item) => item.id),
+      mediaIds: mediaMetas.map((item) => item.id),
+    });
+  } catch (error) {
+    throw new Error(`读取本机现有资料失败，已取消导入（未写入任何数据）：${describeError(error)}`);
+  }
+
+  // Phase 3 — write; any storage failure rolls the whole import back.
+  try {
+    for (const profile of classes) {
+      await storage.saveClass(profile);
+      summary.classes += 1;
+    }
+    for (const material of materials) {
+      await storage.saveMaterial(material);
+      summary.materials += 1;
+    }
+    for (const meta of mediaMetas) {
       const entry = zip.file(`media/${meta.id}`);
-      if (entry === null) {
-        summary.skipped.push(`音频 ${meta.id}：备份中缺少音频文件`);
+      if (entry === null) throw new Error(`音频 ${meta.id} 在备份中消失`);
+      let asset: MediaAsset;
+      try {
+        const bytes = await entry.async('uint8array');
+        asset = migrateMediaAsset({ ...meta, blob: bytesToBlob(bytes, meta.mimeType) });
+      } catch (error) {
+        // A damaged audio entry is a data problem, not a storage failure: skip it.
+        summary.skipped.push(`音频 ${meta.id}：${describeError(error)}`);
         continue;
       }
-      const bytes = await entry.async('uint8array');
-      const asset = migrateMediaAsset({
-        ...meta,
-        blob: bytesToBlob(bytes, meta.mimeType),
-      });
       await storage.saveMediaAsset(asset);
       summary.mediaAssets += 1;
-    } catch (error) {
-      summary.skipped.push(`${rawLabel('音频', raw)}：${describeError(error)}`);
     }
-  }
-  for (const raw of db.memoryEvents) {
-    try {
-      const event = migrateMemoryEvent(raw);
+    for (const event of events) {
       if (event.type === 'QUESTION_RESULT') {
         await storage.upsertQuestionResult(event);
       } else {
         await storage.appendMemoryEvent(event);
       }
       summary.memoryEvents += 1;
-    } catch (error) {
-      summary.skipped.push(`${rawLabel('记忆记录', raw)}：${describeError(error)}`);
     }
+  } catch (error) {
+    const reason = describeError(error);
+    const failures = await rollbackImport(storage, journal);
+    if (failures.length === 0) {
+      throw new Error(`导入中途失败（${reason}），已撤销本次导入，本机资料保持导入前状态`);
+    }
+    throw new Error(
+      `导入中途失败（${reason}），且撤销未完全成功：${failures.join('；')}。请先导出当前资料再联系维护者`,
+    );
   }
   return summary;
 }

@@ -219,7 +219,8 @@ describe('media schema versions and migration', () => {
     expect(await countRows(h, 'media_assets')).toBe(0);
     expect(await adapter.getMediaAsset('media-bad')).toBeUndefined();
 
-    // A future-version row persisted directly is rejected on read, never downgraded.
+    // A future-version row persisted directly is rejected on get, quarantined
+    // on list, and never downgraded.
     const blob = new Blob(['future'], { type: 'audio/mpeg' });
     await putRaw(h, 'media_assets', {
       ...mediaFixture('media-future', 'm-1', T0, blob),
@@ -228,9 +229,10 @@ describe('media schema versions and migration', () => {
     await expect(adapter.getMediaAsset('media-future')).rejects.toBeInstanceOf(
       SchemaMigrationError,
     );
-    await expect(adapter.listMediaAssets('m-1')).rejects.toBeInstanceOf(
-      SchemaMigrationError,
-    );
+    await expect(adapter.listMediaAssets('m-1')).resolves.toEqual([]);
+    expect(adapter.listQuarantined()).toEqual([
+      expect.objectContaining({ table: 'media_assets', id: 'media-future' }),
+    ]);
     expect((await readRaw(h, 'media_assets', 'media-future'))?.schemaVersion).toBe(2);
   });
 });

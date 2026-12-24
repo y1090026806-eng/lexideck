@@ -1,12 +1,14 @@
 import type { Material } from '../schema/material';
 import type { MediaAsset } from '../schema/media';
 import type { ClassProfile, MemoryEvent } from '../schema/memory';
+import type { QuarantinedRecord } from './quarantine';
 
 export type {
   ClassProfile,
   Material,
   MediaAsset,
   MemoryEvent,
+  QuarantinedRecord,
 };
 
 /** A `QUESTION_RESULT` event is upserted by its natural question key. */
@@ -62,6 +64,12 @@ export interface IStorageAdapter {
   getMeta?(key: string): Promise<unknown | undefined>;
   setMeta?(key: string, value: unknown): Promise<void>;
   deleteMeta?(key: string): Promise<void>;
+
+  /**
+   * Optional capability: rows that list reads skipped because they failed
+   * validation. They stay untouched in storage (never auto-deleted).
+   */
+  listQuarantined?(): QuarantinedRecord[];
 }
 
 /**

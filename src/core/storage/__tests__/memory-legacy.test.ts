@@ -1,8 +1,6 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ZodError } from 'zod';
 import { MemoryEventSchema } from '../../schema/memory';
-import { SchemaMigrationError } from '../../schema/migrations';
 import {
   T0,
   annotationEvent,
@@ -57,31 +55,40 @@ describe('legacy raw memory records read through the adapter', () => {
     expect(await countRows(h, 'memory_events')).toBe(4);
   });
 
-  it('rejects a raw row with a future schemaVersion on read', async () => {
+  it('quarantines a raw row with a future schemaVersion on read', async () => {
     const h = createHarness('memory-legacy-future');
     await putRaw(h, 'memory_events', {
       ...wordLookupEvent('raw-future', 'c-1', 'm-1', T0 + 1),
       schemaVersion: 2,
     });
 
-    await expect(h.adapter.queryMemoryEvents({})).rejects.toBeInstanceOf(
-      SchemaMigrationError,
-    );
+    await h.adapter.appendMemoryEvent(wordLookupEvent('ok', 'c-1', 'm-1', T0 + 2));
+    expect((await h.adapter.queryMemoryEvents({})).map((event) => event.id)).toEqual(['ok']);
+    expect(h.adapter.listQuarantined()).toEqual([
+      expect.objectContaining({ table: 'memory_events', id: 'raw-future' }),
+    ]);
+    expect(h.adapter.listQuarantined()[0]?.detail).toContain('cannot downgrade');
+    expect(await countRows(h, 'memory_events')).toBe(2);
     expect(
       (await h.adapter.queryMemoryEvents({ type: 'ANNOTATION' })).length,
     ).toBe(0);
   });
 
-  it('rejects a raw row that fails the event schema on read', async () => {
+  it('quarantines a raw row that fails the event schema on read, until it is deleted', async () => {
     const h = createHarness('memory-legacy-invalid');
     await putRaw(h, 'memory_events', {
       ...legacyRecord(annotationEvent('raw-bad', 'c-1', 'm-1', T0 + 1)),
       style: 'strike',
     });
 
-    await expect(h.adapter.queryMemoryEvents({})).rejects.toBeInstanceOf(ZodError);
-    await expect(
-      h.adapter.queryMemoryEvents({ materialId: 'm-1' }),
-    ).rejects.toBeInstanceOf(ZodError);
+    await expect(h.adapter.queryMemoryEvents({})).resolves.toEqual([]);
+    await expect(h.adapter.queryMemoryEvents({ materialId: 'm-1' })).resolves.toEqual([]);
+    const [entry] = h.adapter.listQuarantined();
+    expect(entry).toMatchObject({ table: 'memory_events', id: 'raw-bad' });
+    expect(entry?.raw).toMatchObject({ style: 'strike' });
+    expect(await countRows(h, 'memory_events')).toBe(1);
+
+    await h.adapter.deleteMemoryEvent('raw-bad');
+    expect(h.adapter.listQuarantined()).toEqual([]);
   });
 });

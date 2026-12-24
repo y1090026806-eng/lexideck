@@ -153,7 +153,7 @@ describe('material validation and schema versions', () => {
     await expect(h.adapter.getMaterial('m-future')).resolves.toBeUndefined();
   });
 
-  it('rejects reading a persisted future schemaVersion (v2) row on get and list', async () => {
+  it('rejects a future schemaVersion (v2) row on get, and quarantines it on list', async () => {
     const h = createHarness('material-future-read');
     await putRaw(h, 'materials', {
       ...materialFixture('m-future'),
@@ -163,9 +163,13 @@ describe('material validation and schema versions', () => {
     await expect(h.adapter.getMaterial('m-future')).rejects.toBeInstanceOf(
       SchemaMigrationError,
     );
-    await expect(h.adapter.listMaterials()).rejects.toBeInstanceOf(
-      SchemaMigrationError,
-    );
+    await h.adapter.saveMaterial(materialFixture('m-ok'));
+    // One unreadable row must not take the whole library down with it.
+    expect((await h.adapter.listMaterials()).map((item) => item.id)).toEqual(['m-ok']);
+    expect(h.adapter.listQuarantined()).toEqual([
+      expect.objectContaining({ table: 'materials', id: 'm-future' }),
+    ]);
+    expect(h.adapter.listQuarantined()[0]?.detail).toContain('cannot downgrade');
     // The future row is never silently downgraded or rewritten.
     const raw = await readRaw(h, 'materials', 'm-future');
     expect(raw?.schemaVersion).toBe(2);
