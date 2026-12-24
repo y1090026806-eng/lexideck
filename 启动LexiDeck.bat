@@ -13,5 +13,6 @@ if not exist "node_modules" (
     call npm install
 )
 
-call npm run dev -- --port 5173 --strictPort --open
+start /b "" cmd /c "timeout /t 2 /nobreak >nul && start \"\" \"http://localhost:5173/\""
+call npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 if errorlevel 1 pause

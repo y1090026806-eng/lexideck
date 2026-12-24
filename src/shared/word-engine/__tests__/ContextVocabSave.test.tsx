@@ -55,8 +55,8 @@ function popover(): HTMLElement | null {
 
 describe('WordEngineProvider context-vocab saving', () => {
   it('does not render the add-vocab entry when no save callback is supplied', () => {
-    renderEngine();
-    fireEvent.click(token('destination'));
+    renderEngine({ text: 'The xyzzy is far from the address.' });
+    fireEvent.click(token('xyzzy'));
     expect(screen.getByTestId('not-found')).toBeInTheDocument();
     expect(popover()).toBeInTheDocument();
     expect(screen.queryByTestId('popover-add-vocab')).toBeNull();

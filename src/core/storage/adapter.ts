@@ -28,6 +28,14 @@ export interface StorageMetaStore {
   deleteMeta(key: string): Promise<void>;
 }
 
+/** Metadata describing the active storage backend (when exposed). */
+export interface StorageBackendInfo {
+  kind: 'indexeddb' | 'file-server';
+  dataDir?: string;
+  snapshotCount?: number;
+  updatedAt?: number | null;
+}
+
 /**
  * The only storage contract the rest of the app may depend on. React UI code
  * and services must never touch Dexie directly.
@@ -41,6 +49,9 @@ export interface StorageMetaStore {
  * deterministic (materials newest-first, classes/media/events chronological).
  */
 export interface IStorageAdapter {
+  /** Optional discriminator identifying the backing persistence engine. */
+  readonly backendKind?: 'indexeddb' | 'file-server';
+
   getMaterial(id: string): Promise<Material | undefined>;
   listMaterials(): Promise<Material[]>;
   saveMaterial(material: Material): Promise<void>;
@@ -70,6 +81,12 @@ export interface IStorageAdapter {
    * validation. They stay untouched in storage (never auto-deleted).
    */
   listQuarantined?(): QuarantinedRecord[];
+
+  /** Optional capability: exposes file-server location and snapshot count. */
+  getBackendInfo?(): Promise<StorageBackendInfo | null>;
+
+  /** Optional capability: persists a safety snapshot before risky operations. */
+  createSnapshot?(reason?: string): Promise<void>;
 }
 
 /**

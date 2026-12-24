@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 import { Download, Upload } from 'lucide-react';
 import { useStorage } from '../../app/storage-context';
-import { useAppStore } from '../../app/useAppStore';
-import { exportLibraryZip, importLibraryZip } from '../../core/services/backup/zip-backup';
+import { exportLibraryZip } from '../../core/services/backup/zip-backup';
+import type { SmartImportSummary } from '../../core/services/backup/sync-pack';
+import { recordExportCompleted } from '../../core/services/backup/sync-tracker';
 import { formatBytes, getStorageHealth } from '../../core/services/storage-health/persistence';
 import type { StorageHealth } from '../../core/services/storage-health/persistence';
+import { BackupImportModal } from '../shared/BackupImportModal';
+import { downloadBlob } from '../shared/download-blob';
 
 interface BackupStatus {
   tone: 'ok' | 'error';
@@ -67,9 +70,10 @@ function StorageHealthNote(): ReactNode {
 /** Teaching-library .zip export/import controls for the analytics center. */
 export function AnalyticsBackupBar({ onImported }: AnalyticsBackupBarProps): ReactNode {
   const storage = useStorage();
-  const [busy, setBusy] = useState<'export' | 'import' | null>(null);
+  const [busy, setBusy] = useState<'export' | null>(null);
   const [status, setStatus] = useState<BackupStatus | null>(null);
   const [details, setDetails] = useState<string[]>([]);
+  const [importFile, setImportFile] = useState<File | null>(null);
 
   const handleExport = async (): Promise<void> => {
     if (busy !== null) {
@@ -80,17 +84,8 @@ export function AnalyticsBackupBar({ onImported }: AnalyticsBackupBarProps): Rea
     setDetails([]);
     try {
       const result = await exportLibraryZip(storage);
-      if (typeof URL.createObjectURL !== 'function') {
-        throw new Error('当前环境不支持浏览器文件下载');
-      }
-      const url = URL.createObjectURL(result.blob);
-      const anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = result.filename;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadBlob(result.blob, result.filename);
+      recordExportCompleted();
       setStatus({
         tone: 'ok',
         text: `已导出 ${result.filename}（班级 ${result.stats.classes} · 资料 ${result.stats.materials} · 记忆 ${result.stats.memoryEvents} · 音频 ${result.stats.mediaAssets}${result.quarantined > 0 ? ` · 另含 ${result.quarantined} 条损坏记录原样存档` : ''}）`,
@@ -102,37 +97,29 @@ export function AnalyticsBackupBar({ onImported }: AnalyticsBackupBarProps): Rea
     }
   };
 
-  const handleImport = async (event: ChangeEvent<HTMLInputElement>): Promise<void> => {
+  const handleImport = (event: ChangeEvent<HTMLInputElement>): void => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (file === undefined || busy !== null) {
       return;
     }
-    setBusy('import');
     setStatus(null);
     setDetails([]);
-    try {
-      const summary = await importLibraryZip(storage, file);
-      const [classes, materials] = await Promise.all([
-        storage.listClasses(),
-        storage.listMaterials(),
-      ]);
-      useAppStore.getState().hydrate(classes, materials);
-      onImported();
-      const nextDetails = [
-        ...summary.skipped.map((item) => `跳过：${item}`),
-        ...summary.warnings.map((item) => `告警：${item}`),
-      ];
-      setDetails(nextDetails);
-      setStatus({
-        tone: 'ok',
-        text: `导入完成：班级 ${summary.classes} · 资料 ${summary.materials} · 记忆 ${summary.memoryEvents} · 音频 ${summary.mediaAssets}${summary.skipped.length > 0 ? ` · 跳过 ${summary.skipped.length} 条` : ''}`,
-      });
-    } catch (error) {
-      setStatus({ tone: 'error', text: `导入失败：${describeError(error)}` });
-    } finally {
-      setBusy(null);
-    }
+    setImportFile(file);
+  };
+
+  const handleImported = (summary: SmartImportSummary): void => {
+    setImportFile(null);
+    onImported();
+    const nextDetails = [
+      ...summary.skipped.map((item) => `跳过：${item}`),
+      ...summary.warnings.map((item) => `告警：${item}`),
+    ];
+    setDetails(nextDetails);
+    setStatus({
+      tone: 'ok',
+      text: `合并完成：资料 +${summary.materialsAdded} / 更新 ${summary.materialsUpdated} / 保留本机 ${summary.materialsKeptLocal} · 记忆 +${summary.memoryAdded} / 更新 ${summary.memoryUpdated} · 音频 +${summary.mediaAdded}${summary.skipped.length > 0 ? ` · 跳过 ${summary.skipped.length} 条` : ''}`,
+    });
   };
 
   return (
@@ -150,14 +137,14 @@ export function AnalyticsBackupBar({ onImported }: AnalyticsBackupBarProps): Rea
         </button>
         <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-within:ring-2 focus-within:ring-sky-400">
           <Upload className="h-4 w-4" aria-hidden="true" />
-          {busy === 'import' ? '正在恢复…' : '导入 .zip 恢复'}
+          导入 .zip 合并恢复
           <input
             type="file"
             data-testid="backup-import-input"
             accept=".zip,application/zip"
             disabled={busy !== null}
             className="sr-only"
-            onChange={(event) => void handleImport(event)}
+            onChange={handleImport}
           />
         </label>
       </div>
@@ -187,6 +174,13 @@ export function AnalyticsBackupBar({ onImported }: AnalyticsBackupBarProps): Rea
             <li key={`${index}-${item}`}>{item}</li>
           ))}
         </ul>
+      ) : null}
+      {importFile !== null ? (
+        <BackupImportModal
+          file={importFile}
+          onClose={() => setImportFile(null)}
+          onImported={handleImported}
+        />
       ) : null}
     </div>
   );

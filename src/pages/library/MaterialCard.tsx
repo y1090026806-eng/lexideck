@@ -1,4 +1,4 @@
-import { BookOpen, Clock, Trash2 } from 'lucide-react';
+import { BookOpen, Clock, PackageCheck, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Material } from '../../core/schema';
 import { SOURCE_TYPE_LABELS, formatUpdatedAt } from '../shared/material-labels';
@@ -11,6 +11,7 @@ export interface MaterialCardProps {
   /** The confirmed delete for this card is in flight. */
   deleting: boolean;
   onStartTeach: (material: Material) => void;
+  onExportLesson?: (material: Material) => void;
   onRequestDelete: (material: Material) => void;
   onCancelDelete: (material: Material) => void;
   onConfirmDelete: (material: Material) => void;
@@ -25,6 +26,7 @@ export function MaterialCard({
   pendingDelete,
   deleting,
   onStartTeach,
+  onExportLesson,
   onRequestDelete,
   onCancelDelete,
   onConfirmDelete,
@@ -123,6 +125,18 @@ export function MaterialCard({
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             开始讲评
           </button>
+          {onExportLesson !== undefined ? (
+            <button
+              type="button"
+              data-testid={`export-lesson-${material.id}`}
+              title="导出本课随身包（发微信/拷U盘带去教室）"
+              aria-label={`导出《${material.title}》随身包`}
+              onClick={() => onExportLesson(material)}
+              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <PackageCheck className="h-4 w-4" aria-hidden="true" />
+            </button>
+          ) : null}
           <button
             type="button"
             data-testid={`delete-material-${material.id}`}

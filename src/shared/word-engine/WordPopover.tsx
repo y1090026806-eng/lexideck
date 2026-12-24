@@ -1,7 +1,7 @@
 import type { CSSProperties, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { NOT_FOUND_MESSAGE } from '../../core/services/dict/types';
-import type { LookupResult } from '../../core/services/dict/types';
+import type { CurriculumLevel, LookupResult } from '../../core/services/dict/types';
 import { ContextVocabAdd } from './ContextVocabAdd';
 import { POPOVER_ESTIMATED_HEIGHT, POPOVER_MARGIN, POPOVER_WIDTH, computePopoverPosition } from './popover-position';
 import { isSpeechSupported, speakWord } from './speech';
@@ -41,6 +41,13 @@ export interface WordPopoverProps {
 const BTN = 'inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60';
 const GRID = 'rounded-xl border border-slate-200 bg-white p-4 text-slate-800 shadow-xl';
 
+const CURRICULUM_BADGES: Readonly<Record<CurriculumLevel, { label: string; className: string }>> = {
+  basic: { label: '课标·基础', className: 'bg-sky-50 text-sky-700' },
+  compulsory: { label: '课标·必修 *', className: 'bg-indigo-50 text-indigo-700' },
+  selective: { label: '课标·选必 **', className: 'bg-violet-50 text-violet-700' },
+  reference: { label: '课标·附表', className: 'bg-slate-100 text-slate-600' },
+};
+
 /**
  * The single lookup popover, rendered into `document.body` via a portal. It is
  * presentational: all recording state and close/listener logic stays in
@@ -57,6 +64,7 @@ export function WordPopover({ active, popoverRef, onClose, onToggleFlag, onSaveS
   const width = Math.max(0, Math.min(preferredWidth, viewport.width - position.left - POPOVER_MARGIN));
   const maxHeight = Math.max(0, viewport.height - position.top - POPOVER_MARGIN);
   const { lookup } = active;
+  const curriculumBadge = lookup.curriculumLevel !== undefined ? CURRICULUM_BADGES[lookup.curriculumLevel] : undefined;
   const speechSupported = isSpeechSupported();
   const spoken = lookup.surface || lookup.word;
   // `baseMeaning` already falls back to the dictionary meaning when the
@@ -85,6 +93,15 @@ export function WordPopover({ active, popoverRef, onClose, onToggleFlag, onSaveS
           <span data-testid="popover-word" className="text-lg font-semibold">{spoken}</span>
           {lookup.phonetic ? <span data-testid="popover-phonetic" className="text-sm text-slate-500">{lookup.phonetic}</span> : null}
           {lookup.pos ? <span data-testid="popover-pos" className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-600">{lookup.pos}</span> : null}
+          {curriculumBadge ? (
+            <span
+              data-testid="curriculum-level"
+              data-level={lookup.curriculumLevel}
+              className={`rounded px-1.5 py-0.5 text-xs font-medium ${curriculumBadge.className}`}
+            >
+              {curriculumBadge.label}
+            </span>
+          ) : null}
           {lookup.isFamiliarWordNewMeaning ? (
             <span data-testid="familiar-badge" className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">熟词生义</span>
           ) : null}
@@ -119,6 +136,11 @@ export function WordPopover({ active, popoverRef, onClose, onToggleFlag, onSaveS
               <ul className="mt-1 list-disc space-y-1 pl-5">
                 {lookup.collocations.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}
               </ul>
+            </div>
+          ) : null}
+          {lookup.curriculumSource ? (
+            <div data-testid="curriculum-source" className="text-xs text-slate-400">
+              释义来源：{lookup.curriculumSource}
             </div>
           ) : null}
         </div>

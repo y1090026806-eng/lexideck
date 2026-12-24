@@ -6,8 +6,11 @@
 import { useCallback } from 'react';
 import { useAppStore } from '../../app/useAppStore';
 import {
+  BIG_SCREEN_FONT_PRESET,
+  DESKTOP_FONT_PRESET,
   PASSAGE_FONT_SIZE_STEP,
   QUESTION_FONT_SIZE_STEP,
+  isBigScreenFontPreset,
 } from '../../app/font-settings';
 import type { StepPhase } from '../../core/registry/step-types';
 
@@ -25,12 +28,15 @@ export interface StageHandlers {
   handlePassageFontIncrease: () => void;
   handleQuestionFontDecrease: () => void;
   handleQuestionFontIncrease: () => void;
+  handleToggleBigScreenFont: () => void;
 }
 
 export function useStageHandlers({ clearFocus, jumpTo }: StageHandlerDeps): StageHandlers {
   const setActiveBlockId = useAppStore((state) => state.setActiveBlockId);
   const adjustPassageFontSize = useAppStore((state) => state.adjustPassageFontSize);
   const adjustQuestionFontSize = useAppStore((state) => state.adjustQuestionFontSize);
+  const setPassageFontSize = useAppStore((state) => state.setPassageFontSize);
+  const setQuestionFontSize = useAppStore((state) => state.setQuestionFontSize);
   const openLibrary = useAppStore((state) => state.openLibrary);
   const toggleStageMode = useAppStore((state) => state.toggleStageMode);
 
@@ -65,6 +71,14 @@ export function useStageHandlers({ clearFocus, jumpTo }: StageHandlerDeps): Stag
   const handleQuestionFontIncrease = useCallback((): void => {
     adjustQuestionFontSize(QUESTION_FONT_SIZE_STEP);
   }, [adjustQuestionFontSize]);
+  const handleToggleBigScreenFont = useCallback((): void => {
+    const { passageFontSize, questionFontSize } = useAppStore.getState();
+    const target = isBigScreenFontPreset(passageFontSize, questionFontSize)
+      ? DESKTOP_FONT_PRESET
+      : BIG_SCREEN_FONT_PRESET;
+    setPassageFontSize(target.passageFontSize);
+    setQuestionFontSize(target.questionFontSize);
+  }, [setPassageFontSize, setQuestionFontSize]);
 
   return {
     handleSelectBlock,
@@ -75,5 +89,6 @@ export function useStageHandlers({ clearFocus, jumpTo }: StageHandlerDeps): Stag
     handlePassageFontIncrease,
     handleQuestionFontDecrease,
     handleQuestionFontIncrease,
+    handleToggleBigScreenFont,
   };
 }

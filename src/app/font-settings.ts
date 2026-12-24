@@ -55,6 +55,25 @@ export interface FontPrefs {
   questionFontSize: number;
 }
 
+/** Standard desktop preset (matching default passage/question sizes). */
+export const DESKTOP_FONT_PRESET: FontPrefs = {
+  passageFontSize: DEFAULT_PASSAGE_FONT_SIZE,
+  questionFontSize: DEFAULT_QUESTION_FONT_SIZE,
+};
+
+/** One-tap classroom big-screen preset for back-row readability. */
+export const BIG_SCREEN_FONT_PRESET: FontPrefs = {
+  passageFontSize: 32,
+  questionFontSize: 26,
+};
+
+export function isBigScreenFontPreset(passageFontSize: number, questionFontSize: number): boolean {
+  return (
+    passageFontSize === BIG_SCREEN_FONT_PRESET.passageFontSize &&
+    questionFontSize === BIG_SCREEN_FONT_PRESET.questionFontSize
+  );
+}
+
 /** Validates a persisted value; anything malformed falls back to `null` (defaults). */
 export function parseFontPrefs(value: unknown): FontPrefs | null {
   const parsed = FontPrefsSchema.safeParse(value);

@@ -1,5 +1,5 @@
 import type { ContextVocabItem } from '../../schema/common';
-import coreDictJson from './core-dict.json';
+import { DEFAULT_DICT } from './default-dict';
 import { getLemmaCandidates, normalizeWord } from './lemmatizer';
 import {
   NOT_FOUND_MESSAGE,
@@ -9,13 +9,6 @@ import {
   type LookupResult,
   type LookupSource,
 } from './types';
-
-/**
- * Built-in offline dictionary (`core-dict.json`). A caller-supplied `dict`
- * replaces it entirely: `lookupWord({ word, dict: {} })` never falls back to
- * the bundled file.
- */
-const DEFAULT_DICT: CoreDict = coreDictJson;
 
 function isDictEntry(value: unknown): value is DictEntry {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
@@ -152,6 +145,8 @@ export function lookupWord(input: LookupInput): LookupResult {
   const pos = item?.pos ?? entry?.pos;
   const contextMeaning = item?.contextMeaning;
   const note = item?.note;
+  const curriculumLevel = entry?.curriculumLevel;
+  const curriculumSource = entry?.curriculumSource;
 
   const result: LookupResult = {
     found: true,
@@ -167,6 +162,8 @@ export function lookupWord(input: LookupInput): LookupResult {
     ...(phonetic !== undefined ? { phonetic } : {}),
     ...(pos !== undefined ? { pos } : {}),
     ...(note !== undefined ? { note } : {}),
+    ...(curriculumLevel !== undefined ? { curriculumLevel } : {}),
+    ...(curriculumSource !== undefined ? { curriculumSource } : {}),
     ...(item !== undefined ? { contextItem: item } : {}),
     ...(entry !== undefined ? { dictionaryEntry: entry } : {}),
   };

@@ -1,6 +1,16 @@
 import type { ContextVocabItem } from '../../schema/common';
 
 /**
+ * Curriculum standard tier for a headword from the Chinese High School English
+ * Curriculum Standard (2017 edition, 2025 revision, Appendix 2):
+ * - `basic`: compulsory education foundation vocabulary (no star)
+ * - `compulsory`: senior high compulsory course vocabulary (`*`)
+ * - `selective`: senior high selective compulsory / Gaokao vocabulary (`**`)
+ * - `reference`: appendix reference table (countries, nationalities, adjectives)
+ */
+export type CurriculumLevel = 'basic' | 'compulsory' | 'selective' | 'reference';
+
+/**
  * One curated entry in the offline high-school core dictionary.
  *
  * `word`, `phonetic`, `pos` and `meaning` are mandatory and must never be
@@ -8,6 +18,10 @@ import type { ContextVocabItem } from '../../schema/common';
  * phrase plus a concise Chinese gloss). `isFamiliarWordNewMeaning` marks a
  * familiar word whose high-school reading often tests a less obvious sense
  * ("熟词生义"), such as `address` = 处理 / `fine` = 罚款 / `stand` = 忍受.
+ *
+ * Curriculum-only entries omit IPA phonetics (`''`) and collocations (`[]`)
+ * rather than fabricating them, and carry `curriculumSource` to identify the
+ * textbook / ECDICT source of the Chinese gloss.
  */
 export interface DictEntry {
   word: string;
@@ -16,6 +30,8 @@ export interface DictEntry {
   meaning: string;
   collocations: string[];
   isFamiliarWordNewMeaning?: boolean;
+  curriculumLevel?: CurriculumLevel;
+  curriculumSource?: string;
 }
 
 /** Dictionary map keyed by lowercase base word (lemma). */
@@ -63,6 +79,10 @@ export interface LookupResult {
   note?: string;
   /** Collocation hints from the matched dictionary entry. */
   collocations: string[];
+  /** Curriculum tier when the matched dictionary entry belongs to the standard list. */
+  curriculumLevel?: CurriculumLevel;
+  /** Source label present only when the displayed meaning comes from the curriculum dataset. */
+  curriculumSource?: string;
   contextItem?: ContextVocabItem;
   dictionaryEntry?: DictEntry;
   /** Set only when `found` is false. */

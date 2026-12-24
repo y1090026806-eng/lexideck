@@ -85,6 +85,7 @@ export function TeachStagePage(): ReactNode {
     handlePassageFontIncrease,
     handleQuestionFontDecrease,
     handleQuestionFontIncrease,
+    handleToggleBigScreenFont,
   } = useStageHandlers({ clearFocus, jumpTo });
   const actions = useTeachActions({
     storage,
@@ -243,6 +244,7 @@ export function TeachStagePage(): ReactNode {
         onPassageFontIncrease={handlePassageFontIncrease}
         onQuestionFontDecrease={handleQuestionFontDecrease}
         onQuestionFontIncrease={handleQuestionFontIncrease}
+        onToggleBigScreenFont={handleToggleBigScreenFont}
         onToggleContextVocabMarks={toggleContextVocabMarks}
         onToggleTranslation={toggleTranslation}
         onToggleFullscreen={toggleFullscreen}

@@ -1,4 +1,4 @@
-import { BarChart3, Library, Settings, Sparkles, Zap } from 'lucide-react';
+import { BarChart3, FolderSync, Library, Settings, Sparkles, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ClassSwitcher } from '../shared/ClassSwitcher';
 
@@ -7,6 +7,8 @@ export interface LibraryTopbarProps {
   onAiIngest: () => void;
   onOpenApiSettings: () => void;
   onOpenAnalytics: () => void;
+  onOpenSync?: () => void;
+  syncBadge?: { kind: 'file-server' | 'pending'; count?: number } | null;
 }
 
 /**
@@ -18,6 +20,8 @@ export function LibraryTopbar({
   onAiIngest,
   onOpenApiSettings,
   onOpenAnalytics,
+  onOpenSync,
+  syncBadge,
 }: LibraryTopbarProps): ReactNode {
   return (
     <header className="border-b border-slate-200 bg-white">
@@ -33,6 +37,29 @@ export function LibraryTopbar({
         </div>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <ClassSwitcher allowCreate />
+          {onOpenSync !== undefined ? (
+            <button
+              type="button"
+              data-testid="open-sync-modal"
+              onClick={onOpenSync}
+              className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <FolderSync className="h-4 w-4" aria-hidden="true" />
+              同步 / 带课
+              {syncBadge?.kind === 'file-server' ? (
+                <span
+                  title="已接入本地文件库自动落盘"
+                  className="h-2 w-2 rounded-full bg-emerald-500"
+                  aria-label="已落盘"
+                />
+              ) : null}
+              {syncBadge?.kind === 'pending' && (syncBadge.count ?? 0) > 0 ? (
+                <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-amber-800">
+                  {syncBadge.count}
+                </span>
+              ) : null}
+            </button>
+          ) : null}
           <button
             type="button"
             data-testid="open-analytics"

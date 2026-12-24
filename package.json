@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "vite build",
+    "build:curriculum-dict": "node scripts/build-curriculum-dict.mjs",
     "build:usb": "vite build && node scripts/build-usb.mjs"
   },
   "dependencies": {

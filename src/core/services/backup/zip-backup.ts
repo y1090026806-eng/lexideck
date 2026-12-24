@@ -12,11 +12,15 @@ import type { ClassProfile, Material, MediaAsset, MediaAssetMeta, MemoryEvent } 
 import { createImportJournal, rollbackImport } from './import-journal';
 import type { ImportJournal } from './import-journal';
 
-const MANIFEST_VERSION = 1;
+export const MANIFEST_VERSION = 1;
 
-const ManifestSchema = z.object({
+export type BackupPackType = 'full' | 'lesson' | 'memory';
+
+export const ManifestSchema = z.object({
   formatVersion: z.literal(MANIFEST_VERSION),
   exportedAt: z.string(),
+  packType: z.enum(['full', 'lesson', 'memory']).optional(),
+  note: z.string().optional(),
   counts: z.object({
     classes: z.number().int().nonnegative(),
     materials: z.number().int().nonnegative(),
@@ -25,7 +29,7 @@ const ManifestSchema = z.object({
   }),
 });
 
-const BackupDbSchema = z.object({
+export const BackupDbSchema = z.object({
   classes: z.array(z.unknown()),
   materials: z.array(z.unknown()),
   memoryEvents: z.array(z.unknown()),
@@ -59,15 +63,19 @@ interface BackupDb {
   mediaMeta: unknown[];
 }
 
-function pad2(value: number): string {
+export function pad2(value: number): string {
   return String(value).padStart(2, '0');
 }
 
-function backupFilename(date: Date): string {
-  return `lexideck-backup-${date.getFullYear()}${pad2(date.getMonth() + 1)}${pad2(date.getDate())}.zip`;
+export function formatBackupDate(date: Date): string {
+  return `${date.getFullYear()}${pad2(date.getMonth() + 1)}${pad2(date.getDate())}`;
 }
 
-function parseJson(raw: string, label: string): unknown {
+function backupFilename(date: Date): string {
+  return `lexideck-backup-${formatBackupDate(date)}.zip`;
+}
+
+export function parseBackupJson(raw: string, label: string): unknown {
   try {
     return JSON.parse(raw) as unknown;
   } catch {
@@ -79,18 +87,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-function rawLabel(prefix: string, raw: unknown): string {
+export function rawBackupLabel(prefix: string, raw: unknown): string {
   if (isRecord(raw) && typeof raw.id === 'string' && raw.id !== '') {
     return `${prefix} ${raw.id}`;
   }
   return prefix;
 }
 
-function describeError(error: unknown): string {
+export function describeBackupError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-function bytesToBlob(bytes: Uint8Array, mimeType: string): Blob {
+export function bytesToBlob(bytes: Uint8Array, mimeType: string): Blob {
   const buffer = new ArrayBuffer(bytes.byteLength);
   new Uint8Array(buffer).set(bytes);
   return new Blob([buffer], { type: mimeType });
@@ -126,7 +134,7 @@ export async function exportLibraryZip(storage: IStorageAdapter): Promise<Backup
       }
     } catch (error) {
       // A corrupted audio row must not abort the whole backup.
-      mediaFailures.push({ table: 'media_assets', id: assetId, detail: describeError(error), raw: null });
+      mediaFailures.push({ table: 'media_assets', id: assetId, detail: describeBackupError(error), raw: null });
     }
   }
   const mediaMeta = mediaAssets.map(mediaAssetToMeta);
@@ -194,7 +202,7 @@ export async function importLibraryZip(
     throw new Error('备份文件缺少 manifest.json');
   }
   const manifestParsed = ManifestSchema.safeParse(
-    parseJson(await manifestEntry.async('string'), 'manifest.json'),
+    parseBackupJson(await manifestEntry.async('string'), 'manifest.json'),
   );
   if (!manifestParsed.success) {
     throw new Error('备份文件 manifest.json 格式无效或版本不受支持');
@@ -205,7 +213,7 @@ export async function importLibraryZip(
   if (dbEntry === null) {
     throw new Error('备份文件缺少 db.json');
   }
-  const dbParsed = BackupDbSchema.safeParse(parseJson(await dbEntry.async('string'), 'db.json'));
+  const dbParsed = BackupDbSchema.safeParse(parseBackupJson(await dbEntry.async('string'), 'db.json'));
   if (!dbParsed.success) {
     throw new Error('备份数据文件 db.json 结构无效');
   }
@@ -244,7 +252,7 @@ export async function importLibraryZip(
     try {
       list.push(parse(raw));
     } catch (error) {
-      summary.skipped.push(`${rawLabel(label, raw)}：${describeError(error)}`);
+      summary.skipped.push(`${rawBackupLabel(label, raw)}：${describeBackupError(error)}`);
     }
   };
   for (const raw of db.classes) collect(classes, raw, '班级', migrateClassProfile);
@@ -267,7 +275,7 @@ export async function importLibraryZip(
       mediaIds: mediaMetas.map((item) => item.id),
     });
   } catch (error) {
-    throw new Error(`读取本机现有资料失败，已取消导入（未写入任何数据）：${describeError(error)}`);
+    throw new Error(`读取本机现有资料失败，已取消导入（未写入任何数据）：${describeBackupError(error)}`);
   }
 
   // Phase 3 — write; any storage failure rolls the whole import back.
@@ -289,7 +297,7 @@ export async function importLibraryZip(
         asset = migrateMediaAsset({ ...meta, blob: bytesToBlob(bytes, meta.mimeType) });
       } catch (error) {
         // A damaged audio entry is a data problem, not a storage failure: skip it.
-        summary.skipped.push(`音频 ${meta.id}：${describeError(error)}`);
+        summary.skipped.push(`音频 ${meta.id}：${describeBackupError(error)}`);
         continue;
       }
       await storage.saveMediaAsset(asset);
@@ -304,7 +312,7 @@ export async function importLibraryZip(
       summary.memoryEvents += 1;
     }
   } catch (error) {
-    const reason = describeError(error);
+    const reason = describeBackupError(error);
     const failures = await rollbackImport(storage, journal);
     if (failures.length === 0) {
       throw new Error(`导入中途失败（${reason}），已撤销本次导入，本机资料保持导入前状态`);

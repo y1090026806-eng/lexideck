@@ -7,10 +7,13 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import type { Material } from '../../core/schema';
 import {
+  BIG_SCREEN_FONT_PRESET,
+  DESKTOP_FONT_PRESET,
   PASSAGE_FONT_SIZE_MAX,
   PASSAGE_FONT_SIZE_MIN,
   QUESTION_FONT_SIZE_MAX,
   QUESTION_FONT_SIZE_MIN,
+  isBigScreenFontPreset,
 } from '../../app/font-settings';
 import { ClassSwitcher } from '../shared/ClassSwitcher';
 import { FontSizeControl } from './FontSizeControls';
@@ -39,6 +42,7 @@ export interface TeachTopbarProps {
   onPassageFontIncrease: () => void;
   onQuestionFontDecrease: () => void;
   onQuestionFontIncrease: () => void;
+  onToggleBigScreenFont: () => void;
   onToggleContextVocabMarks: () => void;
   onToggleTranslation: () => void;
   onToggleFullscreen: () => void;
@@ -85,6 +89,7 @@ export function TeachTopbar({
   onPassageFontIncrease,
   onQuestionFontDecrease,
   onQuestionFontIncrease,
+  onToggleBigScreenFont,
   onToggleContextVocabMarks,
   onToggleTranslation,
   onToggleFullscreen,
@@ -193,6 +198,23 @@ export function TeachTopbar({
             onDecrease={onQuestionFontDecrease}
             onIncrease={onQuestionFontIncrease}
           />
+          <button
+            type="button"
+            data-testid="big-screen-font-toggle"
+            aria-pressed={isBigScreenFontPreset(passageFontSize, questionFontSize)}
+            title={
+              isBigScreenFontPreset(passageFontSize, questionFontSize)
+                ? `点击恢复标准字号（原文 ${DESKTOP_FONT_PRESET.passageFontSize}px · 题目 ${DESKTOP_FONT_PRESET.questionFontSize}px）`
+                : `一键切换教室大屏字号（原文 ${BIG_SCREEN_FONT_PRESET.passageFontSize}px · 题目 ${BIG_SCREEN_FONT_PRESET.questionFontSize}px）`
+            }
+            onClick={onToggleBigScreenFont}
+            className={[
+              TOOL_BUTTON,
+              isBigScreenFontPreset(passageFontSize, questionFontSize) ? ACTIVE_TOOL : IDLE_TOOL,
+            ].join(' ')}
+          >
+            大屏字号
+          </button>
 
           <button
             type="button"

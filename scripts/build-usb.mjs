@@ -23,11 +23,15 @@ if (!fs.existsSync(path.join(distDir, 'index.html'))) {
 // 1. 清空并重建 release/LexiDeck-USB
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(runtimeDir, { recursive: true });
-// U 盘独立浏览器数据目录：纯英文路径，避免部分系统下中文路径兼容问题。
-fs.mkdirSync(path.join(outDir, 'browser-data'), { recursive: true });
+// U 盘明文文件库目录（不再将脆弱的 Chromium browser-data 放进 U 盘）。
+fs.mkdirSync(path.join(outDir, 'data'), { recursive: true });
 
-// 2. 复制构建产物 dist/ → runtime/app/
+// 2. 复制构建产物 dist/ → runtime/app/ 以及本地文件库模块 → runtime/local-file-store.cjs
 fs.cpSync(distDir, appDir, { recursive: true, force: true });
+fs.copyFileSync(
+  path.join(scriptDir, 'local-file-store.cjs'),
+  path.join(runtimeDir, 'local-file-store.cjs'),
+);
 
 // 3. 复制当前 Node 可执行文件 → runtime/node.exe
 const nodeExePath = path.join(runtimeDir, 'node.exe');
@@ -36,21 +40,22 @@ fs.copyFileSync(process.execPath, nodeExePath);
 // 4. 生成零依赖静态服务器 runtime/server.cjs
 const serverSource = String.raw`'use strict';
 
-// LexiDeck U 盘版静态服务器：仅使用 Node 内置模块。
+// LexiDeck U 盘版静态服务器 + 本地文件库：仅使用 Node 内置模块。
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
 const { exec, spawn } = require('child_process');
+const { createLocalFileStoreHandler } = require('./local-file-store.cjs');
 
 const HOST = '127.0.0.1';
 const PORT = 5173;
 const APP_URL = 'http://localhost:5173/';
 const APP_ROOT = path.join(__dirname, 'app');
 const USB_ROOT = path.resolve(__dirname, '..');
-const BROWSER_DATA_DIR = path.join(USB_ROOT, 'browser-data');
-const CACHE_DIR = path.join(os.tmpdir(), 'lexideck-usb-cache');
-const UNPLUG_HINT = '【重要】拔出 U 盘前，请先关闭 LexiDeck 浏览器窗口，再关闭本黑框并等待 3 秒！';
+const DATA_DIR = process.env.LEXIDECK_DATA_DIR || path.join(USB_ROOT, 'data');
+const UNPLUG_HINT = '【重要】数据实时保存在 U 盘 data 文件夹；下课关闭本黑框并等待 2 秒后即可安全拔盘！';
+
+const fileStore = createLocalFileStoreHandler({ dataDir: DATA_DIR });
 
 // .mjs 必须返回 application/javascript，否则 PDF Worker（module worker）无法加载。
 const MIME_TYPES = {
@@ -107,34 +112,18 @@ function openBrowser() {
   }
   const browserExe = findBrowser();
   if (!browserExe) {
-    console.log('================================================================');
-    console.log('未检测到 Edge/Chrome，已回退系统默认浏览器，本次数据不会存在 U 盘，下课请手动导出 .zip');
-    console.log('================================================================');
     openDefaultBrowser();
     return;
   }
-  try {
-    fs.mkdirSync(BROWSER_DATA_DIR, { recursive: true });
-    fs.mkdirSync(CACHE_DIR, { recursive: true });
-  } catch (err) {}
   console.log('已检测到浏览器：' + browserExe);
-  console.log('浏览器数据目录：' + BROWSER_DATA_DIR);
+  console.log('本地文件库目录：' + DATA_DIR);
   try {
-    const child = spawn(browserExe, [
-      '--user-data-dir=' + BROWSER_DATA_DIR,
-      '--disk-cache-dir=' + CACHE_DIR,
-      '--no-first-run',
-      '--no-default-browser-check',
-      '--disable-background-mode',
-      APP_URL,
-    ], { detached: true, stdio: 'ignore' });
+    const child = spawn(browserExe, [APP_URL], { detached: true, stdio: 'ignore' });
     child.on('error', function () {
-      console.log('未检测到 Edge/Chrome，已回退系统默认浏览器，本次数据不会存在 U 盘，下课请手动导出 .zip');
       openDefaultBrowser();
     });
     child.unref();
   } catch (err) {
-    console.log('未检测到 Edge/Chrome，已回退系统默认浏览器，本次数据不会存在 U 盘，下课请手动导出 .zip');
     openDefaultBrowser();
   }
 }
@@ -186,11 +175,23 @@ function sendFile(filePath, res, headOnly) {
 }
 
 const server = http.createServer(function (req, res) {
+  const reqUrl = req.url || '/';
+  if (reqUrl.indexOf('/api/local-store') === 0) {
+    fileStore
+      .handle(req, res)
+      .then(function (handled) {
+        if (!handled) sendText(res, 404, 'Not Found');
+      })
+      .catch(function (err) {
+        sendText(res, 500, err && err.message ? err.message : 'Internal Server Error');
+      });
+    return;
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     sendText(res, 405, 'Method Not Allowed');
     return;
   }
-  const filePath = resolveRequestPath(req.url || '/');
+  const filePath = resolveRequestPath(reqUrl);
   if (filePath === null) {
     sendText(res, 400, 'Bad Request');
     return;
@@ -253,35 +254,33 @@ fs.writeFileSync(path.join(outDir, '双击启动LexiDeck.bat'), batLines.join('\
 // 6. 备份目录与教室使用说明
 fs.mkdirSync(backupDir, { recursive: true });
 const guideText = [
-  'LexiDeck 教室使用说明（U 盘便携版）',
+  'LexiDeck 教室使用说明（U 盘便携版 · 本地文件库架构）',
   '',
-  '一、插盘即用（免每日导入导出）',
-  '1. 将 U 盘插入教室电脑，打开 U 盘中的 LexiDeck 文件夹。',
-  '2. 双击「双击启动LexiDeck.bat」，黑色窗口会自动检测 Edge / Chrome，并用 U 盘中的独立浏览器数据启动 http://localhost:5173/ 。',
-  '3. 你的课堂数据（班级、资料、学情记忆等）保存在 U 盘 LexiDeck-USB\\browser-data 文件夹中，插到其他教室电脑也能直接接着用，无需每天导入导出。',
-  '4. 网页缓存放在教室电脑临时目录（lexideck-usb-cache），以加快速度并延长 U 盘寿命。',
-  '5. 若电脑未安装 Edge / Chrome，黑色窗口会给出警告并回退系统默认浏览器。此时本次数据不会存在 U 盘，下课前请务必手动导出 .zip 备份。',
+  '一、插盘即用（告别浏览器缓存丢失与拔盘损毁）',
+  '1. 将 U 盘插入教室电脑，打开 U 盘中的 LexiDeck-USB 文件夹。',
+  '2. 双击「双击启动LexiDeck.bat」，黑色窗口会启动本地文件库服务，并打开 http://localhost:5173/ 。',
+  '3. 你的全部课堂数据（班级、资料、学情记忆、听力音频与自动快照）均实时保存在 U 盘 data 文件夹中。',
+  '   即使教室电脑有冰点还原或清理浏览器缓存，数据也不会丢失；插到任意教室的 Edge/Chrome 打开都是同一份数据。',
+  '4. 个人电脑与教室大屏的字号偏好各自独立保存，插同一 U 盘上课互不干扰。',
   '',
-  '二、下课安全拔盘（必须遵守）',
-  '1. 先关闭 LexiDeck 浏览器窗口（务必确认窗口已完全关闭，不能只最小化）。',
-  '2. 再关闭黑色窗口，并等待至少 3 秒。',
-  '3. 上述两步完成后再拔出 U 盘，避免数据损坏或 U 盘被后台进程占用。',
+  '二、下课安全拔盘',
+  '1. 关闭黑色窗口并等待至少 2 秒（确认写入已落盘）。',
+  '2. 使用系统“安全删除硬件”拔出 U 盘即可。',
   '',
-  '三、每周 .zip 备份（建议）',
-  '1. 每周在办公室电脑上保留一份 .zip 备份：打开 LexiDeck，进入「学情与备份」→「教学库备份」，点击「导出 .zip 备份」。',
-  '2. 将下载的 .zip 文件复制到本 U 盘「备份放这里」文件夹，并同步在办公室电脑保存一份，防止 U 盘丢失或损坏。',
-  '3. 需要恢复时，在「学情与备份」→「教学库备份」点击「导入 .zip 恢复」，选择备份文件，导入采用合并方式，等待提示完成后再上课。',
-  '4. 备份包含班级、资料、学情记忆和音频，不包含本地 API Key。',
+  '三、微信传单课随身包与定期备份',
+  '1. 忘带 U 盘时，可在个人电脑资料库卡片点「随身包」图标（或顶栏「同步 / 带课」），导出轻量 .zip 发微信文件传输助手。',
+  '2. 在教室直接把 .zip 拖进资料库页面，预览差异后一键合并；下课导出「今日学情回传包」发回个人电脑合并即可。',
+  '3. 建议每周在「同步 / 带课」或「学情与备份」导出整库完整包 .zip，放入本 U 盘「备份放这里」文件夹并留存一份在个人电脑。',
+  '4. 备份与 data 文件夹均不包含本地 API Key（API Key 仅保存在对应电脑的浏览器中）。',
   '',
   '四、日后升级软件时的注意事项',
-  '- 升级软件时，切勿覆盖或删除 U 盘里的 browser-data 文件夹！该文件夹保存着你的课堂浏览器数据。',
-  '- 升级时只替换 runtime、双击启动LexiDeck.bat 等程序文件，保留 browser-data 和「备份放这里」文件夹。',
+  '- 升级软件时，切勿覆盖或删除 U 盘里的 data 文件夹！该文件夹保存着你的全部课堂数据与历史快照。',
+  '- 升级时只替换 runtime、双击启动LexiDeck.bat 等程序文件，保留 data 和「备份放这里」文件夹。',
   '',
   '五、其他注意事项',
-  '- 上课期间请最小化黑色窗口，不要提前关闭！关闭黑色窗口后网页将无法访问，课堂数据也可能无法保存。',
-  '- 拔出 U 盘前，请先关闭 LexiDeck 浏览器窗口，再关闭本黑框并等待 3 秒！',
+  '- 上课期间请最小化黑色窗口，不要提前关闭！',
   '- 若 5173 端口已被占用，程序会自动打开已在运行的 LexiDeck 页面后退出，无需重复启动。',
-  '- U 盘中的备份 .zip 含学生数据，请勿上传到公开网络或 GitHub 仓库。',
+  '- U 盘中的 data 文件夹和备份 .zip 含学生学情数据，请勿上传到公开网络。',
   '',
 ].join('\r\n');
 fs.writeFileSync(path.join(outDir, '教室使用说明.txt'), '\uFEFF' + guideText, 'utf8');
