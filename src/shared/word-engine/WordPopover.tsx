@@ -1,9 +1,9 @@
-import type { RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { NOT_FOUND_MESSAGE } from '../../core/services/dict/types';
 import type { LookupResult } from '../../core/services/dict/types';
 import { ContextVocabAdd } from './ContextVocabAdd';
-import { POPOVER_MARGIN, POPOVER_WIDTH, computePopoverPosition } from './popover-position';
+import { POPOVER_ESTIMATED_HEIGHT, POPOVER_MARGIN, POPOVER_WIDTH, computePopoverPosition } from './popover-position';
 import { isSpeechSupported, speakWord } from './speech';
 import type { AnchorRect, SaveContextVocabHandler } from './types';
 
@@ -34,6 +34,8 @@ export interface WordPopoverProps {
    * inline form that hands the new `ContextVocabItem` to this callback.
    */
   onSaveContextVocab?: SaveContextVocabHandler;
+  /** Classroom text scale (1 = default). Scales text and width together. */
+  scale?: number;
 }
 
 const BTN = 'inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60';
@@ -44,10 +46,15 @@ const GRID = 'rounded-xl border border-slate-200 bg-white p-4 text-slate-800 sha
  * presentational: all recording state and close/listener logic stays in
  * `WordEngineProvider`, so the popover can be mounted and tested in isolation.
  */
-export function WordPopover({ active, popoverRef, onClose, onToggleFlag, onSaveSentence, onSaveContextVocab }: WordPopoverProps) {
+export function WordPopover({ active, popoverRef, onClose, onToggleFlag, onSaveSentence, onSaveContextVocab, scale = 1 }: WordPopoverProps) {
   const viewport = { width: window.innerWidth, height: window.innerHeight };
-  const position = computePopoverPosition(active.anchorRect, viewport);
-  const width = Math.max(0, Math.min(POPOVER_WIDTH, viewport.width - position.left - POPOVER_MARGIN));
+  const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+  const preferredWidth = Math.round(POPOVER_WIDTH * safeScale);
+  const position = computePopoverPosition(active.anchorRect, viewport, {
+    width: preferredWidth,
+    height: Math.round(POPOVER_ESTIMATED_HEIGHT * safeScale),
+  });
+  const width = Math.max(0, Math.min(preferredWidth, viewport.width - position.left - POPOVER_MARGIN));
   const maxHeight = Math.max(0, viewport.height - position.top - POPOVER_MARGIN);
   const { lookup } = active;
   const speechSupported = isSpeechSupported();
@@ -69,8 +76,9 @@ export function WordPopover({ active, popoverRef, onClose, onToggleFlag, onSaveS
       aria-label="查词结果"
       data-testid="word-engine-popover"
       data-placement={position.placement}
-      style={{ position: 'fixed', left: position.left, top: position.top, width, maxHeight, overflowY: 'auto', zIndex: 60 }}
-      className={GRID}
+      data-scale={safeScale}
+      style={{ position: 'fixed', left: position.left, top: position.top, width, maxHeight, overflowY: 'auto', zIndex: 60, '--lexi-scale': String(safeScale) } as CSSProperties}
+      className={`lexi-scaled ${GRID}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">

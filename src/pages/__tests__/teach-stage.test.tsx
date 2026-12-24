@@ -160,27 +160,28 @@ describe('TeachStagePage 外壳与顶栏', () => {
     expect(screen.getByTestId('question-font-value')).toHaveTextContent('18px');
 
     fireEvent.click(screen.getByTestId('question-font-increase'));
-    expect(reader()).toHaveAttribute('data-font-size', '20');
-    expect(reader()).toHaveAttribute('data-question-font-size', '20');
+    expect(reader()).toHaveAttribute('data-font-size', '22');
+    expect(reader()).toHaveAttribute('data-question-font-size', '22');
     expect(reader()).toHaveAttribute('data-passage-font-size', '20');
-    expect(reader().style.getPropertyValue('--lexi-question-fs')).toBe('20px');
+    expect(reader().style.getPropertyValue('--lexi-question-fs')).toBe('22px');
     expect(reader().style.getPropertyValue('--lexi-passage-fs')).toBe('20px');
-    expect(screen.getByTestId('question-font-value')).toHaveTextContent('20px');
+    expect(reader().style.getPropertyValue('--lexi-scale')).toBe('1.22');
+    expect(screen.getByTestId('question-font-value')).toHaveTextContent('22px');
     expect(screen.getByTestId('passage-font-value')).toHaveTextContent('20px');
 
     fireEvent.click(screen.getByTestId('passage-font-increase'));
-    expect(reader()).toHaveAttribute('data-passage-font-size', '22');
-    expect(reader()).toHaveAttribute('data-question-font-size', '20');
-    expect(reader().style.getPropertyValue('--lexi-passage-fs')).toBe('22px');
-    expect(reader().style.getPropertyValue('--lexi-question-fs')).toBe('20px');
-    expect(topbar()).toHaveAttribute('data-font-passage', '22');
-    expect(topbar()).toHaveAttribute('data-font-question', '20');
+    expect(reader()).toHaveAttribute('data-passage-font-size', '24');
+    expect(reader()).toHaveAttribute('data-question-font-size', '22');
+    expect(reader().style.getPropertyValue('--lexi-passage-fs')).toBe('24px');
+    expect(reader().style.getPropertyValue('--lexi-question-fs')).toBe('22px');
+    expect(topbar()).toHaveAttribute('data-font-passage', '24');
+    expect(topbar()).toHaveAttribute('data-font-question', '22');
 
     for (let step = 0; step < 10; step += 1) {
       fireEvent.click(screen.getByTestId('question-font-increase'));
     }
-    expect(reader()).toHaveAttribute('data-question-font-size', '30');
-    expect(reader().style.getPropertyValue('--lexi-question-fs')).toBe('30px');
+    expect(reader()).toHaveAttribute('data-question-font-size', '40');
+    expect(reader().style.getPropertyValue('--lexi-question-fs')).toBe('40px');
     expect(screen.getByTestId('question-font-increase')).toBeDisabled();
     expect(screen.getByTestId('question-font-decrease')).toBeEnabled();
     expect(screen.getByTestId('passage-font-increase')).toBeEnabled();
@@ -188,7 +189,7 @@ describe('TeachStagePage 外壳与顶栏', () => {
     for (let step = 0; step < 10; step += 1) {
       fireEvent.click(screen.getByTestId('passage-font-increase'));
     }
-    expect(reader()).toHaveAttribute('data-passage-font-size', '36');
+    expect(reader()).toHaveAttribute('data-passage-font-size', '48');
     expect(screen.getByTestId('passage-font-increase')).toBeDisabled();
 
     for (let step = 0; step < 12; step += 1) {

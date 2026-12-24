@@ -16,6 +16,27 @@ import type { AccuracyRow } from '../../core/services/ingest/accuracy-parser';
 import type { IStorageAdapter, QuestionResultEvent } from '../../core/storage/adapter';
 import { useAppStore } from '../../app/useAppStore';
 import { indexQuestionsByNumber, normalizeQuestionNumber } from './question-index';
+import { rebaseAnnotationsForMaterialEdit } from '../../core/services/annotation/rebase';
+
+/**
+ * After a successful material save, move paragraph annotations (all classes)
+ * so they stay on the same words. A failure here never undoes the save; it is
+ * reported so the teacher knows some marks may need re-checking.
+ */
+async function syncAnnotations(
+  storage: IStorageAdapter,
+  previous: Material,
+  next: Material,
+): Promise<string> {
+  try {
+    const plan = await rebaseAnnotationsForMaterialEdit(storage, previous, next);
+    return plan.deletions.length > 0
+      ? `；${plan.deletions.length} 处批注所标的文字已被改写，已移除`
+      : '';
+  } catch (cause) {
+    return `；批注位置同步失败（${messageOf(cause)}），请检查本段批注`;
+  }
+}
 
 export interface SaveOutcome {
   ok: boolean;
@@ -138,9 +159,10 @@ export function useTeachActions({
       }
       try {
         await storage.saveMaterial(parsed.data);
+        const annotationNote = await syncAnnotations(storage, material, parsed.data);
         upsertMaterial(parsed.data);
         refreshQuestionResults();
-        return { ok: true, message: '已保存修改' };
+        return { ok: true, message: `已保存修改${annotationNote}` };
       } catch (cause) {
         return { ok: false, message: `保存失败：${messageOf(cause)}` };
       }
@@ -170,9 +192,10 @@ export function useTeachActions({
       }
       try {
         await storage.saveMaterial(parsed.data);
+        const annotationNote = await syncAnnotations(storage, material, parsed.data);
         upsertMaterial(parsed.data);
         refreshQuestionResults();
-        return { ok: true, message: '已保存修改' };
+        return { ok: true, message: `已保存修改${annotationNote}` };
       } catch (cause) {
         return { ok: false, message: `保存失败：${messageOf(cause)}` };
       }

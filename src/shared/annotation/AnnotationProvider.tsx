@@ -31,6 +31,11 @@ export interface AnnotationProviderProps {
   storage: IStorageAdapter;
   classId: string | null;
   materialId: string;
+  /**
+   * Changing this value reloads the persisted annotations (e.g. the material's
+   * `updatedAt`, because saving an edit may move or remove annotations).
+   */
+  reloadKey?: string | number;
   children: ReactNode;
 }
 
@@ -58,6 +63,7 @@ export function AnnotationProvider({
   storage,
   classId,
   materialId,
+  reloadKey,
   children,
 }: AnnotationProviderProps): ReactNode {
   const [tool, setTool] = useState<AnnotationTool>('off');
@@ -82,7 +88,7 @@ export function AnnotationProvider({
     return () => {
       cancelled = true;
     };
-  }, [storage, classId, materialId]);
+  }, [storage, classId, materialId, reloadKey]);
 
   const addAnnotation = useCallback(
     async (input: AddAnnotationInput): Promise<AnnotationEvent | null> => {

@@ -6,6 +6,11 @@
  * memory and vanish when the overlay unmounts. Pointer Events (pen / touch /
  * mouse), a DPR-scaled backing store and midpoint-quadratic smoothing keep
  * handwriting crisp and natural on classroom touchscreens.
+ *
+ * Strokes are stored in PAGE coordinates (viewport point + window scroll) and
+ * repainted with the current scroll offset, so ink stays on the words it was
+ * written over when the page scrolls, instead of floating over new content.
+ * The canvas itself stays viewport-sized to keep memory bounded on long pages.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
@@ -133,6 +138,8 @@ export function WhiteboardOverlay({ onExit }: WhiteboardOverlayProps): ReactNode
     if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
+    // Page-space strokes are drawn relative to the current scroll position.
+    ctx.translate(-window.scrollX, -window.scrollY);
     for (const stroke of strokesRef.current) paintStroke(ctx, stroke);
   }, []);
 
@@ -145,7 +152,16 @@ export function WhiteboardOverlay({ onExit }: WhiteboardOverlayProps): ReactNode
   // fullscreen by refitting the backing store and repainting from memory.
   useEffect(() => {
     const handleResize = (): void => redraw();
+    let frame: number | null = null;
+    const handleScroll = (): void => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        redraw();
+      });
+    };
     window.addEventListener('resize', handleResize);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('fullscreenchange', handleResize);
     const canvas = canvasRef.current;
     let observer: ResizeObserver | null = null;
@@ -156,7 +172,9 @@ export function WhiteboardOverlay({ onExit }: WhiteboardOverlayProps): ReactNode
     redraw();
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('fullscreenchange', handleResize);
+      if (frame !== null) window.cancelAnimationFrame(frame);
       observer?.disconnect();
     };
   }, [redraw]);
@@ -177,7 +195,10 @@ export function WhiteboardOverlay({ onExit }: WhiteboardOverlayProps): ReactNode
 
   const pointFromEvent = (event: ReactPointerEvent<HTMLCanvasElement>): WhiteboardPoint => {
     const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    return {
+      x: event.clientX - rect.left + window.scrollX,
+      y: event.clientY - rect.top + window.scrollY,
+    };
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLCanvasElement>): void => {

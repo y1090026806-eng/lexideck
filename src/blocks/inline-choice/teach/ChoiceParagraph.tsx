@@ -129,7 +129,7 @@ export function ChoiceParagraph({
           data-active={isActive ? 'true' : 'false'}
           aria-label={`第 ${blank.number} 题`}
           value={selected}
-          className={`max-w-[16rem] rounded border bg-white px-1 py-0.5 text-[length:var(--lexi-question-fs,18px)] text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${resultBorder(resultState)} ${isActive ? 'ring-2 ring-amber-300' : ''}`}
+          className={`max-w-[16em] rounded border bg-white px-1 py-0.5 text-[length:var(--lexi-question-fs,18px)] text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${resultBorder(resultState)} ${isActive ? 'ring-2 ring-amber-300' : ''}`}
           onClick={(event) => {
             // Stop the wrapper handler from firing a second jump; the select
             // itself reports the jump and keeps DOM focus.

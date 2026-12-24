@@ -2,12 +2,17 @@ import type { ClassProfile, Material } from '../core/schema';
 import { registerCoreBlocks } from '../blocks';
 import type { IStorageAdapter } from '../core/storage/adapter';
 import { seedInitialData } from '../core/storage/seed';
+import { getStorageHealth } from '../core/services/storage-health/persistence';
+import { FONT_PREFS_META_KEY, parseFontPrefs } from './font-settings';
+import type { FontPrefs } from './font-settings';
 
 export interface BootstrapResult {
   /** `true` only when this bootstrap created the demo class + material. */
   seeded: boolean;
   classes: ClassProfile[];
   materials: Material[];
+  /** Teacher's last font sizes, or `null` for defaults / unreadable prefs. */
+  fontPrefs: FontPrefs | null;
 }
 
 /**
@@ -29,12 +34,17 @@ export function bootstrapApp(storage: IStorageAdapter): Promise<BootstrapResult>
   }
   const pending = (async (): Promise<BootstrapResult> => {
     registerCoreBlocks();
+    // Ask the browser not to evict IndexedDB under storage pressure. Never
+    // blocks or fails boot; the analytics page shows the honest result.
+    void getStorageHealth();
     const { seeded } = await seedInitialData(storage);
-    const [classes, materials] = await Promise.all([
+    const [classes, materials, rawFontPrefs] = await Promise.all([
       storage.listClasses(),
       storage.listMaterials(),
+      // UI preference only: a failed read must never block boot.
+      storage.getMeta?.(FONT_PREFS_META_KEY).catch(() => undefined),
     ]);
-    return { seeded, classes, materials };
+    return { seeded, classes, materials, fontPrefs: parseFontPrefs(rawFontPrefs) };
   })();
   inFlight.set(storage, pending);
   pending.catch(() => {

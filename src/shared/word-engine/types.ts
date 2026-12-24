@@ -61,5 +61,7 @@ export interface WordEngineProviderProps {
    * Familiar-word-new-meaning entries use a dashed amber underline.
    */
   highlightContextVocab?: boolean;
+  /** Classroom text scale for the lookup popover (1 = default size). */
+  uiScale?: number;
   children: React.ReactNode;
 }

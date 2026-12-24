@@ -8,6 +8,7 @@ import { LibraryPage } from '../pages/LibraryPage';
 import { IngestWorkbench } from '../pages/IngestWorkbench';
 import { TeachStagePage } from '../pages/TeachStagePage';
 import { AnalyticsPage } from '../pages/AnalyticsPage';
+import { FONT_PREFS_META_KEY } from './font-settings';
 
 type BootStatus = 'loading' | 'ready' | 'error';
 
@@ -80,6 +81,10 @@ function AppRoot(): ReactNode {
         }
         const store = useAppStore.getState();
         store.hydrate(result.classes, result.materials);
+        if (result.fontPrefs !== null) {
+          store.setPassageFontSize(result.fontPrefs.passageFontSize);
+          store.setQuestionFontSize(result.fontPrefs.questionFontSize);
+        }
         store.syncFromHash();
         setStatus('ready');
       })
@@ -95,6 +100,25 @@ function AppRoot(): ReactNode {
       window.removeEventListener('hashchange', onHashChange);
     };
   }, [storageFromContext, attempt]);
+
+  // Remember the teacher's font sizes across reloads (meta table, via the adapter).
+  useEffect(() => {
+    if (status !== 'ready' || storageFromContext.setMeta === undefined) return undefined;
+    return useAppStore.subscribe((state, previous) => {
+      if (
+        state.passageFontSize === previous.passageFontSize &&
+        state.questionFontSize === previous.questionFontSize
+      ) {
+        return;
+      }
+      void storageFromContext
+        .setMeta?.(FONT_PREFS_META_KEY, {
+          passageFontSize: state.passageFontSize,
+          questionFontSize: state.questionFontSize,
+        })
+        .catch(() => undefined);
+    });
+  }, [status, storageFromContext]);
 
   if (status === 'loading') {
     return <BootScreen message="正在加载 LexiDeck…" />;

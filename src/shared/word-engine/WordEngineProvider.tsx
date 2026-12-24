@@ -53,6 +53,7 @@ export function WordEngineProvider({
   now,
   onSaveContextVocab,
   highlightContextVocab = true,
+  uiScale,
   children,
 }: WordEngineProviderProps): ReactNode {
   const recorder = useMemo(() => createLookupRecorder({ storage, now }), [storage, now]);
@@ -197,6 +198,7 @@ export function WordEngineProvider({
           onToggleFlag={() => { void toggleFlag(); }}
           onSaveSentence={() => { void saveSentence(); }}
           onSaveContextVocab={onSaveContextVocab}
+          scale={uiScale}
         />
       ) : null}
     </WordEngineContext.Provider>

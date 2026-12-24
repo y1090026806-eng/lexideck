@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useAppStore } from '../app/useAppStore';
+import { readerScale } from '../app/font-settings';
 import type { Block, ContextVocabItem } from '../core/schema';
 import { useStorage } from '../app/storage-context';
 import { blockRegistry } from '../core/registry';
@@ -207,7 +208,12 @@ export function TeachStagePage(): ReactNode {
   const providerKey = `${currentClassId ?? 'no-class'}:${material.id}`;
 
   return (
-    <AnnotationProvider storage={storage} classId={currentClassId} materialId={material.id}>
+    <AnnotationProvider
+      storage={storage}
+      classId={currentClassId}
+      materialId={material.id}
+      reloadKey={material.updatedAt}
+    >
     <main
       data-testid="teach-page"
       data-material-id={material.id}
@@ -296,6 +302,7 @@ export function TeachStagePage(): ReactNode {
           onSaveContextVocab={stageMode === 'prep' ? handleSaveVocab : undefined}
           enabled={currentClassId !== null}
           blockId={activeBlock?.id}
+          uiScale={readerScale(questionFontSize)}
         >
           <PhraseCollector enabled={stageMode === 'prep'} onSave={handleSavePhrase}>
             <ClassCorpusProvider storage={storage} classId={currentClassId}>

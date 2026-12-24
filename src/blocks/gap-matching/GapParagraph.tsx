@@ -108,7 +108,7 @@ export function GapParagraph({
           data-testid={`gap-select-${gap.id}`}
           aria-label={`第 ${gap.number} 题`}
           value={selectedOption?.label ?? ''}
-          className="max-w-[13rem] rounded border border-slate-300 bg-white px-1 py-0.5 text-[length:var(--lexi-question-fs,18px)] text-slate-800"
+          className="max-w-[13em] rounded border border-slate-300 bg-white px-1 py-0.5 text-[length:var(--lexi-question-fs,18px)] text-slate-800"
           onClick={(event) => {
             event.stopPropagation();
             onSpotlightJump(gap.id);

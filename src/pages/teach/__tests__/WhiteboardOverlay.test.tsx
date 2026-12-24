@@ -37,6 +37,7 @@ if (typeof window.PointerEvent === 'undefined') {
 
 const context = {
   setTransform: vi.fn(),
+  translate: vi.fn(),
   clearRect: vi.fn(),
   save: vi.fn(),
   restore: vi.fn(),
@@ -195,6 +196,37 @@ describe('WhiteboardOverlay 画布与工具条', () => {
     fireEvent.click(screen.getByTestId('whiteboard-clear'));
     expect(undo).toBeDisabled();
     expect(context.clearRect).toHaveBeenCalled();
+  });
+
+  it('笔迹记录在页面坐标中：滚屏后按滚动偏移重绘，始终贴在原文字上', () => {
+    const scrollTo = (y: number): void => {
+      Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
+      Object.defineProperty(window, 'scrollX', { value: 0, configurable: true });
+    };
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      callback(0);
+      return 1;
+    });
+    scrollTo(200);
+    render(<WhiteboardOverlay onExit={vi.fn()} />);
+    const canvas = screen.getByTestId('whiteboard-canvas');
+
+    drawStroke(canvas, [
+      { x: 10, y: 50 },
+      { x: 30, y: 60 },
+    ]);
+    // Viewport y=50 at scroll 200 is page y=250.
+    expect(context.moveTo).toHaveBeenLastCalledWith(10, 250);
+    expect(context.translate).toHaveBeenLastCalledWith(-0, -200);
+
+    vi.mocked(context.translate).mockClear();
+    vi.mocked(context.moveTo).mockClear();
+    scrollTo(0);
+    fireEvent.scroll(window);
+    expect(context.translate).toHaveBeenLastCalledWith(-0, -0);
+    // Same page-space point, repainted with the new offset (not re-recorded).
+    expect(context.moveTo).toHaveBeenLastCalledWith(10, 250);
+    scrollTo(0);
   });
 
   it('Esc 优先退出板书并阻止底层键盘监听，PageDown 仍可继续传递', () => {

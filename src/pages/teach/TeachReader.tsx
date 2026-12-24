@@ -3,11 +3,12 @@
  * plugin's own TeachView is mounted dynamically — the page never switches on
  * `block.type`. The two font axes are exposed as CSS variables consumed by
  * block TeachViews: `--lexi-passage-fs` for passages/translations and
- * `--lexi-question-fs` for stems/options/blanks/analysis. Auxiliary labels
- * intentionally do not consume these variables so large type stays readable
- * without inflating meta text.
+ * `--lexi-question-fs` for stems/options/blanks/analysis. Every other text in
+ * the reader (labels, badges, hints, toolbars) scales through `--lexi-scale`
+ * and the `.lexi-scaled` CSS contract, so the whole stage enlarges together.
  */
 import type { ComponentType, CSSProperties, ReactNode } from 'react';
+import { readerScale } from '../../app/font-settings';
 import type { Block } from '../../core/schema';
 import type { BlockPlugin, BlockTeachProps, BlockType } from '../../core/registry/block-plugin';
 import type {
@@ -32,7 +33,7 @@ export interface TeachReaderProps {
   onUpdateBlock?: (next: Block) => void | Promise<void>;
 }
 
-const READER_CLASS = 'teach-reader w-full max-w-none text-slate-900';
+const READER_CLASS = 'teach-reader lexi-scaled w-full max-w-none text-slate-900';
 
 export function TeachReader({
   block,
@@ -52,6 +53,9 @@ export function TeachReader({
     '--lexi-passage-fs': `${passageFontSize}px`,
     '--lexi-question-fs': `${questionFontSize}px`,
     '--reader-font': `${questionFontSize}px`,
+    // Labels, badges, hints and toolbars scale with the question axis
+    // (see `.lexi-scaled` in index.css), so nothing stays tiny on a projector.
+    '--lexi-scale': String(readerScale(questionFontSize)),
   } as CSSProperties;
   const TeachView =
     plugin === undefined

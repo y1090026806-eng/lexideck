@@ -22,7 +22,6 @@ import { E2E_CLASS_ID, openPrepMode, openPrepTab, seedE2EClass } from './e2e-062
 
 const PASSAGE_CLASS = 'text-[length:var(--lexi-passage-fs,20px)]';
 const QUESTION_CLASS = 'text-[length:var(--lexi-question-fs,18px)]';
-const VAR_PATTERN = /--lexi-(?:passage|question)-fs/;
 const BLOCK_IDS = ['reading-block-1', 'gap-block-1', 'choice-block-1', 'fill-block-1'];
 
 let adapter: DexieStorageAdapter | null = null;
@@ -42,18 +41,6 @@ async function openFourBlockTeach(): Promise<void> {
 
 function hasClass(element: Element, token: string): boolean {
   return element.classList.contains(token);
-}
-
-/** True when `element` or an ancestor carries the font CSS-variable utility class. */
-function scopedByFontVar(element: Element, token: string): boolean {
-  let node: Element | null = element;
-  while (node !== null) {
-    if (node.classList.contains(token)) {
-      return true;
-    }
-    node = node.parentElement;
-  }
-  return false;
 }
 
 function fontValue(kind: 'passage' | 'question'): string {
@@ -134,7 +121,7 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
     expect(within(openPrepTab('accuracy')).getByTestId('accuracy-section')).toBeInTheDocument();
   });
 
-  it('双轨字号独立调节、边界禁用、CSS 变量落盘到 reader，辅助 meta 不随之放大', async () => {
+  it('双轨字号独立调节、边界禁用、CSS 变量落盘到 reader，辅助 meta 随统一缩放同步放大', async () => {
     await openFourBlockTeach();
 
     const reader = screen.getByTestId('teach-reader');
@@ -145,24 +132,27 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
     expect(hasClass(paragraphOf('p-1'), PASSAGE_CLASS)).toBe(true);
     expect(hasClass(screen.getByTestId('stem-q-1'), QUESTION_CLASS)).toBe(true);
 
-    // 只动原文：20 → 22，题目保持 18。
+    // 只动原文：20 → 24，题目保持 18。
     fireEvent.click(screen.getByTestId('passage-font-increase'));
-    expect(fontValue('passage')).toBe('22px');
+    expect(fontValue('passage')).toBe('24px');
     expect(fontValue('question')).toBe('18px');
-    expect(reader.style.getPropertyValue('--lexi-passage-fs')).toBe('22px');
+    expect(reader.style.getPropertyValue('--lexi-passage-fs')).toBe('24px');
     expect(reader.style.getPropertyValue('--lexi-question-fs')).toBe('18px');
-    expect(useAppStore.getState().passageFontSize).toBe(22);
+    expect(useAppStore.getState().passageFontSize).toBe(24);
     expect(useAppStore.getState().questionFontSize).toBe(18);
 
-    // 只动题目：18 → 16，原文保持 22。
+    // 只动题目：18 → 14，原文保持 24。
     fireEvent.click(screen.getByTestId('question-font-decrease'));
-    expect(fontValue('question')).toBe('16px');
-    expect(fontValue('passage')).toBe('22px');
-    expect(reader.style.getPropertyValue('--lexi-question-fs')).toBe('16px');
-    expect(useAppStore.getState().questionFontSize).toBe(16);
-    expect(useAppStore.getState().passageFontSize).toBe(22);
+    expect(fontValue('question')).toBe('14px');
+    expect(fontValue('passage')).toBe('24px');
+    expect(reader.style.getPropertyValue('--lexi-question-fs')).toBe('14px');
+    expect(useAppStore.getState().questionFontSize).toBe(14);
+    expect(useAppStore.getState().passageFontSize).toBe(24);
 
-    // 辅助 meta 固定字号：不挂变量类、不被任一轨道字号 class 包住。
+    // 辅助 meta（知识点标签、定位、答案开关、题数）不再固定字号：它们位于
+    // `.lexi-scaled` 阅读区内，由 `--lexi-scale` 统一缩放（CSS 契约见 index.css）。
+    expect(reader).toHaveClass('lexi-scaled');
+    expect(reader.style.getPropertyValue('--lexi-scale')).toBe('0.78');
     const count = screen.getByText(/共 4 \/ 4 题/);
     for (const meta of [
       screen.getByTestId('knowledge-tag-q-1'),
@@ -171,18 +161,16 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
       count,
     ]) {
       expect(meta.className).toContain('text-xs');
-      expect(meta.className).not.toMatch(VAR_PATTERN);
-      expect(scopedByFontVar(meta, PASSAGE_CLASS)).toBe(false);
-      expect(scopedByFontVar(meta, QUESTION_CLASS)).toBe(false);
+      expect(meta.closest('.lexi-scaled')).toBe(reader);
     }
 
-    // 原文上界 36：达到后增大按钮 disabled，再点不越界。
+    // 原文上界 48：达到后增大按钮 disabled，再点不越界。
     const passageUp = clickToBound('passage-font-increase');
     expect(passageUp).toBeDisabled();
-    expect(fontValue('passage')).toBe('36px');
+    expect(fontValue('passage')).toBe('48px');
     fireEvent.click(passageUp);
-    expect(fontValue('passage')).toBe('36px');
-    expect(useAppStore.getState().passageFontSize).toBe(36);
+    expect(fontValue('passage')).toBe('48px');
+    expect(useAppStore.getState().passageFontSize).toBe(48);
 
     // 原文下界 16。
     const passageDown = clickToBound('passage-font-decrease');
@@ -200,36 +188,36 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
     expect(fontValue('question')).toBe('14px');
     expect(useAppStore.getState().questionFontSize).toBe(14);
 
-    // 题目上界 30。
+    // 题目上界 40。
     const questionUp = clickToBound('question-font-increase');
     expect(questionUp).toBeDisabled();
-    expect(fontValue('question')).toBe('30px');
+    expect(fontValue('question')).toBe('40px');
     fireEvent.click(questionUp);
-    expect(fontValue('question')).toBe('30px');
-    expect(useAppStore.getState().questionFontSize).toBe(30);
+    expect(fontValue('question')).toBe('40px');
+    expect(useAppStore.getState().questionFontSize).toBe(40);
 
     // 取一组非默认字号，验证进备课再回上课仍保持。
     fireEvent.click(screen.getByTestId('passage-font-increase'));
     fireEvent.click(screen.getByTestId('question-font-decrease'));
-    expect(fontValue('passage')).toBe('18px');
-    expect(fontValue('question')).toBe('28px');
+    expect(fontValue('passage')).toBe('20px');
+    expect(fontValue('question')).toBe('36px');
 
     openPrepMode();
     expect(screen.getByTestId('teach-reader').style.getPropertyValue('--lexi-passage-fs')).toBe(
-      '18px',
+      '20px',
     );
     expect(screen.getByTestId('teach-reader').style.getPropertyValue('--lexi-question-fs')).toBe(
-      '28px',
+      '36px',
     );
 
     fireEvent.click(screen.getByTestId('stage-mode-toggle'));
     expect(screen.getByTestId('teach-page')).toHaveAttribute('data-stage-mode', 'teach');
     const readerAfter = screen.getByTestId('teach-reader');
-    expect(readerAfter).toHaveAttribute('data-passage-font-size', '18');
-    expect(readerAfter).toHaveAttribute('data-question-font-size', '28');
-    expect(readerAfter.style.getPropertyValue('--lexi-passage-fs')).toBe('18px');
-    expect(readerAfter.style.getPropertyValue('--lexi-question-fs')).toBe('28px');
-    expect(useAppStore.getState().passageFontSize).toBe(18);
-    expect(useAppStore.getState().questionFontSize).toBe(28);
+    expect(readerAfter).toHaveAttribute('data-passage-font-size', '20');
+    expect(readerAfter).toHaveAttribute('data-question-font-size', '36');
+    expect(readerAfter.style.getPropertyValue('--lexi-passage-fs')).toBe('20px');
+    expect(readerAfter.style.getPropertyValue('--lexi-question-fs')).toBe('36px');
+    expect(useAppStore.getState().passageFontSize).toBe(20);
+    expect(useAppStore.getState().questionFontSize).toBe(36);
   });
 });

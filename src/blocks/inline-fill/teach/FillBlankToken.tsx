@@ -76,7 +76,7 @@ export function FillBlankToken({
         autoComplete="off"
         autoCapitalize="off"
         spellCheck={false}
-        className={`w-28 min-w-[5.5rem] rounded border px-1.5 py-0.5 text-[length:var(--lexi-question-fs,18px)] leading-6 outline-none transition-colors focus:ring-2 sm:w-36 ${resultClass}`}
+        className={`w-[7em] min-w-[5em] rounded border px-1.5 py-0.5 text-[length:var(--lexi-question-fs,18px)] leading-6 outline-none transition-colors focus:ring-2 sm:w-[8em] ${resultClass}`}
       />
       {hint !== null ? (
         <span data-testid={`fill-hint-${blank.id}`} className="text-xs text-slate-500">
