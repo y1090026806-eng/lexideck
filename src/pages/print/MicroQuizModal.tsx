@@ -124,7 +124,7 @@ export function MicroQuizModal({
     }
     try {
       await clipboard.writeText(variationPrompt);
-      setFeedback('已复制 AI 变式题提示词，可粘贴到豆包 / DeepSeek 生成新巩固题，再导回 LexiDeck 讲评。');
+      setFeedback('已复制 AI 变式题提示词，可粘贴到豆包 / DeepSeek 生成新巩固题，再导回试题工坊讲评。');
     } catch (cause) {
       setFeedback(`复制失败：${describeError(cause)}`);
     }
@@ -243,7 +243,7 @@ export function MicroQuizModal({
               附带参考答案区
             </label>
             <p className="text-xs leading-relaxed text-slate-500">
-              第三步：若学生仍需巩固，点击下方「复制 AI 变式题提示词」，粘贴给免费豆包 / DeepSeek 生成新的语法填空或单句精练 JSON，再导回 LexiDeck 讲评。
+              第三步：若学生仍需巩固，点击下方「复制 AI 变式题提示词」，粘贴给免费豆包 / DeepSeek 生成新的语法填空或单句精练 JSON，再导回试题工坊讲评。
             </p>
           </div>
         </div>

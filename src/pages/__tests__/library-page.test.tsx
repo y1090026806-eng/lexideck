@@ -33,7 +33,7 @@ describe('LibraryPage', () => {
     await renderSeededLibrary();
 
     expect(screen.getByTestId('library-page')).toBeInTheDocument();
-    expect(screen.getByText('LexiDeck')).toBeInTheDocument();
+    expect(screen.getByText('试题工坊')).toBeInTheDocument();
     expect(screen.getByTestId('open-quick-paste')).toHaveTextContent('极速贴文上课 (30s)');
     expect(screen.getByTestId('open-ai-ingest')).toHaveTextContent('免费 AI 精讲导入');
     expect(screen.getByTestId('class-select')).toHaveValue(SEED_CLASS_ID);

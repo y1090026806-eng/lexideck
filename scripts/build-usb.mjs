@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// LexiDeck U 盘绿色免安装便携版打包脚本（零第三方依赖）。
+// 试题工坊 U 盘绿色免安装便携版打包脚本（零第三方依赖）。
 // 用法：npm run build:usb
-// 输出：release/LexiDeck-USB/（每次清空重建）
+// 输出：release/试题工坊-USB/（每次清空重建）
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDir, '..');
 const distDir = path.join(projectRoot, 'dist');
 const releaseDir = path.join(projectRoot, 'release');
-const outDir = path.join(releaseDir, 'LexiDeck-USB');
+const outDir = path.join(releaseDir, '试题工坊-USB');
 const runtimeDir = path.join(outDir, 'runtime');
 const appDir = path.join(runtimeDir, 'app');
 const backupDir = path.join(outDir, '备份放这里');
@@ -213,7 +213,7 @@ const server = http.createServer(function (req, res) {
 
 server.on('error', function (err) {
   if (err && err.code === 'EADDRINUSE') {
-    console.log('检测到 5173 端口已被占用，正在直接打开 LexiDeck 页面…');
+    console.log('检测到 5173 端口已被占用，正在直接打开试题工坊页面…');
     console.log(UNPLUG_HINT);
     openBrowser();
     setTimeout(function () {
@@ -221,12 +221,12 @@ server.on('error', function (err) {
     }, 1500);
     return;
   }
-  console.error('LexiDeck 启动失败：' + (err && err.message ? err.message : String(err)));
+  console.error('试题工坊 启动失败：' + (err && err.message ? err.message : String(err)));
   process.exit(1);
 });
 
 server.listen(PORT, HOST, function () {
-  console.log('LexiDeck 已启动，上课期间请最小化此窗口，下课直接关闭即可');
+  console.log('试题工坊 已启动，上课期间请最小化此窗口，下课直接关闭即可');
   console.log('访问地址：' + APP_URL);
   console.log(UNPLUG_HINT);
   console.log('如浏览器没有自动打开，请手动在浏览器中访问上面的地址。');
@@ -240,25 +240,25 @@ const batLines = [
   '@echo off',
   'chcp 65001 >nul',
   'cd /d "%~dp0"',
-  'title LexiDeck 课堂服务（上课期间请最小化，勿关闭）',
+  'title 试题工坊 课堂服务（上课期间请最小化，勿关闭）',
   '"%~dp0runtime\\node.exe" "%~dp0runtime\\server.cjs"',
   'if errorlevel 1 (',
   '  echo.',
-  '  echo LexiDeck 启动失败，请将上面的报错信息截图发给管理员排查。',
+  '  echo 试题工坊 启动失败，请将上面的报错信息截图发给管理员排查。',
   '  echo 常见原因：5173 端口被占用、安全软件拦截 node.exe、U 盘被写保护。',
   '  pause',
   ')',
 ];
-fs.writeFileSync(path.join(outDir, '双击启动LexiDeck.bat'), batLines.join('\r\n') + '\r\n', 'utf8');
+fs.writeFileSync(path.join(outDir, '双击启动试题工坊.bat'), batLines.join('\r\n') + '\r\n', 'utf8');
 
 // 6. 备份目录与教室使用说明
 fs.mkdirSync(backupDir, { recursive: true });
 const guideText = [
-  'LexiDeck 教室使用说明（U 盘便携版 · 本地文件库架构）',
+  '试题工坊 教室使用说明（U 盘便携版 · 本地文件库架构）',
   '',
   '一、插盘即用（告别浏览器缓存丢失与拔盘损毁）',
-  '1. 将 U 盘插入教室电脑，打开 U 盘中的 LexiDeck-USB 文件夹。',
-  '2. 双击「双击启动LexiDeck.bat」，黑色窗口会启动本地文件库服务，并打开 http://localhost:5173/ 。',
+  '1. 将 U 盘插入教室电脑，打开 U 盘中的 试题工坊-USB 文件夹。',
+  '2. 双击「双击启动试题工坊.bat」，黑色窗口会启动本地文件库服务，并打开 http://localhost:5173/ 。',
   '3. 你的全部课堂数据（班级、资料、学情记忆、听力音频与自动快照）均实时保存在 U 盘 data 文件夹中。',
   '   即使教室电脑有冰点还原或清理浏览器缓存，数据也不会丢失；插到任意教室的 Edge/Chrome 打开都是同一份数据。',
   '4. 个人电脑与教室大屏的字号偏好各自独立保存，插同一 U 盘上课互不干扰。',
@@ -275,11 +275,11 @@ const guideText = [
   '',
   '四、日后升级软件时的注意事项',
   '- 升级软件时，切勿覆盖或删除 U 盘里的 data 文件夹！该文件夹保存着你的全部课堂数据与历史快照。',
-  '- 升级时只替换 runtime、双击启动LexiDeck.bat 等程序文件，保留 data 和「备份放这里」文件夹。',
+  '- 升级时只替换 runtime、双击启动试题工坊.bat 等程序文件，保留 data 和「备份放这里」文件夹。',
   '',
   '五、其他注意事项',
   '- 上课期间请最小化黑色窗口，不要提前关闭！',
-  '- 若 5173 端口已被占用，程序会自动打开已在运行的 LexiDeck 页面后退出，无需重复启动。',
+  '- 若 5173 端口已被占用，程序会自动打开已在运行的试题工坊页面后退出，无需重复启动。',
   '- U 盘中的 data 文件夹和备份 .zip 含学生学情数据，请勿上传到公开网络。',
   '',
 ].join('\r\n');

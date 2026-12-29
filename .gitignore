@@ -13,3 +13,6 @@ Thumbs.db
 release/
 lexideck-data/
 *.zip
+*.lnk
+electron/icon.ico
+electron/icon.png

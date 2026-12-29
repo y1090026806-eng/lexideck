@@ -44,7 +44,7 @@ function BootError({
         role="alert"
         className="w-full max-w-lg rounded-xl border border-red-200 bg-white p-5 shadow-sm"
       >
-        <h1 className="text-base font-semibold text-red-700">LexiDeck 启动失败</h1>
+        <h1 className="text-base font-semibold text-red-700">试题工坊 启动失败</h1>
         <p className="mt-2 whitespace-pre-wrap text-sm text-slate-600">{message}</p>
         <button
           type="button"
@@ -121,7 +121,7 @@ function AppRoot(): ReactNode {
   }, [status, storageFromContext]);
 
   if (status === 'loading') {
-    return <BootScreen message="正在加载 LexiDeck…" />;
+    return <BootScreen message="正在加载 试题工坊…" />;
   }
   if (status === 'error') {
     return (

@@ -323,6 +323,6 @@ export function buildVariationPrompt(input: VariationPromptInput): string {
     '6. sentence_drill：items 每题 { "id", "number", "prompt", "typicalError"?（典型错句/错误选项）, "answer", "knowledgeTag", "analysis" }；prompt 内不要泄露答案。',
     '7. 每道题必须标注标准 knowledgeTag（枚举值：reading_detail, reading_inference, reading_main_idea, reading_vocab, reading_purpose, discourse_cohesion, vocab_context, vocab_collocation, grammar_tense, grammar_non_finite, grammar_clause, grammar_morphology, grammar_function_word, listening_detail, listening_inference, writing_structure, other），并优先选用上面列出的薄弱考点。',
     '8. 所有题号 number 与 id 必须用英文双引号包成字符串；没有内容的选填字段直接省略，不要输出 null。',
-    '9. 生成的 JSON 将直接粘贴回 LexiDeck 的解析导入台进行讲评，务必保证可被 JSON.parse 直接解析。',
+    '9. 生成的 JSON 将直接粘贴回试题工坊的解析导入台进行讲评，务必保证可被 JSON.parse 直接解析。',
   ].join('\n');
 }

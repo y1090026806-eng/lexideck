@@ -1,16 +1,21 @@
 {
-  "name": "lexideck",
+  "name": "shiti-gongfang",
+  "productName": "试题工坊",
   "private": true,
-  "version": "1.3.1",
+  "version": "2.0.0",
   "type": "module",
-  "description": "LexiDeck — 中学英语普适讲评与长期学情记忆工作台",
+  "main": "electron/main.cjs",
+  "description": "试题工坊 — 中学英语普适讲评与长期学情记忆工作台",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "vite build",
+    "desktop": "vite build && electron .",
     "build:curriculum-dict": "node scripts/build-curriculum-dict.mjs",
-    "build:usb": "vite build && node scripts/build-usb.mjs"
+    "build:usb": "vite build && node scripts/build-usb.mjs",
+    "build:desktop": "vite build && node scripts/build-desktop.mjs",
+    "upgrade:desktop": "node scripts/upgrade-desktop-cli.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
@@ -31,6 +36,7 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.7.1",
+    "electron": "^35.7.5",
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^25.0.1",
     "postcss": "^8.5.35",

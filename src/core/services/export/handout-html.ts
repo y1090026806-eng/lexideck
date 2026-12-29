@@ -131,7 +131,7 @@ html, body {
  * here; `title` is escaped and `bodyHtml` is sanitized before insertion.
  */
 export function buildStandalonePrintHtml(title: string, bodyHtml: string): string {
-  const safeTitle = escapeHtml(title.trim() === '' ? 'LexiDeck 打印页' : title.trim());
+  const safeTitle = escapeHtml(title.trim() === '' ? '试题工坊 打印页' : title.trim());
   const safeBody = sanitizeBodyHtml(bodyHtml);
   return `<!DOCTYPE html>
 <html lang="zh-CN">

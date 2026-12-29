@@ -1,10 +1,10 @@
-# AGENTS.md — LexiDeck 工程宪法
+# AGENTS.md — 试题工坊（原 LexiDeck）工程宪法
 
 本文件是项目蓝图（用户提供的 `lexideck.md`，亦以 `LEXIDECK_BLUEPRINT.md` 指代）第 2 节工程红线的仓库内同步版本，对在本仓库工作的所有人与自动化 Agent 具有强制约束力。架构事实以蓝图为准；若本文件与蓝图冲突，以蓝图为准并立即修正本文件。
 
 ## 1. 项目定位
 
-LexiDeck 是面向一线中学英语教师的 Local-First（本地优先）讲评与长期学情记忆工作台：
+试题工坊（原代号 LexiDeck）是面向一线中学英语教师的 Local-First（本地优先）讲评与长期学情记忆工作台：
 
 - 零服务器运维、零强制 API 费用，断网教室可用。
 - 双轨 AI 录入：免费粘贴轨（默认）+ BYOK OpenAI 兼容 API 直连（可选）。

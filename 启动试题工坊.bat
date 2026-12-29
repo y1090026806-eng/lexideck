@@ -1,7 +1,13 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title LexiDeck 课堂服务（上课期间请最小化，勿关闭）
+
+if exist "%~dp0release\试题工坊-Windows\试题工坊.exe" (
+    start "" "%~dp0release\试题工坊-Windows\试题工坊.exe"
+    exit /b 0
+)
+
+title 试题工坊 课堂服务（上课期间请最小化，勿关闭）
 
 netstat -ano | findstr /C:":5173 " | findstr /C:"LISTENING" >nul
 if not errorlevel 1 (

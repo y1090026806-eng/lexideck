@@ -253,7 +253,7 @@ export function ApiImportPanel({ onParsed, onSelectTab }: ApiImportPanelProps): 
           <div>
             <h2 className="text-base font-semibold text-slate-900">API 直连 · 拍照 / PDF 解析</h2>
             <p className="mt-1 text-sm text-slate-500">
-              当前配置：{presetLabel} · 模型 {config.model}。上传素材后会把内容发送到你配置的接口，不会上传到 LexiDeck 服务器。
+              当前配置：{presetLabel} · 模型 {config.model}。上传素材后会把内容发送到你配置的接口，不会上传到试题工坊服务器。
             </p>
           </div>
           <button

@@ -33,7 +33,7 @@ export function LibraryTopbar({
               <Library className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="leading-tight">
-              <p className="text-base font-bold tracking-tight text-slate-900">LexiDeck</p>
+              <p className="text-base font-bold tracking-tight text-slate-900">试题工坊</p>
               <p className="text-[11px] text-slate-500">讲评与学情工作台</p>
             </div>
           </div>
