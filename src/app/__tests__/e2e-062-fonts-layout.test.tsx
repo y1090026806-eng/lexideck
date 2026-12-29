@@ -80,8 +80,8 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
     expect(hasClass(content, 'max-w-5xl')).toBe(false);
     expect(hasClass(content, 'max-w-3xl')).toBe(false);
 
-    // 上课态：题块目录收纳在侧边腰部悬浮栏抽屉中。
-    expect(screen.getByTestId('teach-side-dock')).toBeInTheDocument();
+    // 上课态：题块目录收纳在底部主控坞抽屉中。
+    expect(screen.getByTestId('teach-bottom-dock')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     const dockBlockTabs = screen.getByTestId('block-tabs');
     for (const blockId of BLOCK_IDS) {
@@ -96,7 +96,7 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
 
     // 备课态：工具条满宽、四个标签、默认编辑标签，且顶栏题块标签一行横排滚动。
     const toolbar = openPrepMode();
-    expect(screen.queryByTestId('teach-side-dock')).toBeNull();
+    expect(screen.queryByTestId('teach-bottom-dock')).toBeNull();
     const blockTabs = screen.getByTestId('block-tabs');
     for (const token of ['flex', 'overflow-x-auto', 'whitespace-nowrap']) {
       expect(hasClass(blockTabs, token)).toBe(true);

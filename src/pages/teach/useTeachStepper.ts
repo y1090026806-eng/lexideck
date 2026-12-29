@@ -34,5 +34,5 @@ export function useTeachStepper({
     return plugin.getStepTargets(block, { onlyDifficult, questionResults });
   }, [plugin, block, onlyDifficult, questionResults]);
 
-  return usePresenterStepper({ targets, enabled });
+  return usePresenterStepper({ targets, enabled, navigationMode: 'question' });
 }

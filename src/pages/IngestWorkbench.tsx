@@ -101,8 +101,8 @@ export function IngestWorkbench(): ReactNode {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-20 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-3">
             <button type="button" data-testid="ingest-back" onClick={handleBack} className={BACK_BUTTON}>
               <ArrowLeft size={16} aria-hidden="true" />
@@ -156,7 +156,7 @@ export function IngestWorkbench(): ReactNode {
             <div
               role="tablist"
               aria-label="导入方式"
-              className="flex flex-wrap items-end gap-1 border-b border-slate-200"
+              className="grid grid-cols-1 gap-2 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-sm sm:grid-cols-3"
             >
               {TABS.map((tab) => {
                 const active = tab.id === ingestTab;
@@ -173,21 +173,21 @@ export function IngestWorkbench(): ReactNode {
                     onClick={() => setIngestTab(tab.id)}
                     className={
                       active
-                        ? '-mb-px flex flex-col items-start gap-0.5 rounded-t-md border border-b-0 border-slate-200 bg-white px-3 py-2 text-left'
-                        : '-mb-px flex flex-col items-start gap-0.5 rounded-t-md border border-transparent px-3 py-2 text-left hover:bg-slate-100'
+                        ? 'flex flex-col items-start gap-0.5 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-left shadow-sm transition-colors'
+                        : 'flex flex-col items-start gap-0.5 rounded-xl border border-transparent px-3.5 py-2.5 text-left transition-colors hover:bg-slate-50'
                     }
                   >
                     <span
                       className={
                         active
                           ? 'flex items-center gap-1.5 text-sm font-semibold text-sky-700'
-                          : 'flex items-center gap-1.5 text-sm font-medium text-slate-600'
+                          : 'flex items-center gap-1.5 text-sm font-medium text-slate-700'
                       }
                     >
                       {tab.icon}
                       {tab.label}
                     </span>
-                    <span className="text-[11px] text-slate-400">{tab.hint}</span>
+                    <span className="text-[11px] text-slate-500">{tab.hint}</span>
                   </button>
                 );
               })}

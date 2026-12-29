@@ -7,22 +7,23 @@
  * class+material) and the shared presenter stepper is scoped to the active
  * block and to teaching mode.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useAppStore } from '../app/useAppStore';
 import { readerScale } from '../app/font-settings';
 import type { Block, ContextVocabItem } from '../core/schema';
 import { useStorage } from '../app/storage-context';
 import { blockRegistry } from '../core/registry';
+import type { StageColumnView } from '../core/registry';
 import { MediaAssetProvider } from '../shared/audio-player';
 import { WordEngineProvider } from '../shared/word-engine';
 import { AnnotationProvider } from '../shared/annotation';
 import { ClassCorpusProvider } from '../shared/class-corpus';
 import { PhraseCollector } from './teach/PhraseCollector';
 import { PrepPanel } from './teach/PrepPanel';
-import { StepperCapsule } from './teach/StepperCapsule';
+import { TeachBottomDock } from './teach/TeachBottomDock';
+import type { BottomDockDrawer } from './teach/TeachBottomDock';
 import { TeachReader } from './teach/TeachReader';
-import { TeachSideDock } from './teach/TeachSideDock';
 import { TeachTopbar } from './teach/TeachTopbar';
 import { WhiteboardOverlay } from './teach/WhiteboardOverlay';
 import { appendPhraseToBlock, upsertContextVocab } from './teach/stage-save-helpers';
@@ -49,10 +50,8 @@ export function TeachStagePage(): ReactNode {
   const showContextVocabMarks = useAppStore((state) => state.showContextVocabMarks);
   const showTranslation = useAppStore((state) => state.showTranslation);
   const onlyDifficult = useAppStore((state) => state.onlyDifficult);
-  const teachDockSide = useAppStore((state) => state.teachDockSide);
   const toggleContextVocabMarks = useAppStore((state) => state.toggleContextVocabMarks);
   const toggleOnlyDifficult = useAppStore((state) => state.toggleOnlyDifficult);
-  const toggleTeachDockSide = useAppStore((state) => state.toggleTeachDockSide);
   const toggleTranslation = useAppStore((state) => state.toggleTranslation);
 
   const material = useMemo(
@@ -72,7 +71,16 @@ export function TeachStagePage(): ReactNode {
 
   const { results: questionResults, refresh: refreshQuestionResults } =
     useQuestionResults(storage, currentClassId, material?.id ?? null);
-  const { snapshot, next, prev, clear: clearFocus, jumpTo } = useTeachStepper({
+  const {
+    snapshot,
+    next,
+    prev,
+    toggleEvidence,
+    toggleAnswer,
+    activeHasEvidence,
+    clear: clearFocus,
+    jumpTo,
+  } = useTeachStepper({
     plugin,
     block: activeBlock,
     onlyDifficult,
@@ -102,6 +110,14 @@ export function TeachStagePage(): ReactNode {
   const [memoryCallbackOpen, setMemoryCallbackOpen] = useState(false);
   const [handoutOpen, setHandoutOpen] = useState(false);
   const [whiteboardOpen, setWhiteboardOpen] = useState(false);
+  const [columnView, setColumnView] = useState<StageColumnView>('both');
+  const [openDrawer, setOpenDrawer] = useState<BottomDockDrawer>(null);
+
+  const supportsColumnView = useMemo(() => {
+    if (plugin === undefined || activeBlock === undefined) return false;
+    const checker = plugin.supportsColumnView as ((block: Block) => boolean) | undefined;
+    return checker !== undefined ? checker(activeBlock) : false;
+  }, [plugin, activeBlock]);
 
   useEffect(() => {
     setHandoutOpen(false);
@@ -142,7 +158,23 @@ export function TeachStagePage(): ReactNode {
   const focusScopeKey = `${material?.id ?? ''}:${activeBlock?.id ?? ''}`;
   useEffect(() => {
     clearFocus();
+    setColumnView('both');
+    setOpenDrawer(null);
   }, [focusScopeKey, clearFocus]);
+
+  // Locating evidence requires the passage column to be visible, but only when
+  // entering evidence or jumping to another question's evidence (never fighting
+  // an explicit manual switch to questions).
+  const evidenceKey =
+    snapshot.phase === 'evidence' ? `${snapshot.phase}:${snapshot.activeQuestionId ?? ''}` : '';
+  const prevEvidenceKeyRef = useRef(evidenceKey);
+  useEffect(() => {
+    const prevKey = prevEvidenceKeyRef.current;
+    prevEvidenceKeyRef.current = evidenceKey;
+    if (evidenceKey !== '' && evidenceKey !== prevKey && columnView === 'questions') {
+      setColumnView('both');
+    }
+  }, [evidenceKey, columnView]);
 
   // Temporary whiteboard never survives a block / material / class switch or
   // leaving the teaching stage (the overlay unmounts, dropping its strokes).
@@ -253,6 +285,9 @@ export function TeachStagePage(): ReactNode {
         onToggleFullscreen={toggleFullscreen}
         onToggleStageMode={handleToggleStageMode}
         onToggleWhiteboard={() => setWhiteboardOpen((open) => !open)}
+        onOpenBlocksDrawer={() =>
+          setOpenDrawer((current) => (current === 'blocks' ? null : 'blocks'))
+        }
       />
 
       {memoryCallbackOpen && memoryCallback !== null && memoryCallbackCount > 0 ? (
@@ -283,6 +318,10 @@ export function TeachStagePage(): ReactNode {
       <div
         data-testid="teach-content"
         className="w-full max-w-none px-3 py-4 pb-24 lg:px-5"
+        style={{
+          paddingBottom:
+            'calc(var(--lexi-stage-bar-h, 4.5rem) + var(--lexi-bottom-dock-h, 0px) + 1.5rem)',
+        }}
       >
         <MediaAssetProvider storage={storage} materialId={material.id}>
         {stageMode === 'prep' ? (
@@ -325,6 +364,8 @@ export function TeachStagePage(): ReactNode {
                 spotlight={snapshot}
                 onSpotlightJump={handleSpotlightJump}
                 onUpdateBlock={handleUpdateBlock}
+                columnView={stageMode === 'teach' && supportsColumnView ? columnView : undefined}
+                onColumnViewChange={setColumnView}
               />
             </ClassCorpusProvider>
           </PhraseCollector>
@@ -333,23 +374,31 @@ export function TeachStagePage(): ReactNode {
       </div>
 
       {stageMode === 'teach' ? (
-        <TeachSideDock
+        <TeachBottomDock
           material={material}
           activeBlockId={activeBlock?.id ?? null}
-          side={teachDockSide}
+          openDrawer={openDrawer}
+          onOpenDrawerChange={setOpenDrawer}
+          supportsColumnView={supportsColumnView}
+          columnView={columnView}
+          onColumnViewChange={setColumnView}
+          snapshot={snapshot}
+          activeHasEvidence={activeHasEvidence}
+          onPrev={prev}
+          onNext={next}
+          onToggleEvidence={() => {
+            if (columnView === 'questions') setColumnView('both');
+            toggleEvidence();
+          }}
+          onToggleAnswer={toggleAnswer}
+          onClear={clearFocus}
           passageFontSize={passageFontSize}
           questionFontSize={questionFontSize}
           showTranslation={showTranslation}
           onlyDifficult={onlyDifficult}
           showContextVocabMarks={showContextVocabMarks}
           isFullscreen={isFullscreen}
-          memoryCallbackCount={memoryCallbackCount}
-          memoryCallbackOpen={memoryCallbackOpen}
           whiteboardActive={whiteboardOpen}
-          onFlipSide={toggleTeachDockSide}
-          onBack={handleBack}
-          onToggleMemoryCallback={() => setMemoryCallbackOpen((open) => !open)}
-          onOpenHandout={() => setHandoutOpen(true)}
           onSelectBlock={handleSelectBlock}
           onToggleOnlyDifficult={toggleOnlyDifficult}
           onPassageFontDecrease={handlePassageFontDecrease}
@@ -360,34 +409,13 @@ export function TeachStagePage(): ReactNode {
           onToggleContextVocabMarks={toggleContextVocabMarks}
           onToggleTranslation={toggleTranslation}
           onToggleFullscreen={toggleFullscreen}
-          onToggleStageMode={handleToggleStageMode}
+          onOpenHandout={() => setHandoutOpen(true)}
           onToggleWhiteboard={() => setWhiteboardOpen((open) => !open)}
         />
       ) : null}
 
       {whiteboardOpen ? (
         <WhiteboardOverlay onExit={() => setWhiteboardOpen(false)} />
-      ) : null}
-
-      {stageMode === 'teach' && activeBlock !== undefined ? (
-        <div
-          className={[
-            'pointer-events-none fixed inset-x-0 z-20 flex justify-center px-4',
-            whiteboardOpen ? 'bottom-24' : 'bottom-4',
-          ].join(' ')}
-          style={
-            whiteboardOpen ? undefined : { bottom: 'calc(1rem + var(--lexi-bottom-dock-h, 0px))' }
-          }
-        >
-          <div className="pointer-events-auto">
-            <StepperCapsule
-              snapshot={snapshot}
-              onPrev={prev}
-              onNext={next}
-              onClear={clearFocus}
-            />
-          </div>
-        </div>
       ) : null}
 
       {handoutOpen ? (

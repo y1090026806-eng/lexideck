@@ -139,8 +139,8 @@ export function AnalyticsPage(): ReactNode {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-20 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 py-2.5 sm:px-6">
           <button
             type="button"
             data-testid="analytics-back"
@@ -171,13 +171,9 @@ export function AnalyticsPage(): ReactNode {
       </header>
       <main
         data-testid="analytics-page"
-        className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6"
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6"
       >
-        <section className="rounded-2xl border border-slate-200 bg-white p-4">
-          <h2 className="mb-2 text-sm font-semibold text-slate-800">教学库备份</h2>
-          <AnalyticsBackupBar onImported={() => setRefreshToken((value) => value + 1)} />
-        </section>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {RANGE_OPTIONS.map((option) => (
             <button
               key={option.value}
@@ -426,6 +422,10 @@ export function AnalyticsPage(): ReactNode {
               )}
             </div>
           ) : null}
+        </section>
+        <section className="mt-8 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm">
+          <h2 className="mb-2 text-sm font-semibold text-slate-800">教学库备份</h2>
+          <AnalyticsBackupBar onImported={() => setRefreshToken((value) => value + 1)} />
         </section>
       </main>
       {microQuizOpen && currentClassId !== null ? (

@@ -5,8 +5,13 @@ import {
   jumpToTarget,
   reconcileTargets,
   stepNext,
+  stepNextQuestion,
   stepPrev,
+  stepPrevQuestion,
+  targetHasEvidence,
   toSpotlightSnapshot,
+  toggleTargetAnswer,
+  toggleTargetEvidence,
 } from '../stepper';
 import type { SpotlightSnapshot, StepTarget, StepperState } from '../stepper';
 
@@ -287,5 +292,48 @@ describe('immutability', () => {
     expect(question).toMatchObject({ phase: 'question', activeAnchorId: null, activeParagraphId: null });
     expect(evidence).toMatchObject({ phase: 'evidence', activeAnchorId: 'anchor-1', activeParagraphId: 'p-1' });
     expect(frozenTargets).toHaveLength(3);
+  });
+});
+
+describe('direct question navigation and toggles', () => {
+  it('jumps directly between questions without evidence/answer detours and clamps at both ends', () => {
+    const idle = createInitialState(TARGETS);
+    expect(stepPrevQuestion(idle)).toBe(idle);
+
+    const q1 = stepNextQuestion(idle);
+    expect(q1).toMatchObject({ phase: 'question', activeIndex: 0, activeQuestionId: 'q1' });
+    expect(stepPrevQuestion(q1)).toBe(q1);
+
+    const q2 = stepNextQuestion(q1);
+    expect(q2).toMatchObject({ phase: 'question', activeIndex: 1, activeQuestionId: 'q2' });
+
+    const q3 = stepNextQuestion(q2);
+    expect(q3).toMatchObject({ phase: 'question', activeIndex: 2, activeQuestionId: 'q3' });
+    expect(stepNextQuestion(q3)).toBe(q3);
+
+    expect(stepPrevQuestion(q3)).toMatchObject({ phase: 'question', activeIndex: 1, activeQuestionId: 'q2' });
+    expect(stepNextQuestion(toggleTargetAnswer(q1))).toMatchObject({
+      phase: 'question',
+      activeIndex: 1,
+      activeQuestionId: 'q2',
+    });
+  });
+
+  it('toggles evidence and answer on the active target and guards missing evidence', () => {
+    const idle = createInitialState(TARGETS);
+    expect(targetHasEvidence(TARGETS[0])).toBe(true);
+    expect(targetHasEvidence(TARGETS[2])).toBe(false);
+
+    const ev1 = toggleTargetEvidence(idle);
+    expect(ev1).toMatchObject({ phase: 'evidence', activeIndex: 0, activeQuestionId: 'q1' });
+    expect(toggleTargetEvidence(ev1)).toMatchObject({ phase: 'question', activeIndex: 0, activeQuestionId: 'q1' });
+
+    const ans1 = toggleTargetAnswer(idle);
+    expect(ans1).toMatchObject({ phase: 'answer', activeIndex: 0, activeQuestionId: 'q1' });
+    expect(toggleTargetAnswer(ans1)).toMatchObject({ phase: 'question', activeIndex: 0, activeQuestionId: 'q1' });
+
+    const q3 = jumpToTarget(idle, TARGETS, 'q3', 'question');
+    expect(toggleTargetEvidence(q3)).toBe(q3);
+    expect(toggleTargetAnswer(q3)).toMatchObject({ phase: 'answer', activeIndex: 2, activeQuestionId: 'q3' });
   });
 });

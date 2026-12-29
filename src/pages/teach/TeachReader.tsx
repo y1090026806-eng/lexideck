@@ -10,7 +10,7 @@
 import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { readerScale } from '../../app/font-settings';
 import type { Block } from '../../core/schema';
-import type { BlockPlugin, BlockTeachProps, BlockType } from '../../core/registry/block-plugin';
+import type { BlockPlugin, BlockTeachProps, BlockType, StageColumnView } from '../../core/registry/block-plugin';
 import type {
   QuestionResultsMap,
   RateQuestionHandler,
@@ -31,6 +31,8 @@ export interface TeachReaderProps {
   spotlight: SpotlightSnapshot;
   onSpotlightJump: (questionId: string, phase?: StepPhase) => void;
   onUpdateBlock?: (next: Block) => void | Promise<void>;
+  columnView?: StageColumnView;
+  onColumnViewChange?: (next: StageColumnView) => void;
 }
 
 const READER_CLASS = 'teach-reader lexi-scaled w-full max-w-none text-slate-900';
@@ -48,6 +50,8 @@ export function TeachReader({
   spotlight,
   onSpotlightJump,
   onUpdateBlock,
+  columnView,
+  onColumnViewChange,
 }: TeachReaderProps): ReactNode {
   const readerStyle = {
     '--lexi-passage-fs': `${passageFontSize}px`,
@@ -106,6 +110,8 @@ export function TeachReader({
           spotlight={spotlight}
           onSpotlightJump={onSpotlightJump}
           onUpdateBlock={onUpdateBlock}
+          columnView={columnView}
+          onColumnViewChange={onColumnViewChange}
         />
       )}
     </section>

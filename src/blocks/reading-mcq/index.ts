@@ -16,6 +16,7 @@ export const readingMcqPlugin: BlockPlugin<'reading_mcq'> = {
   displayName: '阅读理解',
   description: '阅读理解选择题：原文依据定位、错题评级与三栏解析',
   getStepTargets: getReadingStepTargets,
+  supportsColumnView: (block) => block.questions.length > 0,
   TeachView: ReadingTeachView,
   QuickEditView: ReadingQuickEditView,
   PrintView: ReadingPrintView,

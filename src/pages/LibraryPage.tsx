@@ -227,25 +227,27 @@ export function LibraryPage(): ReactNode {
       />
       <main
         data-testid="library-page"
-        className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6"
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6"
       >
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">资料库</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              选一份资料开始讲评，或者把今天的练习贴进来。
+        <section className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-sm">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h1 className="text-xl font-bold tracking-tight text-slate-900">资料库</h1>
+              <p className="mt-0.5 text-xs text-slate-500">
+                选一份资料直接开始讲评，或把今天的练习快速导入。
+              </p>
+            </div>
+            <p data-testid="library-count" className="text-xs font-medium text-slate-500">
+              {summary}
             </p>
           </div>
-          <p data-testid="library-count" className="text-sm text-slate-500">
-            {summary}
-          </p>
-        </div>
-        <LibraryFilters
-          keyword={keyword}
-          sourceFilter={sourceFilter}
-          onKeywordChange={handleKeywordChange}
-          onSourceFilterChange={handleSourceFilterChange}
-        />
+          <LibraryFilters
+            keyword={keyword}
+            sourceFilter={sourceFilter}
+            onKeywordChange={handleKeywordChange}
+            onSourceFilterChange={handleSourceFilterChange}
+          />
+        </section>
         <QuarantineNotice storage={storage} onOpenAnalytics={openAnalytics} />
         <LegacyMigrationBanner
           storage={storage}

@@ -71,18 +71,18 @@ describe('E2E 场景 4：讲评台课堂闭环（真实 Dexie 持久化）', () 
     expect(screen.getByTestId('stepper-prev')).toBeDisabled();
     expect(screen.getByTestId('stepper-clear')).toBeDisabled();
 
-    // 1) 键盘三拍：PageDown ×3 走完 q1 的 题目 → 原文依据 → 答案；PageUp 回退；Escape 清除。
+    // 1) 直达切题 + 按需定位依据/看解析：PageDown 直接跳题干，点按钮揭示依据与答案，Escape 清除。
     fireEvent.keyDown(window, { key: 'PageDown' });
     expect(capsule()).toHaveAttribute('data-phase', 'question');
     expect(capsule()).toHaveAttribute('data-step-index', '0');
     expect(capsule()).toHaveAttribute('data-step-phase', 'question');
     expect(capsule()).toHaveAttribute('data-active-question-id', Q1);
     expect(capsule()).toHaveAttribute('data-started', 'true');
-    expect(progress()).toHaveTextContent('第 1/2 题 · 题目');
+    expect(progress()).toHaveTextContent('第 1/2 题');
     expect(questionCard(Q1)).toHaveAttribute('data-active', 'true');
     expect(questionCard(Q2)).toHaveAttribute('data-active', 'false');
 
-    fireEvent.keyDown(window, { key: 'PageDown' });
+    fireEvent.click(screen.getByTestId('stepper-locate'));
     expect(capsule()).toHaveAttribute('data-phase', 'evidence');
     expect(progress()).toHaveTextContent('第 1/2 题 · 原文依据');
     expect(paragraphOf('seed-p1')).toHaveAttribute('data-spotlight-state', 'active');
@@ -91,26 +91,21 @@ describe('E2E 场景 4：讲评台课堂闭环（真实 Dexie 持久化）', () 
     expect(anchorMark).toHaveAttribute('data-spotlight-anchor', 'seed-anchor-1');
     expect(anchorMark).toHaveTextContent('She says the habit has made her more confident');
 
-    fireEvent.keyDown(window, { key: 'PageDown' });
+    fireEvent.click(screen.getByTestId('stepper-answer'));
     expect(capsule()).toHaveAttribute('data-phase', 'answer');
     expect(progress()).toHaveTextContent('第 1/2 题 · 答案');
     expect(screen.getByTestId(`answer-${Q1}`)).toBeInTheDocument();
     expect(screen.getByTestId(`answer-label-${Q1}`)).toHaveTextContent('B');
 
-    // PageUp 回退到原文依据、PageDown 回答案；再下一拍进入第 2 题题目，PageUp 回到第 1 题答案。
-    fireEvent.keyDown(window, { key: 'PageUp' });
-    expect(capsule()).toHaveAttribute('data-phase', 'evidence');
-    expect(progress()).toHaveTextContent('第 1/2 题 · 原文依据');
-    fireEvent.keyDown(window, { key: 'PageDown' });
-    expect(capsule()).toHaveAttribute('data-phase', 'answer');
+    // PageDown 直接跳到第 2 题题干，PageUp 回到第 1 题题干，Escape 清除聚焦。
     fireEvent.keyDown(window, { key: 'PageDown' });
     expect(capsule()).toHaveAttribute('data-phase', 'question');
     expect(capsule()).toHaveAttribute('data-step-index', '1');
     expect(capsule()).toHaveAttribute('data-active-question-id', Q2);
-    expect(progress()).toHaveTextContent('第 2/2 题 · 题目');
+    expect(progress()).toHaveTextContent('第 2/2 题');
     expect(questionCard(Q2)).toHaveAttribute('data-active', 'true');
     fireEvent.keyDown(window, { key: 'PageUp' });
-    expect(capsule()).toHaveAttribute('data-phase', 'answer');
+    expect(capsule()).toHaveAttribute('data-phase', 'question');
     expect(capsule()).toHaveAttribute('data-active-question-id', Q1);
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(capsule()).toHaveAttribute('data-phase', 'idle');
@@ -161,7 +156,7 @@ describe('E2E 场景 4：讲评台课堂闭环（真实 Dexie 持久化）', () 
     expect(capsule()).toHaveAttribute('data-phase', 'question');
     expect(capsule()).toHaveAttribute('data-step-index', '0');
     expect(capsule()).toHaveAttribute('data-active-question-id', Q1);
-    expect(progress()).toHaveTextContent('第 1/1 题 · 题目');
+    expect(progress()).toHaveTextContent('第 1/1 题');
     fireEvent.keyDown(window, { key: 'Escape' });
 
     fireEvent.click(onlyDifficult);

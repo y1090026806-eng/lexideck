@@ -26,6 +26,7 @@ export function GapMatchingTeachView({
   onRateQuestion,
   spotlight,
   onSpotlightJump,
+  columnView = 'both',
 }: BlockTeachProps<'gap_matching'>): ReactNode {
   const [selections, setSelections] = useState<GapSelections>({});
   const [results, setResults] = useState<GapResults>({});
@@ -143,33 +144,40 @@ export function GapMatchingTeachView({
   }, []);
 
   const handleToggleSignals = useCallback(() => setSignalsOn((prev) => !prev), []);
+  const effectiveView = hasVisible ? columnView : 'passage';
+  const showPassage = effectiveView !== 'questions';
+  const showAnalysis = hasVisible && effectiveView !== 'passage';
 
   return (
     <section
       data-testid="gap-teach"
       data-block-id={block.id}
       data-mode="teach"
-      className="space-y-4"
+      data-view={effectiveView}
+      className="space-y-3"
     >
-      <header className="space-y-0.5">
-        <h2 data-testid="gap-title" className="m-0 text-lg font-semibold text-slate-900">
-          {block.title}
-        </h2>
-        {block.subtitle ? <p className="m-0 text-sm text-slate-500">{block.subtitle}</p> : null}
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <h2 data-testid="gap-title" className="m-0 text-lg font-semibold text-slate-900">
+            {block.title}
+          </h2>
+          {block.subtitle ? <p className="m-0 text-sm text-slate-500">{block.subtitle}</p> : null}
+        </div>
+        {hasVisible ? (
+          <GapToolbar
+            signalsOn={signalsOn}
+            hasGrade={hasGrade}
+            correctCount={correctCount}
+            visibleCount={visibleGaps.length}
+            onGrade={handleGrade}
+            onReveal={handleReveal}
+            onReset={handleReset}
+            onToggleSignals={handleToggleSignals}
+          />
+        ) : null}
       </header>
 
-      {hasVisible ? (
-        <GapToolbar
-          signalsOn={signalsOn}
-          hasGrade={hasGrade}
-          correctCount={correctCount}
-          visibleCount={visibleGaps.length}
-          onGrade={handleGrade}
-          onReveal={handleReveal}
-          onReset={handleReset}
-          onToggleSignals={handleToggleSignals}
-        />
-      ) : (
+      {hasVisible ? null : (
         <div
           data-testid="gap-empty"
           role="status"
@@ -181,39 +189,50 @@ export function GapMatchingTeachView({
 
       <div
         className={
-          hasVisible
+          showPassage && showAnalysis
             ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(240px,320px)]'
-            : 'space-y-4'
+            : !showPassage && showAnalysis
+              ? 'grid gap-4 lg:grid-cols-2'
+              : 'space-y-4'
         }
       >
-        <div className="space-y-4">
-          <div data-testid="gap-passage" className="space-y-3">
-            {block.paragraphs.map((paragraph) => (
-              <GapParagraph
-                key={paragraph.id}
+        {showPassage ? (
+          <div className="space-y-4">
+            <div data-testid="gap-passage" className="space-y-3">
+              {block.paragraphs.map((paragraph) => (
+                <GapParagraph
+                  key={paragraph.id}
+                  block={block}
+                  paragraph={paragraph}
+                  visibleGapIds={visibleGapIds}
+                  selections={selections}
+                  results={results}
+                  signals={signals}
+                  signalsOn={signalsOn}
+                  showTranslation={showTranslation}
+                  onSelect={handleSelect}
+                  onSpotlightJump={onSpotlightJump}
+                />
+              ))}
+            </div>
+            {hasVisible ? (
+              <OptionsPanel
                 block={block}
-                paragraph={paragraph}
-                visibleGapIds={visibleGapIds}
-                selections={selections}
-                results={results}
                 signals={signals}
                 signalsOn={signalsOn}
                 showTranslation={showTranslation}
-                onSelect={handleSelect}
-                onSpotlightJump={onSpotlightJump}
               />
-            ))}
+            ) : null}
           </div>
-          {hasVisible ? (
-            <OptionsPanel
-              block={block}
-              signals={signals}
-              signalsOn={signalsOn}
-              showTranslation={showTranslation}
-            />
-          ) : null}
-        </div>
-        {hasVisible ? (
+        ) : hasVisible ? (
+          <OptionsPanel
+            block={block}
+            signals={signals}
+            signalsOn={signalsOn}
+            showTranslation={showTranslation}
+          />
+        ) : null}
+        {showAnalysis ? (
           <aside data-testid="gap-analysis-list" aria-label="题目解析" className="space-y-2">
             {visibleGaps.map((gap) => (
               <GapAnalysisCard

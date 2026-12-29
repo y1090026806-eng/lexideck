@@ -7,6 +7,8 @@ export interface ListeningTopControlsProps {
   revealAll: boolean;
   onToggleRevealAll: () => void;
   onReset: () => void;
+  /** When true, the stage bottom dock owns view switching so this bar omits it. */
+  hideViewSwitcher?: boolean;
 }
 
 const VIEW_OPTIONS: ReadonlyArray<{ view: ListeningView; label: string; testId: string }> = [
@@ -26,34 +28,37 @@ export function ListeningTopControls({
   revealAll,
   onToggleRevealAll,
   onReset,
+  hideViewSwitcher = false,
 }: ListeningTopControlsProps): ReactNode {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <div
-        role="group"
-        aria-label="听力视图切换"
-        className="inline-flex overflow-hidden rounded-md border border-slate-300 bg-white"
-      >
-        {VIEW_OPTIONS.map((option) => {
-          const active = view === option.view;
-          return (
-            <button
-              key={option.view}
-              type="button"
-              data-testid={option.testId}
-              aria-pressed={active}
-              onClick={() => onViewChange(option.view)}
-              className={`px-2 py-1 text-xs font-medium transition-colors ${
-                active
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-white text-slate-600 hover:bg-slate-50'
-              }`}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
+      {hideViewSwitcher ? null : (
+        <div
+          role="group"
+          aria-label="听力视图切换"
+          className="inline-flex overflow-hidden rounded-md border border-slate-300 bg-white"
+        >
+          {VIEW_OPTIONS.map((option) => {
+            const active = view === option.view;
+            return (
+              <button
+                key={option.view}
+                type="button"
+                data-testid={option.testId}
+                aria-pressed={active}
+                onClick={() => onViewChange(option.view)}
+                className={`px-2 py-1 text-xs font-medium transition-colors ${
+                  active
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-white text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <button
         type="button"

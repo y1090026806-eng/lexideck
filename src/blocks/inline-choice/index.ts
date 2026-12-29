@@ -16,6 +16,7 @@ export const inlineChoicePlugin: BlockPlugin<'inline_choice'> = {
   displayName: '语境选词',
   description: '内联选词：空格下拉选择、选项词义与线索解析',
   getStepTargets: getInlineChoiceStepTargets,
+  supportsColumnView: (block) => block.blanks.length > 0,
   TeachView: InlineChoiceTeachView,
   QuickEditView: InlineChoiceQuickEditView,
   PrintView: InlineChoicePrintView,

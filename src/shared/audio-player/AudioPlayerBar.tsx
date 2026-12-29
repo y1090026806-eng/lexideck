@@ -101,8 +101,8 @@ export const AudioPlayerBar = forwardRef<AudioPlayerHandle, AudioPlayerBarProps>
 
     const displayError = assetError ?? runtimeError ?? uploadFailure ?? uploadError;
     const rootClassName = [
-      'flex flex-col gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2',
-      className,
+      'flex flex-col gap-1.5',
+      className ?? 'rounded-lg border border-slate-200 bg-white px-2.5 py-1.5',
     ]
       .filter((part): part is string => part !== undefined && part !== '')
       .join(' ');

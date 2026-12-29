@@ -19,7 +19,7 @@ export function LibraryFilters({
   onSourceFilterChange,
 }: LibraryFiltersProps): ReactNode {
   return (
-    <section aria-label="筛选资料" className="mt-4 flex flex-wrap items-center gap-2.5">
+    <section aria-label="筛选资料" className="mt-3 flex flex-wrap items-center gap-2.5">
       <label className="relative flex min-w-0 flex-1 items-center sm:max-w-sm">
         <Search
           className="pointer-events-none absolute left-2.5 h-4 w-4 text-slate-400"

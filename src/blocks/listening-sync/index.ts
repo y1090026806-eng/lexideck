@@ -32,6 +32,7 @@ export const listeningSyncPlugin: BlockPlugin<'listening_sync'> = {
     segments: [],
   }),
   getStepTargets: (block, ctx) => getListeningStepTargets(block, ctx),
+  supportsColumnView: () => true,
   TeachView,
   QuickEditView,
   PrintView,

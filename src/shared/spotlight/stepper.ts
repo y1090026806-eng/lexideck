@@ -26,8 +26,13 @@ function normalizeId(value: string | undefined): string | null {
   return value !== undefined && value.trim().length > 0 ? value : null;
 }
 
-function hasEvidence(target: StepTarget): boolean {
+export function targetHasEvidence(target: StepTarget | undefined): boolean {
+  if (target === undefined) return false;
   return normalizeId(target.evidenceAnchorId) !== null || normalizeId(target.paragraphId) !== null;
+}
+
+function hasEvidence(target: StepTarget): boolean {
+  return targetHasEvidence(target);
 }
 
 function sameTarget(a: StepTarget, b: StepTarget): boolean {
@@ -203,6 +208,59 @@ export function reconcileTargets(state: StepperState, nextTargets: readonly Step
 /** Clears the spotlight, keeping the target list (or replacing it when given). */
 export function clearSpotlight(state: StepperState, targets: readonly StepTarget[] = state.targets): StepperState {
   return settle(state, targets, -1, 'idle');
+}
+
+/**
+ * Jumps directly to the next question's `question` focus phase (no evidence/answer
+ * detour). Idle enters question 0; the last question is clamped and returns `state`.
+ */
+export function stepNextQuestion(state: StepperState, targets: readonly StepTarget[] = state.targets): StepperState {
+  if (targets.length === 0) return settle(state, targets, -1, 'idle');
+  if (state.phase === 'idle') return settle(state, targets, 0, 'question');
+  const current = locateActive(state, targets);
+  if (current === null) return settle(state, targets, -1, 'idle');
+  const nextIndex = current.index + 1;
+  if (nextIndex >= targets.length) return state;
+  return settle(state, targets, nextIndex, 'question');
+}
+
+/**
+ * Jumps directly to the previous question's `question` focus phase. Idle stays
+ * idle; the first question is clamped and returns `state`.
+ */
+export function stepPrevQuestion(state: StepperState, targets: readonly StepTarget[] = state.targets): StepperState {
+  if (targets.length === 0 || state.phase === 'idle') return settle(state, targets, -1, 'idle');
+  const current = locateActive(state, targets);
+  if (current === null) return settle(state, targets, -1, 'idle');
+  if (current.index <= 0) return state;
+  return settle(state, targets, current.index - 1, 'question');
+}
+
+/**
+ * Toggles the evidence spotlight for the active target (or target 0 when idle).
+ * Targets without an evidence anchor/paragraph return `state` unchanged.
+ */
+export function toggleTargetEvidence(state: StepperState, targets: readonly StepTarget[] = state.targets): StepperState {
+  if (targets.length === 0) return settle(state, targets, -1, 'idle');
+  if (state.phase === 'idle') {
+    const first = targets[0];
+    return targetHasEvidence(first) ? settle(state, targets, 0, 'evidence') : state;
+  }
+  const current = locateActive(state, targets);
+  if (current === null) return settle(state, targets, -1, 'idle');
+  if (!targetHasEvidence(current.target)) return state;
+  return settle(state, targets, current.index, state.phase === 'evidence' ? 'question' : 'evidence');
+}
+
+/**
+ * Toggles the answer reveal phase for the active target (or target 0 when idle).
+ */
+export function toggleTargetAnswer(state: StepperState, targets: readonly StepTarget[] = state.targets): StepperState {
+  if (targets.length === 0) return settle(state, targets, -1, 'idle');
+  if (state.phase === 'idle') return settle(state, targets, 0, 'answer');
+  const current = locateActive(state, targets);
+  if (current === null) return settle(state, targets, -1, 'idle');
+  return settle(state, targets, current.index, state.phase === 'answer' ? 'question' : 'answer');
 }
 
 /**

@@ -183,17 +183,17 @@ describe('Task 07 listening teach stage', () => {
     expect(screen.getByTestId('listening-transcript')).toHaveTextContent('Welcome to our school radio.');
     expect(screen.queryByTestId('listening-evidence-mark')).toBeNull();
 
-    fireEvent.click(screen.getByTestId('listening-view-blind'));
+    fireEvent.click(screen.getByTestId('view-questions'));
     expect(screen.getByTestId('listening-teach')).toHaveAttribute('data-view', 'blind');
     await waitFor(() => {
       expect(screen.queryByTestId('listening-transcript')).toBeNull();
-      expect(screen.getByTestId('listening-view-blind')).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByTestId('view-questions')).toHaveAttribute('aria-pressed', 'true');
     }, FIND_OPTS);
 
     // Locating evidence requires the transcript: blind listening silently returns to "both".
     fireEvent.click(screen.getByTestId('listening-locate-q5'));
     await waitFor(() => {
-      expect(screen.getByTestId('listening-view-both')).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByTestId('view-both')).toHaveAttribute('aria-pressed', 'true');
       expect(screen.getByTestId('listening-transcript')).toBeInTheDocument();
     }, FIND_OPTS);
     expect(screen.getByTestId('listening-teach')).toHaveAttribute('data-view', 'both');

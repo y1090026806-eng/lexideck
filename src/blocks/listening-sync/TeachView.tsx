@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import type { BlockTeachProps } from '../../core/registry/block-plugin';
+import type { CSSProperties, ReactNode } from 'react';
+import type { BlockTeachProps, StageColumnView } from '../../core/registry/block-plugin';
 import { AudioPlayerBar } from '../../shared/audio-player';
 import type { AudioPlayerHandle } from '../../shared/audio-player';
 import { validateSliceBounds } from '../../shared/audio-player/slice-controller';
@@ -28,9 +28,7 @@ interface ScrollRequest {
 }
 
 function findQuestionCard(container: HTMLElement | null, questionId: string): HTMLElement | null {
-  if (container === null) {
-    return null;
-  }
+  if (container === null) return null;
   return (
     Array.from(container.querySelectorAll<HTMLElement>('article[data-question-id]')).find(
       (element) => element.dataset.questionId === questionId,
@@ -39,23 +37,17 @@ function findQuestionCard(container: HTMLElement | null, questionId: string): HT
 }
 
 function scrollQuestionIntoView(container: HTMLElement | null, card: HTMLElement | null): void {
-  if (card === null) {
-    return;
-  }
+  if (card === null) return;
   if (container !== null && container.scrollHeight > container.clientHeight + 1) {
-    const containerRect = container.getBoundingClientRect();
-    const cardRect = card.getBoundingClientRect();
-    const top = Math.max(0, cardRect.top - containerRect.top + container.scrollTop);
-    if (typeof container.scrollTo === 'function') {
-      container.scrollTo({ top, behavior: 'smooth' });
-    } else {
-      container.scrollTop = top;
-    }
+    const top = Math.max(
+      0,
+      card.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop,
+    );
+    if (typeof container.scrollTo === 'function') container.scrollTo({ top, behavior: 'smooth' });
+    else container.scrollTop = top;
     return;
   }
-  if (typeof card.scrollIntoView === 'function') {
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+  if (typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 /**
@@ -77,9 +69,43 @@ export function TeachView({
   spotlight,
   onSpotlightJump,
   onUpdateBlock,
+  columnView,
+  onColumnViewChange,
 }: BlockTeachProps<'listening_sync'>): ReactNode {
   const prepMode = mode === 'prep';
   const focus = useListeningFocus(block, spotlight);
+  const { setView: setFocusView } = focus;
+  const controlledView =
+    columnView === undefined ? undefined : columnView === 'questions' ? 'blind' : columnView;
+  const prevControlledViewRef = useRef(controlledView);
+  const prevSpotlightPhaseRef = useRef(spotlight.phase);
+  useEffect(() => {
+    const prevView = prevControlledViewRef.current;
+    const prevPhase = prevSpotlightPhaseRef.current;
+    prevControlledViewRef.current = controlledView;
+    prevSpotlightPhaseRef.current = spotlight.phase;
+    if (controlledView === undefined) return;
+    if (controlledView !== prevView) {
+      setFocusView(controlledView);
+      return;
+    }
+    const enteredEvidenceOrAnswer =
+      (spotlight.phase === 'evidence' || spotlight.phase === 'answer') &&
+      prevPhase !== 'evidence' &&
+      prevPhase !== 'answer';
+    if (enteredEvidenceOrAnswer && controlledView === 'blind') {
+      onColumnViewChange?.('both');
+    }
+  }, [controlledView, spotlight.phase, setFocusView, onColumnViewChange]);
+  const effectiveView = controlledView ?? focus.view;
+  const handleViewChange = useCallback(
+    (next: 'both' | 'blind' | 'passage'): void => {
+      setFocusView(next);
+      const mapped: StageColumnView = next === 'blind' ? 'questions' : next;
+      onColumnViewChange?.(mapped);
+    },
+    [setFocusView, onColumnViewChange],
+  );
   const answers = useListeningAnswerState(spotlight, onSpotlightJump);
   const playerRef = useRef<AudioPlayerHandle | null>(null);
   const latestTimeRef = useRef(0);
@@ -89,21 +115,17 @@ export function TeachView({
   const scrollSeqRef = useRef(0);
   const prevSpotlightQuestionIdRef = useRef<string | null>(spotlight.activeQuestionId);
   const [scrollRequest, setScrollRequest] = useState<ScrollRequest | null>(null);
+  const [segmentsOpen, setSegmentsOpen] = useState(true);
 
   useEffect(() => {
     const dock = bottomDockRef.current;
-    if (dock === null) {
-      return;
-    }
+    if (dock === null) return;
     const syncDockHeight = (): void => {
       const height = Math.ceil(dock.getBoundingClientRect().height);
-      if (height > 0) {
-        document.documentElement.style.setProperty('--lexi-bottom-dock-h', `${height}px`);
-      }
+      if (height > 0) document.documentElement.style.setProperty('--lexi-bottom-dock-h', `${height}px`);
     };
     syncDockHeight();
-    const observer =
-      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncDockHeight) : null;
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncDockHeight) : null;
     observer?.observe(dock);
     return () => {
       observer?.disconnect();
@@ -259,16 +281,16 @@ export function TeachView({
     calibration.clearError();
   }, [answers, calibration]);
 
-  const showTranscript = focus.view !== 'blind';
-  const showQuestions = focus.view !== 'passage';
+  const showTranscript = effectiveView !== 'blind';
+  const showQuestions = effectiveView !== 'passage';
   const visibleQuestionCount = visibleQuestions.length;
 
   return (
     <section
       data-testid="listening-teach"
       data-mode={mode}
-      data-view={focus.view}
-      className="space-y-3 pb-48"
+      data-view={effectiveView}
+      className="space-y-3 pb-8"
     >
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -281,11 +303,12 @@ export function TeachView({
           </p>
         </div>
         <ListeningTopControls
-          view={focus.view}
-          onViewChange={focus.setView}
+          view={effectiveView}
+          onViewChange={handleViewChange}
           revealAll={answers.revealAll}
           onToggleRevealAll={answers.toggleRevealAll}
           onReset={handleReset}
+          hideViewSwitcher={mode === 'teach' && columnView !== undefined}
         />
       </header>
 
@@ -300,7 +323,7 @@ export function TeachView({
       <div
         data-testid="listening-grid"
         className={
-          focus.view === 'both'
+          effectiveView === 'both'
             ? 'grid grid-cols-1 items-start gap-3 sm:grid-cols-2'
             : 'flex flex-col gap-3'
         }
@@ -317,8 +340,8 @@ export function TeachView({
           onPlaySegment={handlePlaySegment}
           calibration={calibration}
           className={
-            focus.view === 'both'
-              ? 'min-w-0 sm:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] sm:overflow-y-auto'
+            effectiveView === 'both'
+              ? 'min-w-0 sm:max-h-[calc(100vh-var(--lexi-stage-bar-h,3.5rem)-var(--lexi-bottom-dock-h,4.5rem)-7.5rem)] sm:overflow-y-auto'
               : undefined
           }
         />
@@ -329,8 +352,8 @@ export function TeachView({
             data-testid="listening-questions"
             aria-label="听力题目"
             className={
-              focus.view === 'both'
-                ? 'min-w-0 space-y-2 sm:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] sm:overflow-y-auto sm:pr-1'
+              effectiveView === 'both'
+                ? 'min-w-0 space-y-2 sm:max-h-[calc(100vh-var(--lexi-stage-bar-h,3.5rem)-var(--lexi-bottom-dock-h,4.5rem)-7.5rem)] sm:overflow-y-auto sm:pr-1'
                 : 'space-y-2'
             }
           >
@@ -374,24 +397,46 @@ export function TeachView({
       <div
         ref={bottomDockRef}
         data-testid="listening-bottom-dock"
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur print:hidden lg:px-5"
+        style={
+          {
+            '--lexi-scale': '1',
+            ...(mode === 'teach' ? { bottom: 'var(--lexi-stage-bar-h, 54px)' } : {}),
+          } as CSSProperties
+        }
+        className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200/90 bg-white/95 px-3 py-1.5 shadow-[0_-4px_14px_rgba(15,23,42,0.05)] backdrop-blur-md print:hidden lg:px-5"
       >
-        <div className="space-y-1.5">
-          <AudioPlayerBar
-            ref={playerRef}
-            audioAssetId={block.audioAssetId}
-            activeSegmentLabel={focus.focusedSegment?.label}
-            onUpload={audioUpload.upload}
-            uploadBusy={audioUpload.uploadBusy}
-            uploadError={audioUpload.uploadError}
-            onRemove={prepMode ? audioUpload.removeAudio : undefined}
-            onTimeUpdate={handleTimeUpdate}
-          />
-          <ListeningSegmentTabs
-            segments={focus.segments}
-            activeSegmentId={focus.focusedSegment?.id ?? null}
-            onSelect={handleSelectSegmentTab}
-          />
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <AudioPlayerBar
+              ref={playerRef}
+              className="min-w-0 flex-1"
+              audioAssetId={block.audioAssetId}
+              activeSegmentLabel={focus.focusedSegment?.label}
+              onUpload={audioUpload.upload}
+              uploadBusy={audioUpload.uploadBusy}
+              uploadError={audioUpload.uploadError}
+              onRemove={prepMode ? audioUpload.removeAudio : undefined}
+              onTimeUpdate={handleTimeUpdate}
+            />
+            {focus.segments.length > 0 ? (
+              <button
+                type="button"
+                data-testid="listening-segments-toggle"
+                aria-expanded={segmentsOpen}
+                onClick={() => setSegmentsOpen((open) => !open)}
+                className="h-6 shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+              >
+                {segmentsOpen ? '收起分段' : `分段(${focus.segments.length})`}
+              </button>
+            ) : null}
+          </div>
+          {segmentsOpen ? (
+            <ListeningSegmentTabs
+              segments={focus.segments}
+              activeSegmentId={focus.focusedSegment?.id ?? null}
+              onSelect={handleSelectSegmentTab}
+            />
+          ) : null}
         </div>
       </div>
     </section>

@@ -194,7 +194,7 @@ describe('讲评台点词查义', () => {
     const adapter = await renderStage();
 
     fireEvent.keyDown(window, { key: 'PageDown' });
-    fireEvent.keyDown(window, { key: 'PageDown' });
+    fireEvent.click(screen.getByTestId('stepper-locate'));
     expect(capsulePhase()).toBe('evidence');
 
     // The mark wraps the anchor words; "confident" sits inside the anchor quote.

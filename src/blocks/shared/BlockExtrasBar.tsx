@@ -41,7 +41,13 @@ export function BlockExtrasBar({
     return null;
   }
 
-  const rootClass = ['rounded-lg border border-slate-200 bg-slate-50/70 p-2 text-sm', className]
+  const anyOpen = structureOpen || expressionsOpen;
+  const rootClass = [
+    anyOpen
+      ? 'rounded-lg border border-slate-200 bg-slate-50/70 p-2 text-sm'
+      : 'text-sm',
+    className,
+  ]
     .filter((part): part is string => part !== undefined && part !== '')
     .join(' ');
 

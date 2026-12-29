@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import type {
   QuestionResultSummary,
   RateQuestionHandler,
 } from '../../../core/registry/step-types';
 import { ClickableText } from '../../../shared/word-engine/ClickableText';
-import { DifficultyRater, getKnowledgeTagLabel } from '../../shared';
+import { DifficultyRater, getKnowledgeTagLabel, useScrollActiveIntoView } from '../../shared';
 import type { ChoiceBlank, ChoiceResultState } from '../types';
 
 export interface ChoiceAnalysisCardProps {
@@ -59,13 +59,7 @@ export function ChoiceAnalysisCard({
   const bodyId = `choice-card-body-${blank.id}`;
 
   // "聚焦题卡": bring the active card into view without touching focus.
-  useEffect(() => {
-    if (!active) return;
-    const element = rootRef.current;
-    if (element !== null && typeof element.scrollIntoView === 'function') {
-      element.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
-  }, [active]);
+  useScrollActiveIntoView(rootRef, active);
 
   const handleCardClick = (event: MouseEvent<HTMLElement>) => {
     const target = event.target;

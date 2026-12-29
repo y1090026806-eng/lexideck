@@ -51,15 +51,15 @@ function press(key: string, init: KeyboardEventInit = {}): void {
   fireEvent.keyDown(window, { key, ...init });
 }
 
-describe('翻页笔三拍与聚光灯', () => {
-  it('PageDown 走完「题目 → 原文依据 → 答案」：题卡高亮、段落暗化、锚点标记与解析自动展开', async () => {
+describe('直达切题与按需定位/解析', () => {
+  it('PageDown 直接切至下一题题干；定位依据与看解析按需切换', async () => {
     await renderStage();
 
     press('PageDown');
     expect(capsule()).toHaveAttribute('data-phase', 'question');
     expect(capsule()).toHaveAttribute('data-step-index', '0');
     expect(capsule()).toHaveAttribute('data-active-question-id', Q1);
-    expect(screen.getByTestId('stepper-progress')).toHaveTextContent('第 1/2 题 · 题目');
+    expect(screen.getByTestId('stepper-progress')).toHaveTextContent('第 1/2 题');
     expect(card(Q1)).toHaveAttribute('data-active', 'true');
     expect(card(Q2)).toHaveAttribute('data-active', 'false');
     expect(card(Q1)).toHaveAttribute('data-open', 'false');
@@ -67,7 +67,7 @@ describe('翻页笔三拍与聚光灯', () => {
     expect(para('b-a1-p2')).toHaveAttribute('data-spotlight-state', 'normal');
     expect(screen.queryByTestId('spotlight-anchor-mark')).not.toBeInTheDocument();
 
-    press('PageDown');
+    fireEvent.click(screen.getByTestId('stepper-locate'));
     expect(capsule()).toHaveAttribute('data-phase', 'evidence');
     expect(screen.getByTestId('stepper-progress')).toHaveTextContent('第 1/2 题 · 原文依据');
     expect(para('b-a1-p1')).toHaveAttribute('data-spotlight-state', 'active');
@@ -82,7 +82,7 @@ describe('翻页笔三拍与聚光灯', () => {
     expect(screen.getByTestId('anchor-badge')).toHaveTextContent('依据');
     expect(card(Q1)).toHaveAttribute('data-open', 'false');
 
-    press('PageDown');
+    fireEvent.click(screen.getByTestId('stepper-answer'));
     expect(capsule()).toHaveAttribute('data-phase', 'answer');
     expect(screen.getByTestId('stepper-progress')).toHaveTextContent('第 1/2 题 · 答案');
     expect(para('b-a1-p1')).toHaveAttribute('data-spotlight-state', 'active');
@@ -95,7 +95,7 @@ describe('翻页笔三拍与聚光灯', () => {
     expect(capsule()).toHaveAttribute('data-phase', 'question');
     expect(capsule()).toHaveAttribute('data-step-index', '1');
     expect(capsule()).toHaveAttribute('data-active-question-id', Q2);
-    expect(screen.getByTestId('stepper-progress')).toHaveTextContent('第 2/2 题 · 题目');
+    expect(screen.getByTestId('stepper-progress')).toHaveTextContent('第 2/2 题');
     expect(card(Q2)).toHaveAttribute('data-active', 'true');
     expect(card(Q1)).toHaveAttribute('data-active', 'false');
     expect(card(Q1)).toHaveAttribute('data-open', 'false');
@@ -104,7 +104,7 @@ describe('翻页笔三拍与聚光灯', () => {
     expect(screen.queryByTestId('spotlight-anchor-mark')).not.toBeInTheDocument();
   });
 
-  it('最后一题答案处下一步被夹具夹住；上一步与清除按钮/方向键可用', async () => {
+  it('首题上一题与末题下一题被夹住；清除按钮与 Escape 可复位', async () => {
     await renderStage();
     const next = screen.getByTestId('stepper-next');
     const prev = screen.getByTestId('stepper-prev');
@@ -117,21 +117,23 @@ describe('翻页笔三拍与聚光灯', () => {
     fireEvent.click(next);
     expect(capsule()).toHaveAttribute('data-phase', 'question');
     expect(capsule()).toHaveAttribute('data-step-index', '0');
-    expect(prev).toBeEnabled();
+    expect(prev).toBeDisabled();
     expect(clear).toBeEnabled();
 
-    press('ArrowLeft');
-    expect(capsule()).toHaveAttribute('data-phase', 'idle');
-    expect(prev).toBeDisabled();
-    expect(clear).toBeDisabled();
+    press('ArrowRight');
+    expect(capsule()).toHaveAttribute('data-phase', 'question');
+    expect(capsule()).toHaveAttribute('data-step-index', '1');
+    expect(prev).toBeEnabled();
+    expect(next).toBeDisabled();
 
-    press('ArrowRight');
-    press('ArrowRight');
-    expect(capsule()).toHaveAttribute('data-phase', 'evidence');
+    press('PageDown');
+    expect(capsule()).toHaveAttribute('data-step-index', '1');
+
     press('ArrowLeft');
     expect(capsule()).toHaveAttribute('data-phase', 'question');
+    expect(capsule()).toHaveAttribute('data-step-index', '0');
 
-    press('ArrowRight');
+    fireEvent.click(screen.getByTestId('stepper-locate'));
     press('Escape');
     expect(capsule()).toHaveAttribute('data-phase', 'idle');
     expect(para('b-a1-p1')).toHaveAttribute('data-spotlight-state', 'normal');
@@ -139,23 +141,7 @@ describe('翻页笔三拍与聚光灯', () => {
     expect(screen.queryByTestId('spotlight-anchor-mark')).not.toBeInTheDocument();
 
     fireEvent.click(next);
-    fireEvent.click(next);
-    fireEvent.click(next);
-    expect(capsule()).toHaveAttribute('data-phase', 'answer');
     expect(capsule()).toHaveAttribute('data-step-index', '0');
-
-    fireEvent.click(next);
-    fireEvent.click(next);
-    fireEvent.click(next);
-    expect(capsule()).toHaveAttribute('data-phase', 'answer');
-    expect(capsule()).toHaveAttribute('data-step-index', '1');
-    expect(next).toBeDisabled();
-    expect(card(Q2)).toHaveAttribute('data-open', 'true');
-
-    press('PageDown');
-    expect(capsule()).toHaveAttribute('data-phase', 'answer');
-    expect(capsule()).toHaveAttribute('data-step-index', '1');
-
     fireEvent.click(clear);
     expect(capsule()).toHaveAttribute('data-phase', 'idle');
     expect(capsule()).toHaveAttribute('data-step-index', '-1');
@@ -231,7 +217,7 @@ describe('翻页笔三拍与聚光灯', () => {
   it('切换题块清空当前聚焦与锚点；外部 store 换块同样清空', async () => {
     await renderStage();
     press('PageDown');
-    press('PageDown');
+    fireEvent.click(screen.getByTestId('stepper-locate'));
     expect(capsule()).toHaveAttribute('data-phase', 'evidence');
     expect(capsule()).toHaveAttribute('data-active-question-id', Q1);
     expect(para('b-a1-p1')).toHaveAttribute('data-spotlight-state', 'active');

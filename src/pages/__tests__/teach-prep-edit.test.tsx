@@ -176,6 +176,7 @@ describe('备课态文字快校', () => {
     expect(screen.getByTestId(`reading-question-${Q1}`)).toHaveAttribute('data-active', 'true');
 
     fireEvent.keyDown(window, { key: 'PageDown' });
-    expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-phase', 'evidence');
+    expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-phase', 'question');
+    expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-step-index', '1');
   });
 });

@@ -52,10 +52,10 @@ describe('Task 06.2 讲评台大屏布局', () => {
     expect(topbar.className).toContain('px-3');
     expect(topbar.className).toContain('py-1.5');
     expect(topbar).toHaveAttribute('data-stage-mode', 'teach');
-    expect(screen.getByTestId('teach-side-dock')).toBeInTheDocument();
+    expect(screen.getByTestId('teach-bottom-dock')).toBeInTheDocument();
     expect(screen.queryByTestId('block-tabs')).toBeNull();
 
-    // 上课态题块目录在侧边抽屉内以触控网格展示。
+    // 上课态题块目录在主控坞抽屉内以触控网格展示。
     fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     const dockTabs = screen.getByTestId('block-tabs');
     expect(dockTabs.className).toContain('grid');
@@ -65,7 +65,7 @@ describe('Task 06.2 讲评台大屏布局', () => {
     // 切至备课态：顶栏恢复两行紧凑结构与单行横向滚动题块标签。
     fireEvent.click(screen.getByTestId('stage-mode-toggle'));
     expect(screen.getByTestId('teach-topbar')).toHaveAttribute('data-stage-mode', 'prep');
-    expect(screen.queryByTestId('teach-side-dock')).toBeNull();
+    expect(screen.queryByTestId('teach-bottom-dock')).toBeNull();
 
     const tabs = screen.getByTestId('block-tabs');
     expect(tabs.className).toContain('overflow-x-auto');

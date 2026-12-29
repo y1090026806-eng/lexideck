@@ -16,6 +16,7 @@ export const gapMatchingPlugin: BlockPlugin<'gap_matching'> = {
   displayName: '七选五 / 信息匹配',
   description: '语篇衔接七选五：选项代入预览、衔接信号显影与逐题解析',
   getStepTargets: getGapMatchingStepTargets,
+  supportsColumnView: (block) => block.gaps.length > 0,
   TeachView: GapMatchingTeachView,
   QuickEditView: GapMatchingQuickEditView,
   PrintView: GapMatchingPrintView,

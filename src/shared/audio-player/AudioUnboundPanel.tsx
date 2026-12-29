@@ -54,7 +54,7 @@ export function AudioUnboundPanel({
   return (
     <div
       data-testid="audio-unbound"
-      className="flex flex-wrap items-center gap-3 text-sm text-slate-500"
+      className="flex flex-wrap items-center gap-2 text-xs text-slate-500"
     >
       <p className="m-0">未绑定听力音频（可点击上传本地 MP3/WAV）</p>
       {onUpload !== undefined && (
@@ -64,9 +64,9 @@ export function AudioUnboundPanel({
             data-testid="audio-upload-button"
             onClick={openFilePicker}
             disabled={uploadBusy}
-            className="inline-flex items-center gap-1 rounded border border-slate-300 px-2 py-1 text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+            className="inline-flex h-6 items-center gap-1 rounded border border-slate-300 bg-white px-2 text-xs text-slate-700 hover:bg-slate-100 disabled:opacity-50"
           >
-            <Upload size={14} aria-hidden="true" />
+            <Upload size={12} aria-hidden="true" />
             {uploadBusy ? '上传中…' : '上传本地音频'}
           </button>
           <input

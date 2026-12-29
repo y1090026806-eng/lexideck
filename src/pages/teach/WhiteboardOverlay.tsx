@@ -292,7 +292,8 @@ export function WhiteboardOverlay({ onExit }: WhiteboardOverlayProps): ReactNode
         data-testid="whiteboard-toolbar"
         role="toolbar"
         aria-label="板书工具"
-        className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4"
+        style={{ bottom: 'calc(var(--lexi-stage-bar-h, 60px) + 0.75rem)' }}
+        className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-4"
       >
         <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur">
           {TOOLS.map((item) => (

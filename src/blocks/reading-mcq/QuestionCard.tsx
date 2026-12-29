@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import type {
   QuestionResultSummary,
@@ -8,6 +9,7 @@ import type {
 import { ClickableText } from '../../shared/word-engine';
 import { DifficultyRater } from '../shared/DifficultyRater';
 import { getKnowledgeTagLabel } from '../shared/labels';
+import { useScrollActiveIntoView } from '../shared/useScrollActiveIntoView';
 import { AnalysisTabs } from './AnalysisTabs';
 import type { ReadingQuestion } from './types';
 
@@ -52,6 +54,8 @@ export function QuestionCard({
 }: QuestionCardProps): ReactNode {
   const active = spotlight.activeQuestionId === question.id;
   const correctOption = question.options.find((option) => option.label === question.answer);
+  const cardRef = useRef<HTMLElement | null>(null);
+  useScrollActiveIntoView(cardRef, active);
 
   const handleCardClick = (event: MouseEvent<HTMLElement>): void => {
     if (isInteractiveClick(event.target)) {
@@ -72,6 +76,7 @@ export function QuestionCard({
 
   return (
     <article
+      ref={cardRef}
       data-testid={`reading-question-${question.id}`}
       data-question-id={question.id}
       data-active={active ? 'true' : 'false'}

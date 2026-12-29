@@ -1,9 +1,10 @@
+import { useRef } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import type {
   QuestionResultSummary,
   RateQuestionHandler,
 } from '../../../core/registry/step-types';
-import { DifficultyRater, getKnowledgeTagLabel } from '../../shared';
+import { DifficultyRater, getKnowledgeTagLabel, useScrollActiveIntoView } from '../../shared';
 import { formatHint } from '../display';
 import type { InlineFillBlank } from '../display';
 
@@ -37,6 +38,8 @@ export function AnalysisCard({
 }: AnalysisCardProps): ReactNode {
   const hint = formatHint(blank.hint);
   const bodyId = `fill-card-body-${blank.id}`;
+  const cardRef = useRef<HTMLElement | null>(null);
+  useScrollActiveIntoView(cardRef, active);
 
   const handleCardClick = (event: MouseEvent<HTMLElement>) => {
     const target = event.target as Element | null;
@@ -48,6 +51,7 @@ export function AnalysisCard({
 
   return (
     <article
+      ref={cardRef}
       data-testid={`fill-card-${blank.id}`}
       data-blank-id={blank.id}
       data-active={active ? 'true' : 'false'}

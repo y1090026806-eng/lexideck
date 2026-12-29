@@ -19,8 +19,13 @@ import {
   jumpToTarget,
   reconcileTargets,
   stepNext,
+  stepNextQuestion,
   stepPrev,
+  stepPrevQuestion,
+  targetHasEvidence,
   toSpotlightSnapshot,
+  toggleTargetAnswer,
+  toggleTargetEvidence,
 } from './stepper';
 import type { SpotlightSnapshot, StepPhase, StepTarget, StepperState } from './stepper';
 
@@ -29,6 +34,11 @@ export interface UsePresenterStepperOptions {
   targets: readonly StepTarget[];
   /** When false the window keydown listener is detached. Defaults to true. */
   enabled?: boolean;
+  /**
+   * `'beat'` keeps the original question → evidence → answer cycle;
+   * `'question'` jumps directly between questions on prev/next and keys.
+   */
+  navigationMode?: 'beat' | 'question';
 }
 
 export interface PresenterStepperApi {
@@ -39,9 +49,15 @@ export interface PresenterStepperApi {
   spotlight: SpotlightSnapshot;
   /** Effective target list currently backing `state`. */
   targets: StepTarget[];
-  /** Advance one beat; returns true when the state changed. */
+  /** Whether the active target (or first target while idle) carries evidence. */
+  activeHasEvidence: boolean;
+  /** Advance one step according to `navigationMode`. */
   next: () => boolean;
   prev: () => boolean;
+  nextQuestion: () => boolean;
+  prevQuestion: () => boolean;
+  toggleEvidence: () => boolean;
+  toggleAnswer: () => boolean;
   clear: () => boolean;
   jumpTo: (questionId: string, phase?: StepPhase) => boolean;
   jumpToTarget: (questionId: string, phase?: StepPhase) => boolean;
@@ -79,7 +95,11 @@ function targetsKey(targets: readonly StepTarget[]): string {
   );
 }
 
-export function usePresenterStepper({ targets, enabled = true }: UsePresenterStepperOptions): PresenterStepperApi {
+export function usePresenterStepper({
+  targets,
+  enabled = true,
+  navigationMode = 'beat',
+}: UsePresenterStepperOptions): PresenterStepperApi {
   const [state, setState] = useState<StepperState>(() => createInitialState(targets));
   const stateRef = useRef<StepperState>(state);
   const targetsRef = useRef<readonly StepTarget[]>(targets);
@@ -94,8 +114,36 @@ export function usePresenterStepper({ targets, enabled = true }: UsePresenterSte
     return true;
   }, []);
 
-  const next = useCallback((): boolean => commit(stepNext(stateRef.current, targetsRef.current)), [commit]);
-  const prev = useCallback((): boolean => commit(stepPrev(stateRef.current, targetsRef.current)), [commit]);
+  const nextQuestion = useCallback(
+    (): boolean => commit(stepNextQuestion(stateRef.current, targetsRef.current)),
+    [commit],
+  );
+  const prevQuestion = useCallback(
+    (): boolean => commit(stepPrevQuestion(stateRef.current, targetsRef.current)),
+    [commit],
+  );
+  const toggleEvidence = useCallback(
+    (): boolean => commit(toggleTargetEvidence(stateRef.current, targetsRef.current)),
+    [commit],
+  );
+  const toggleAnswer = useCallback(
+    (): boolean => commit(toggleTargetAnswer(stateRef.current, targetsRef.current)),
+    [commit],
+  );
+  const next = useCallback(
+    (): boolean =>
+      navigationMode === 'question'
+        ? nextQuestion()
+        : commit(stepNext(stateRef.current, targetsRef.current)),
+    [commit, navigationMode, nextQuestion],
+  );
+  const prev = useCallback(
+    (): boolean =>
+      navigationMode === 'question'
+        ? prevQuestion()
+        : commit(stepPrev(stateRef.current, targetsRef.current)),
+    [commit, navigationMode, prevQuestion],
+  );
   const clear = useCallback((): boolean => commit(clearSpotlight(stateRef.current, targetsRef.current)), [commit]);
   const jumpTo = useCallback(
     (questionId: string, phase: StepPhase = 'question'): boolean =>
@@ -136,6 +184,11 @@ export function usePresenterStepper({ targets, enabled = true }: UsePresenterSte
   }, [enabled, next, prev, clear]);
 
   const snapshot = useMemo(() => toSpotlightSnapshot(state), [state]);
+  const activeHasEvidence = useMemo(() => {
+    if (state.phase === 'idle') return targetHasEvidence(state.targets[0]);
+    const target = state.activeIndex >= 0 ? state.targets[state.activeIndex] : undefined;
+    return targetHasEvidence(target);
+  }, [state]);
 
   return useMemo<PresenterStepperApi>(
     () => ({
@@ -143,8 +196,13 @@ export function usePresenterStepper({ targets, enabled = true }: UsePresenterSte
       snapshot,
       spotlight: snapshot,
       targets: state.targets,
+      activeHasEvidence,
       next,
       prev,
+      nextQuestion,
+      prevQuestion,
+      toggleEvidence,
+      toggleAnswer,
       clear,
       jumpTo,
       jumpToTarget: jumpTo,
@@ -152,6 +210,18 @@ export function usePresenterStepper({ targets, enabled = true }: UsePresenterSte
       stepNext: next,
       stepPrev: prev,
     }),
-    [state, snapshot, next, prev, clear, jumpTo],
+    [
+      state,
+      snapshot,
+      activeHasEvidence,
+      next,
+      prev,
+      nextQuestion,
+      prevQuestion,
+      toggleEvidence,
+      toggleAnswer,
+      clear,
+      jumpTo,
+    ],
   );
 }

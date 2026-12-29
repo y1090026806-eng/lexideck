@@ -8,6 +8,7 @@
  */
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import type { Material } from '../../core/schema';
 import {
   BIG_SCREEN_FONT_PRESET,
@@ -51,6 +52,7 @@ export interface TeachTopbarProps {
   onToggleFullscreen: () => void;
   onToggleStageMode: () => void;
   onToggleWhiteboard: () => void;
+  onOpenBlocksDrawer?: () => void;
 }
 
 const TOOL_BUTTON =
@@ -86,6 +88,7 @@ export function TeachTopbar({
   onToggleFullscreen,
   onToggleStageMode,
   onToggleWhiteboard,
+  onOpenBlocksDrawer,
 }: TeachTopbarProps): ReactNode {
   const annotation = useAnnotations();
   const activeBlock =
@@ -141,13 +144,16 @@ export function TeachTopbar({
             {material.title}
           </h1>
           {activeBlockLabel !== null ? (
-            <span
+            <button
+              type="button"
               data-testid="teach-active-block-label"
-              className="max-w-[14rem] shrink-0 truncate rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-800"
-              title={activeBlockLabel}
+              onClick={onOpenBlocksDrawer}
+              title={`点击切换题块：${activeBlockLabel}`}
+              className="inline-flex max-w-[16rem] shrink-0 items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-800 hover:bg-sky-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
-              {activeBlockLabel}
-            </span>
+              <span className="truncate">{activeBlockLabel}</span>
+              <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+            </button>
           ) : null}
 
           <ClassSwitcher className="shrink-0" />

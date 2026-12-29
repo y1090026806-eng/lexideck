@@ -2,6 +2,9 @@ import type { DifficultyLevel, KnowledgeTag } from '../schema';
 
 export type { BlockType } from '../schema';
 
+/** Stage-level column view shared by split-pane block types. */
+export type StageColumnView = 'both' | 'passage' | 'questions';
+
 /**
  * Four phases of the presenter clicker / spotlight state machine.
  * `idle` means no question is active; `question` shows the question card only,

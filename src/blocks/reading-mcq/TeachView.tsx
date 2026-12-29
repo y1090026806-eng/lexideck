@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { BlockTeachProps } from '../../core/registry/block-plugin';
+import type { BlockTeachProps, StageColumnView } from '../../core/registry/block-plugin';
 import { SpotlightParagraph } from '../../shared/spotlight';
 import { BlockExtrasBar } from '../shared/BlockExtrasBar';
 import { ReadingEmptyState } from './EmptyState';
@@ -8,9 +8,7 @@ import { QuestionCard } from './QuestionCard';
 import { getVisibleQuestions } from './steps';
 import { useAnswerOpenState } from './useAnswerOpenState';
 
-type ViewMode = 'both' | 'passage' | 'questions';
-
-const VIEW_OPTIONS: readonly { value: ViewMode; label: string }[] = [
+const VIEW_OPTIONS: readonly { value: StageColumnView; label: string }[] = [
   { value: 'both', label: '双栏' },
   { value: 'passage', label: '只看原文' },
   { value: 'questions', label: '只看题目' },
@@ -33,8 +31,10 @@ export function ReadingTeachView({
   onRateQuestion,
   spotlight,
   onSpotlightJump,
+  columnView,
+  onColumnViewChange,
 }: BlockTeachProps<'reading_mcq'>): ReactNode {
-  const [view, setView] = useState<ViewMode>('both');
+  const [localView, setLocalView] = useState<StageColumnView>('both');
   const questionsRef = useRef<HTMLElement | null>(null);
   const answerState = useAnswerOpenState(spotlight);
   const visibleQuestions = useMemo(
@@ -43,17 +43,20 @@ export function ReadingTeachView({
   );
   const hasQuestions = block.questions.length > 0;
   const isPureReading = !hasQuestions && !onlyDifficult;
-  const effectiveView: ViewMode = isPureReading ? 'passage' : view;
+  const view = columnView ?? localView;
+  const setView = onColumnViewChange ?? setLocalView;
+  const effectiveView: StageColumnView = isPureReading ? 'passage' : view;
   const showPassage = effectiveView !== 'questions';
   const showQuestions = effectiveView !== 'passage';
+  const hideLocalSwitcher = isPureReading || (mode === 'teach' && columnView !== undefined);
 
   return (
-    <section data-testid="reading-teach" data-mode={mode} data-view={effectiveView} className="space-y-3">
-      <header className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
+    <section data-testid="reading-teach" data-mode={mode} data-view={effectiveView} className="space-y-2.5">
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
           <h2 className="text-lg font-semibold leading-tight text-slate-900">{block.title}</h2>
-          {block.subtitle ? <p className="mt-0.5 text-sm text-slate-500">{block.subtitle}</p> : null}
-          <p className="mt-0.5 text-xs text-slate-500">
+          {block.subtitle ? <p className="text-sm text-slate-500">{block.subtitle}</p> : null}
+          <p className="text-xs text-slate-500">
             {isPureReading
               ? '纯原文阅读 · 点击英文单词可查义'
               : `共 ${visibleQuestions.length} / ${block.questions.length} 题${
@@ -61,41 +64,41 @@ export function ReadingTeachView({
                 }`}
           </p>
         </div>
-        <div
-          role="group"
-          aria-label="显示方式"
-          className={`inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-100 p-0.5 ${
-            isPureReading ? 'hidden' : ''
-          }`}
-          hidden={isPureReading}
-        >
-          {VIEW_OPTIONS.map((option) => {
-            const selected = effectiveView === option.value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                data-testid={`view-${option.value}`}
-                aria-pressed={selected}
-                onClick={() => setView(option.value)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                  selected
-                    ? 'bg-sky-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2">
+          <BlockExtrasBar
+            structureNodes={block.structureNodes}
+            keyExpressions={block.keyExpressions}
+            blockId={block.id}
+          />
+          {hideLocalSwitcher ? null : (
+            <div
+              role="group"
+              aria-label="显示方式"
+              className="inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-100 p-0.5"
+            >
+              {VIEW_OPTIONS.map((option) => {
+                const selected = effectiveView === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    data-testid={`view-${option.value}`}
+                    aria-pressed={selected}
+                    onClick={() => setView(option.value)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                      selected
+                        ? 'bg-sky-600 text-white shadow-sm'
+                        : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </header>
-
-      <BlockExtrasBar
-        structureNodes={block.structureNodes}
-        keyExpressions={block.keyExpressions}
-        blockId={block.id}
-      />
 
       {effectiveView === 'both' ? (
         <div
@@ -131,7 +134,11 @@ export function ReadingTeachView({
           <section
             data-testid="reading-passage"
             aria-label="原文"
-            className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+            className={`min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm ${
+              effectiveView === 'both'
+                ? 'sm:sticky sm:top-14 sm:max-h-[calc(100vh-8.5rem)] sm:overflow-y-auto'
+                : ''
+            }`.trim()}
           >
             <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
               <h3 className="text-sm font-semibold text-slate-800">原文</h3>

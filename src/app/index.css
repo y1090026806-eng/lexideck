@@ -56,6 +56,22 @@
 .lexi-scaled .leading-7 { line-height: 1.625; }
 .lexi-scaled .leading-8 { line-height: 1.75; }
 
+/* Slim horizontal scrollbar for compact classroom bars (e.g. listening segments). */
+.lexi-slim-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+}
+.lexi-slim-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.lexi-slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lexi-slim-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.55);
+}
+
 /*
  * Task 11: single global print contract shared by every block type.
  * Only the `.print-sheet` container is visible; each block's own A4 width

@@ -302,7 +302,8 @@ describe('讲评台顶栏板书集成', () => {
 
     fireEvent.click(screen.getByTestId('whiteboard-toggle'));
     fireEvent.keyDown(window, { key: 'PageDown' });
-    expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-phase', 'evidence');
+    expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-phase', 'question');
+    expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-step-index', '1');
   });
 
   it('备课态也可开启板书', async () => {

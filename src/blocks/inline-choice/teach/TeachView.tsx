@@ -24,6 +24,7 @@ export function InlineChoiceTeachView({
   onRateQuestion,
   spotlight,
   onSpotlightJump,
+  columnView = 'both',
 }: BlockTeachProps<'inline_choice'>): ReactNode {
   const state = useChoiceTeachState({
     block,
@@ -33,36 +34,43 @@ export function InlineChoiceTeachView({
     phase: spotlight.phase,
     onSpotlightJump,
   });
+  const effectiveView = state.hasVisible ? columnView : 'passage';
+  const showPassage = effectiveView !== 'questions';
+  const showQuestions = state.hasVisible && effectiveView !== 'passage';
 
   return (
     <section
       data-testid="choice-teach"
       data-block-id={block.id}
       data-mode="teach"
-      className="space-y-4"
+      data-view={effectiveView}
+      className="space-y-3"
     >
-      <header className="space-y-0.5">
-        <h2 data-testid="choice-title" className="m-0 text-lg font-semibold text-slate-900">
-          {block.title}
-        </h2>
-        {block.subtitle ? (
-          <p data-testid="choice-subtitle" className="m-0 text-sm text-slate-500">
-            {block.subtitle}
-          </p>
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <h2 data-testid="choice-title" className="m-0 text-lg font-semibold text-slate-900">
+            {block.title}
+          </h2>
+          {block.subtitle ? (
+            <p data-testid="choice-subtitle" className="m-0 text-sm text-slate-500">
+              {block.subtitle}
+            </p>
+          ) : null}
+        </div>
+        {state.hasVisible ? (
+          <ChoiceToolbar
+            scoreText={state.scoreText}
+            correctCount={state.correctCount}
+            totalCount={state.totalCount}
+            hasScore={state.hasScore}
+            onGrade={state.gradeNow}
+            onReveal={state.reveal}
+            onReset={state.reset}
+          />
         ) : null}
       </header>
 
-      {state.hasVisible ? (
-        <ChoiceToolbar
-          scoreText={state.scoreText}
-          correctCount={state.correctCount}
-          totalCount={state.totalCount}
-          hasScore={state.hasScore}
-          onGrade={state.gradeNow}
-          onReveal={state.reveal}
-          onReset={state.reset}
-        />
-      ) : (
+      {state.hasVisible ? null : (
         <div
           data-testid="choice-empty"
           role="status"
@@ -74,33 +82,44 @@ export function InlineChoiceTeachView({
 
       <div
         className={
-          state.hasVisible
+          showPassage && showQuestions
             ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(240px,320px)]'
             : 'space-y-4'
         }
       >
-        <div data-testid="choice-passage" className="space-y-3">
-          {block.paragraphs.map((paragraph) => (
-            <ChoiceParagraph
-              key={paragraph.id}
-              blockId={block.id}
-              paragraph={paragraph}
-              blanksByNumber={state.blanksByNumber}
-              visibleBlankIds={state.visibleBlankIds}
-              selections={state.selections}
-              activeId={state.activeId}
-              showTranslation={showTranslation}
-              resultFor={state.resultFor}
-              onActivate={state.activate}
-              onSelect={state.selectOption}
-            />
-          ))}
-        </div>
-        {state.hasVisible ? (
+        {showPassage ? (
+          <div
+            data-testid="choice-passage"
+            className={`space-y-3 ${
+              showQuestions
+                ? 'lg:sticky lg:top-14 lg:max-h-[calc(100vh-8.5rem)] lg:overflow-y-auto'
+                : ''
+            }`.trim()}
+          >
+            {block.paragraphs.map((paragraph) => (
+              <ChoiceParagraph
+                key={paragraph.id}
+                blockId={block.id}
+                paragraph={paragraph}
+                blanksByNumber={state.blanksByNumber}
+                visibleBlankIds={state.visibleBlankIds}
+                selections={state.selections}
+                activeId={state.activeId}
+                showTranslation={showTranslation}
+                resultFor={state.resultFor}
+                onActivate={state.activate}
+                onSelect={state.selectOption}
+              />
+            ))}
+          </div>
+        ) : null}
+        {showQuestions ? (
           <aside
             data-testid="choice-analysis-list"
             aria-label="题目解析"
-            className="space-y-2"
+            className={
+              effectiveView === 'questions' ? 'grid gap-3 sm:grid-cols-2' : 'space-y-2'
+            }
           >
             {state.visibleBlanks.map((blank) => (
               <ChoiceAnalysisCard

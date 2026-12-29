@@ -5,6 +5,7 @@ import type {
   QuestionResultsMap,
   RateQuestionHandler,
   SpotlightSnapshot,
+  StageColumnView,
   StepPhase,
   StepTarget,
 } from './step-types';
@@ -29,6 +30,12 @@ export interface BlockTeachProps<T extends BlockType> {
    * ignore it; `TeachStagePage` wires it to `saveBlockEdit`.
    */
   onUpdateBlock?: (next: BlockOfType<T>) => void | Promise<void>;
+  /**
+   * Optional controlled column view (`both` / `passage` / `questions`) owned by
+   * the teaching stage bottom dock for split-pane block types.
+   */
+  columnView?: StageColumnView;
+  onColumnViewChange?: (next: StageColumnView) => void;
 }
 
 export interface BlockEditProps<T extends BlockType> {
@@ -52,6 +59,8 @@ export interface BlockPlugin<T extends BlockType> {
   createDefaultBlock?: (id: string) => BlockOfType<T>;
   /** Generic step targets for the presenter/spotlight engine. */
   getStepTargets: (block: BlockOfType<T>, ctx: BlockStepContext) => StepTarget[];
+  /** Optional capability: true when the block supports split/passage/questions switching. */
+  supportsColumnView?: (block: BlockOfType<T>) => boolean;
   TeachView: ComponentType<BlockTeachProps<T>>;
   QuickEditView: ComponentType<BlockEditProps<T>>;
   PrintView: ComponentType<BlockPrintProps<T>>;
@@ -63,4 +72,12 @@ export interface BlockPlugin<T extends BlockType> {
  */
 export type RegisteredBlockPlugin = { [T in BlockType]: BlockPlugin<T> }[BlockType];
 
-export type { BlockStepContext, QuestionResultsMap, RateQuestionHandler, SpotlightSnapshot, StepPhase, StepTarget };
+export type {
+  BlockStepContext,
+  QuestionResultsMap,
+  RateQuestionHandler,
+  SpotlightSnapshot,
+  StageColumnView,
+  StepPhase,
+  StepTarget,
+};

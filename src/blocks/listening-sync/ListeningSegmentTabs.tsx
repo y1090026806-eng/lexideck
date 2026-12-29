@@ -51,7 +51,7 @@ export function ListeningSegmentTabs({
       ref={navRef}
       data-testid="listening-segment-tabs"
       aria-label="听力分段"
-      className="flex gap-1.5 overflow-x-auto pb-1"
+      className="lexi-slim-scroll flex items-center gap-1 overflow-x-auto pb-0.5"
     >
       {segments.map((segment) => {
         const active = segment.id === activeSegmentId;
@@ -65,15 +65,15 @@ export function ListeningSegmentTabs({
             data-active={active ? 'true' : 'false'}
             aria-pressed={active}
             onClick={() => onSelect(segment.id)}
-            className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`flex shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium leading-tight transition-colors ${
               active
-                ? 'border-indigo-500 bg-indigo-600 text-white'
-                : 'border-slate-300 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-700'
+                ? 'border-sky-600 bg-sky-600 text-white'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700'
             }`}
           >
             <span>{segment.label}</span>
             <span
-              className={`tabular-nums ${active ? 'text-indigo-100' : 'text-slate-400'}`}
+              className={`text-[10px] tabular-nums ${active ? 'text-sky-100' : 'text-slate-400'}`}
             >{`${start}–${end}`}</span>
           </button>
         );

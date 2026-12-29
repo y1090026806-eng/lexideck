@@ -1,10 +1,11 @@
+import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import type {
   QuestionResultsMap,
   RateQuestionHandler,
 } from '../../core/registry/step-types';
 import { ClickableText } from '../../shared/word-engine';
-import { DifficultyRater, getKnowledgeTagLabel } from '../shared';
+import { DifficultyRater, getKnowledgeTagLabel, useScrollActiveIntoView } from '../shared';
 import { findOptionByLabel } from './model';
 import type { GapItem, GapMatchingBlock } from './types';
 
@@ -41,9 +42,12 @@ export function GapAnalysisCard({
 }: GapAnalysisCardProps): ReactNode {
   const result = questionResults[gap.id];
   const answerOption = findOptionByLabel(block, gap.answer);
+  const cardRef = useRef<HTMLElement | null>(null);
+  useScrollActiveIntoView(cardRef, active);
 
   return (
     <section
+      ref={cardRef}
       data-testid={`gap-card-${gap.id}`}
       data-gap-number={gap.number}
       data-active={active ? 'true' : 'false'}
