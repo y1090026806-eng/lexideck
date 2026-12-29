@@ -1,7 +1,7 @@
 /**
  * Temporary whiteboard overlay tests: pointer drawing / tool & colour
  * switching / undo / clear / Escape handling, plus topbar integration
- * (toggle, annotation mutual exclusion, block-switch cleanup, prep mode).
+ * (toggle, block-switch cleanup, prep mode).
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -249,16 +249,11 @@ describe('WhiteboardOverlay 画布与工具条', () => {
 });
 
 describe('讲评台顶栏板书集成', () => {
-  it('顶栏板书开关与批注工具互斥，再次点击会关闭并清空临时笔迹', async () => {
+  it('顶栏板书开关再次点击会关闭并清空临时笔迹', async () => {
     await renderStage();
-
-    fireEvent.click(screen.getByTestId('annotation-toggle'));
-    expect(screen.getByTestId('annotation-controls')).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('whiteboard-toggle'));
     expect(screen.getByTestId('whiteboard-canvas')).toBeInTheDocument();
-    expect(screen.queryByTestId('annotation-controls')).not.toBeInTheDocument();
-    expect(screen.getByTestId('annotation-toggle')).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('whiteboard-toggle')).toHaveAttribute('aria-pressed', 'true');
 
     const canvas = screen.getByTestId('whiteboard-canvas');
@@ -275,10 +270,6 @@ describe('讲评台顶栏板书集成', () => {
     fireEvent.click(screen.getByTestId('whiteboard-toggle'));
     expect(screen.getByTestId('whiteboard-canvas')).toBeInTheDocument();
     expect(screen.getByTestId('whiteboard-undo')).toBeDisabled();
-
-    fireEvent.click(screen.getByTestId('annotation-toggle'));
-    expect(screen.queryByTestId('whiteboard-canvas')).not.toBeInTheDocument();
-    expect(screen.getByTestId('annotation-controls')).toBeInTheDocument();
   });
 
   it('切换题块与 Esc 关闭板书，Esc 不清除已推进的三拍聚焦', async () => {

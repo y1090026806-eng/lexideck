@@ -22,7 +22,6 @@ import {
 } from './phrase-selection';
 import type { PhrasePanelPosition, PhraseRect, PhraseViewport } from './phrase-selection';
 import { PhraseForm, PhraseSavedToast, PhraseTriggerButton } from './PhraseCollectorUi';
-import { useAnnotations } from '../../shared/annotation';
 
 export interface PhraseSaveInput {
   en: string;
@@ -74,10 +73,7 @@ function isPhraseUiTarget(target: EventTarget | null): boolean {
 }
 
 export function PhraseCollector({ enabled, onSave, children }: PhraseCollectorProps): ReactNode {
-  // Annotation mode owns the drag-selection surface; while it is active the
-  // phrase collector pauses so the two selection overlays never collide.
-  const annotationContext = useAnnotations();
-  const effectiveEnabled = enabled && (annotationContext?.tool ?? 'off') === 'off';
+  const effectiveEnabled = enabled;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const savingRef = useRef(false);
   const [pending, setPending] = useState<PendingPhrase | null>(null);

@@ -3,7 +3,7 @@
  * in teach mode, full two-row top bar in prep mode, dual-entry block switcher
  * (topbar pill + bottom dock button), unified column view controls, direct
  * question navigation with on-demand locate/answer, backdrop dismiss, no
- * duplicate controls, and annotation/whiteboard mutual exclusion.
+ * duplicate controls, and whiteboard drawer handling.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
@@ -112,17 +112,26 @@ describe('TeachBottomDock 天地两栏与模式分离', () => {
     expect(screen.queryByTestId('dock-tools-drawer')).toBeNull();
   });
 
-  it('底部栏可直接开关批注并展示样式面板，且与板书互斥', async () => {
+  it('不再渲染批注入口，且开启板书时会自动收起已打开的抽屉', async () => {
     await renderStage();
 
-    fireEvent.click(screen.getByTestId('annotation-toggle'));
-    expect(screen.getByTestId('annotation-toggle')).toHaveAttribute('aria-pressed', 'true');
-    const controls = screen.getByTestId('annotation-controls');
-    expect(within(controls).getByTestId('annotation-style-highlight')).toBeInTheDocument();
+    expect(screen.queryByTestId('annotation-toggle')).toBeNull();
+    expect(screen.queryByTestId('annotation-controls')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
+    expect(screen.getByTestId('dock-tools-drawer')).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('whiteboard-toggle'));
     expect(screen.getByTestId('whiteboard-canvas')).toBeInTheDocument();
+    expect(screen.queryByTestId('dock-tools-drawer')).toBeNull();
+    expect(screen.getByTestId('whiteboard-toggle')).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByTestId('whiteboard-toggle'));
+    expect(screen.queryByTestId('whiteboard-canvas')).toBeNull();
+    expect(screen.getByTestId('whiteboard-toggle')).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(screen.getByTestId('stage-mode-toggle'));
+    expect(screen.queryByTestId('annotation-toggle')).toBeNull();
     expect(screen.queryByTestId('annotation-controls')).toBeNull();
-    expect(screen.getByTestId('annotation-toggle')).toHaveAttribute('aria-pressed', 'false');
   });
 });

@@ -6,7 +6,6 @@
  * - `prep` mode: full desktop two-row bar with all tools and scrollable block
  *   tabs for mouse/keyboard lesson preparation.
  */
-import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { Material } from '../../core/schema';
@@ -21,8 +20,6 @@ import {
 } from '../../app/font-settings';
 import { ClassSwitcher } from '../shared/ClassSwitcher';
 import { FontSizeControl } from './FontSizeControls';
-import { TeachAnnotationControls } from './TeachAnnotationControls';
-import { useAnnotations } from '../../shared/annotation';
 
 export interface TeachTopbarProps {
   material: Material;
@@ -90,7 +87,6 @@ export function TeachTopbar({
   onToggleWhiteboard,
   onOpenBlocksDrawer,
 }: TeachTopbarProps): ReactNode {
-  const annotation = useAnnotations();
   const activeBlock =
     material.blocks.find((block) => block.id === activeBlockId) ?? material.blocks[0];
   const activeBlockLabel =
@@ -99,21 +95,6 @@ export function TeachTopbar({
       : activeBlock.title.trim() === ''
         ? activeBlock.type
         : activeBlock.title;
-
-  // Whiteboard and paragraph annotation are mutually exclusive tools: while
-  // the whiteboard overlay is open, any active annotation tool is switched off.
-  useEffect(() => {
-    if (whiteboardActive && annotation !== null && annotation.tool !== 'off') {
-      annotation.setTool('off');
-    }
-  }, [whiteboardActive, annotation]);
-
-  const handleToggleWhiteboard = (): void => {
-    if (!whiteboardActive) {
-      annotation?.setTool('off');
-    }
-    onToggleWhiteboard();
-  };
 
   return (
     <header
@@ -313,39 +294,12 @@ export function TeachTopbar({
               >
                 中译
               </button>
-              {annotation !== null ? (
-                <>
-                  <button
-                    type="button"
-                    data-testid="annotation-toggle"
-                    aria-pressed={annotation.tool !== 'off'}
-                    title="开启后可在正文中划词添加批注"
-                    onClick={() => {
-                      if (annotation.tool === 'off') {
-                        if (whiteboardActive) onToggleWhiteboard();
-                        annotation.setTool('highlight');
-                      } else {
-                        annotation.setTool('off');
-                      }
-                    }}
-                    className={[
-                      TOOL_BUTTON,
-                      annotation.tool !== 'off' ? ACTIVE_TOOL : IDLE_TOOL,
-                    ].join(' ')}
-                  >
-                    批注
-                  </button>
-                  {annotation.tool !== 'off' ? (
-                    <TeachAnnotationControls annotation={annotation} layout="row" />
-                  ) : null}
-                </>
-              ) : null}
               <button
                 type="button"
                 data-testid="whiteboard-toggle"
                 aria-pressed={whiteboardActive}
                 title="开启临时板书画笔（退出即清空，不保存）"
-                onClick={handleToggleWhiteboard}
+                onClick={onToggleWhiteboard}
                 className={[TOOL_BUTTON, whiteboardActive ? ACTIVE_TOOL : IDLE_TOOL].join(' ')}
               >
                 板书

@@ -17,7 +17,6 @@ import { blockRegistry } from '../core/registry';
 import type { StageColumnView } from '../core/registry';
 import { MediaAssetProvider } from '../shared/audio-player';
 import { WordEngineProvider } from '../shared/word-engine';
-import { AnnotationProvider } from '../shared/annotation';
 import { ClassCorpusProvider } from '../shared/class-corpus';
 import { PhraseCollector } from './teach/PhraseCollector';
 import { PrepPanel } from './teach/PrepPanel';
@@ -244,12 +243,6 @@ export function TeachStagePage(): ReactNode {
   const providerKey = `${currentClassId ?? 'no-class'}:${material.id}`;
 
   return (
-    <AnnotationProvider
-      storage={storage}
-      classId={currentClassId}
-      materialId={material.id}
-      reloadKey={material.updatedAt}
-    >
     <main
       data-testid="teach-page"
       data-material-id={material.id}
@@ -426,6 +419,5 @@ export function TeachStagePage(): ReactNode {
         />
       ) : null}
     </main>
-    </AnnotationProvider>
   );
 }

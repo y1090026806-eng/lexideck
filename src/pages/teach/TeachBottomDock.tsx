@@ -3,7 +3,7 @@
  * dock and the overlapping stepper capsule). Organized into three calm cabins:
  * - Left: block switcher button + column view switcher (for split-pane blocks)
  * - Center: direct prev/next question navigation + on-demand locate/answer/clear
- * - Right: translation, annotation, whiteboard and the "更多" tools drawer
+ * - Right: translation, whiteboard and the "更多" tools drawer
  *
  * Publishes its rendered height to `--lexi-stage-bar-h` so content, audio
  * bars, and the whiteboard toolbar never collide with it.
@@ -17,7 +17,6 @@ import {
   Crosshair,
   Eye,
   EyeOff,
-  Highlighter,
   Languages,
   LayoutList,
   PenTool,
@@ -26,8 +25,6 @@ import {
 } from 'lucide-react';
 import type { SpotlightSnapshot, StageColumnView } from '../../core/registry/step-types';
 import type { Material } from '../../core/schema';
-import { useAnnotations } from '../../shared/annotation';
-import { TeachAnnotationControls } from './TeachAnnotationControls';
 import { DockBlocksDrawer, DockToolsDrawer } from './TeachSideDockDrawers';
 
 export type BottomDockDrawer = 'blocks' | 'tools' | null;
@@ -115,7 +112,6 @@ export function TeachBottomDock({
   onOpenHandout,
   onToggleWhiteboard,
 }: TeachBottomDockProps): ReactNode {
-  const annotation = useAnnotations();
   const barRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -147,7 +143,6 @@ export function TeachBottomDock({
     material.blocks.length === 0
       ? '0/0'
       : `${activeBlockIndex >= 0 ? activeBlockIndex + 1 : 1}/${material.blocks.length}`;
-  const annotationActive = annotation !== null && annotation.tool !== 'off';
 
   const { activeIndex, totalTargets, phase, activeQuestionId } = snapshot;
   const hasTargets = totalTargets > 0;
@@ -167,20 +162,8 @@ export function TeachBottomDock({
     onOpenDrawerChange(openDrawer === kind ? null : kind);
   };
 
-  const handleToggleAnnotation = (): void => {
-    if (annotation === null) return;
-    if (annotation.tool === 'off') {
-      if (whiteboardActive) onToggleWhiteboard();
-      onOpenDrawerChange(null);
-      annotation.setTool('highlight');
-    } else {
-      annotation.setTool('off');
-    }
-  };
-
   const handleToggleWhiteboard = (): void => {
-    if (!whiteboardActive) {
-      annotation?.setTool('off');
+    if (!whiteboardActive && openDrawer !== null) {
       onOpenDrawerChange(null);
     }
     onToggleWhiteboard();
@@ -233,12 +216,6 @@ export function TeachBottomDock({
               onToggleFullscreen={onToggleFullscreen}
               onClose={() => onOpenDrawerChange(null)}
             />
-          </div>
-        ) : null}
-
-        {annotation !== null && annotation.tool !== 'off' && openDrawer === null ? (
-          <div className="fixed bottom-[calc(var(--lexi-stage-bar-h,60px)+0.5rem)] right-3 z-40">
-            <TeachAnnotationControls annotation={annotation} layout="panel" />
           </div>
         ) : null}
 
@@ -388,19 +365,6 @@ export function TeachBottomDock({
               <Languages className="h-4 w-4" aria-hidden="true" />
               <span>中译</span>
             </button>
-            {annotation !== null ? (
-              <button
-                type="button"
-                data-testid="annotation-toggle"
-                aria-pressed={annotationActive}
-                title="开启后可在正文中划词添加批注"
-                onClick={handleToggleAnnotation}
-                className={[BAR_BTN, annotationActive ? BAR_ACTIVE : BAR_IDLE].join(' ')}
-              >
-                <Highlighter className="h-4 w-4" aria-hidden="true" />
-                <span>批注</span>
-              </button>
-            ) : null}
             <button
               type="button"
               data-testid="whiteboard-toggle"
