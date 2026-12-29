@@ -37,7 +37,7 @@ export interface ListeningCalibrationController {
   preview: () => void;
   /** Validates and persists the focused segment via `onUpdateBlock`. */
   save: () => Promise<void>;
-  showError: (message: string) => void;
+  showError: (message: string, targetSegmentId?: string) => void;
   clearError: () => void;
 }
 
@@ -46,6 +46,11 @@ interface CalibrationDraft {
   sourceKey: string;
   startText: string;
   endText: string;
+}
+
+interface CalibrationError {
+  segmentId: string;
+  message: string;
 }
 
 function numberToText(value: number | undefined): string {
@@ -79,14 +84,17 @@ export function useListeningCalibration({
   const sourceKey = `${typeof startSec === 'number' ? startSec : 'x'}|${typeof endSec === 'number' ? endSec : 'x'}`;
 
   const [draft, setDraft] = useState<CalibrationDraft | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [errorState, setErrorState] = useState<CalibrationError | null>(null);
   const [saving, setSaving] = useState(false);
 
-  // Switching segments resets the draft and any stale validation message.
+  // Switching segments resets the local draft; errorState stays segment-scoped
+  // so cross-segment validation messages survive focusing their owning segment.
   useEffect(() => {
     setDraft(null);
-    setError(null);
   }, [segmentId]);
+
+  const error =
+    errorState !== null && errorState.segmentId === segmentId ? errorState.message : null;
 
   const activeDraft = draft !== null && draft.segmentId === segmentId && draft.sourceKey === sourceKey
     ? draft
@@ -121,12 +129,12 @@ export function useListeningCalibration({
   const validateDraft = useCallback((): { ok: true; startSec: number; endSec: number } | { ok: false } => {
     const result = validateSliceBounds(parseTimeInput(startText), parseTimeInput(endText));
     if (!result.ok) {
-      setError(result.message);
+      setErrorState({ segmentId, message: result.message });
       return { ok: false };
     }
-    setError(null);
+    setErrorState(null);
     return { ok: true, startSec: result.startSec, endSec: result.endSec };
-  }, [startText, endText]);
+  }, [segmentId, startText, endText]);
 
   const preview = useCallback((): void => {
     if (segment === null) {
@@ -148,7 +156,7 @@ export function useListeningCalibration({
       return;
     }
     if (onUpdateBlock === undefined) {
-      setError('当前讲评台不支持保存标界，请刷新页面后重试');
+      setErrorState({ segmentId, message: '当前讲评台不支持保存标界，请刷新页面后重试' });
       return;
     }
     setSaving(true);
@@ -162,19 +170,22 @@ export function useListeningCalibration({
         ),
       });
       setDraft(null);
-      setError(null);
+      setErrorState(null);
     } catch {
-      setError('保存标界失败，请重试');
+      setErrorState({ segmentId, message: '保存标界失败，请重试' });
     } finally {
       setSaving(false);
     }
-  }, [segment, saving, validateDraft, onUpdateBlock, block]);
+  }, [segment, segmentId, saving, validateDraft, onUpdateBlock, block]);
 
-  const showError = useCallback((message: string): void => {
-    setError(message);
-  }, []);
+  const showError = useCallback(
+    (message: string, targetSegmentId?: string): void => {
+      setErrorState({ segmentId: targetSegmentId ?? segmentId, message });
+    },
+    [segmentId],
+  );
   const clearError = useCallback((): void => {
-    setError(null);
+    setErrorState(null);
   }, []);
 
   return useMemo(

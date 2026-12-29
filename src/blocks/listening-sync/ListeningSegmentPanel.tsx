@@ -19,6 +19,7 @@ export interface ListeningSegmentPanelProps {
   error: string | null;
   onPlaySegment: () => void;
   calibration: ListeningCalibrationController;
+  className?: string;
 }
 
 const TRANSCRIPT_CLASS = 'text-[length:var(--lexi-passage-fs,20px)] leading-8 text-slate-800';
@@ -131,12 +132,20 @@ export function ListeningSegmentPanel({
   error,
   onPlaySegment,
   calibration,
+  className,
 }: ListeningSegmentPanelProps): ReactNode {
+  const panelClassName = [
+    'rounded-xl border border-slate-200 bg-white p-3 shadow-sm',
+    className,
+  ]
+    .filter((part): part is string => part !== undefined && part !== '')
+    .join(' ');
+
   if (segment === null) {
     return (
       <section
         data-testid="listening-segment-panel"
-        className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+        className={panelClassName}
       >
         <p data-testid="listening-empty-segments" className="text-sm text-slate-500">
           该听力块暂无分段，请先在备课态补全分段与原文。
@@ -162,7 +171,7 @@ export function ListeningSegmentPanel({
     <section
       data-testid="listening-segment-panel"
       data-segment-id={segment.id}
-      className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+      className={panelClassName}
     >
       <div className="flex flex-wrap items-center gap-2">
         {showTranscript ? (

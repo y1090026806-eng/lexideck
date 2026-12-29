@@ -48,6 +48,8 @@ export interface BlockPlugin<T extends BlockType> {
   type: T;
   displayName: string;
   description?: string;
+  /** Optional factory to create a blank schema-valid block of this type. */
+  createDefaultBlock?: (id: string) => BlockOfType<T>;
   /** Generic step targets for the presenter/spotlight engine. */
   getStepTargets: (block: BlockOfType<T>, ctx: BlockStepContext) => StepTarget[];
   TeachView: ComponentType<BlockTeachProps<T>>;

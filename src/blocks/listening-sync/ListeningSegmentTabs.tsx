@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { formatTime } from '../../shared/audio-player';
 import type { ListeningSegment } from './types';
 
@@ -21,11 +21,34 @@ export function ListeningSegmentTabs({
   activeSegmentId,
   onSelect,
 }: ListeningSegmentTabsProps): ReactNode {
+  const navRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (nav === null || activeSegmentId === null || nav.scrollWidth <= nav.clientWidth) {
+      return;
+    }
+    const activeTab = Array.from(nav.querySelectorAll<HTMLButtonElement>('button')).find(
+      (button) => button.getAttribute('data-active') === 'true',
+    );
+    if (activeTab === undefined) {
+      return;
+    }
+    const tabLeft = activeTab.offsetLeft;
+    const tabRight = tabLeft + activeTab.offsetWidth;
+    if (tabLeft < nav.scrollLeft) {
+      nav.scrollLeft = tabLeft;
+    } else if (tabRight > nav.scrollLeft + nav.clientWidth) {
+      nav.scrollLeft = tabRight - nav.clientWidth;
+    }
+  }, [activeSegmentId]);
+
   if (segments.length === 0) {
     return null;
   }
   return (
     <nav
+      ref={navRef}
       data-testid="listening-segment-tabs"
       aria-label="听力分段"
       className="flex gap-1.5 overflow-x-auto pb-1"

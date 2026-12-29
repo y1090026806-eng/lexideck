@@ -75,12 +75,15 @@ const BASE_PROMPT = `你是一位资深高中英语教研员。请将我提供�
 - gap_matching：paragraphs 段落中的空位用 {{题号}} 占位；options 为 [{ "label", "text" }]；gaps 每空 { "id", "number", "answer"（选项 label）, "cohesionSignals": [衔接依据], "knowledgeTag", "analysis" }。
 - inline_choice：paragraphs 段落中的空位用 {{题号}} 占位；blanks 每空 { "id", "number", "options": [{ "label", "text", "zh"? }], "answer"（选项 label）, "knowledgeTag", "clue"（解题线索） }。
 - inline_fill：paragraphs 段落中的空位用 {{题号}} 占位；blanks 每空 { "id", "number", "hint"?（提示词）, "acceptedAnswers": [可接受答案], "knowledgeTag", "analysis" }。
-- listening_sync：segments 每段 { "id", "label"（段落标签，如 "第 1 段"）, "startSec"?（音频起始秒，数字）, "endSec"?（音频结束秒，数字）, "calibrated"?（可省略，默认 false）, "transcriptEn"（英文听力原文）, "transcriptZh"?（中文译文）, "questions": [{ "id", "number", "stem", "options": [{ "label", "text" }], "answer"（选项 label）, "evidenceQuote"?（对应题目依据原句）, "knowledgeTag", "analysis" }] }；音频由导入台另行关联，不要输出 audioAssetId，也不要输出 base64 音频数据。
+- listening_sync：segments 每段 { "id", "label"（段落标签，如 "第 1 段"）, "startSec"?（音频起始秒，数字）, "endSec"?（音频结束秒，数字）, "calibrated"?（可省略，默认 false）, "transcriptEn"（英文听力原文）, "transcriptZh"?（中文译文）, "questions": [{ "id", "number", "stem", "options": [{ "label", "text" }], "answer"（选项 label）, "evidenceQuote"?（对应题目依据原句）, "knowledgeTag", "analysis" }] }；音频由导入台另行关联，不要输出 audioAssetId，也不要输出 base64 音频数据。若试卷仅提供听力题目而无录音稿，仍须生成 listening_sync，将 transcriptEn 置为空串 "" 待备课补录。
+- pure_reading：paragraphs 保留完整英文并按自然段切分（每段含 id/en/zh/anchors）；complexSentences 为 [{ "id", "sentence", "coreClause", "modifiers": [{ "text", "role" }], "zh", "note"? }]（可为空数组）。
+- sentence_drill：items 为 [{ "id", "number", "prompt", "typicalError"?, "answer", "knowledgeTag", "analysis" }]。
+- writing_lab：genre（applied / continuation / micro 三选一）、promptText（完整题干要求）、scaffoldingSteps（[{ "title", "detail" }]，可为空数组）、sampleBasic?、sampleAdvanced?、themeTags（字符串数组）。
 - 题号 number 必须与原文中的 {{题号}} 占位一一对应；所有 id 在整份资料内唯一。`;
 
 const PRESET_INSTRUCTIONS: Record<PromptPresetId, string> = {
   mixed:
-    '按素材实际包含的题型自由组合 blocks：阅读理解用 reading_mcq、七选五用 gap_matching、完形填空用 inline_choice、语法填空用 inline_fill；素材里没有的题型不要编造，原文与段落按「输出硬性规则」完整保留。',
+    '按素材实际包含的题型自由组合 blocks：听力用 listening_sync（即使无录音稿也应生成并把 transcriptEn 置空串 ""）、阅读理解用 reading_mcq、七选五用 gap_matching、完形填空用 inline_choice、语法填空用 inline_fill、泛读精讲用 pure_reading、单句精练用 sentence_drill、写作讲评用 writing_lab；素材里没有的题型不要编造，原文与段落按「输出硬性规则」完整保留。',
   reading:
     '只生成 reading_mcq 题型：每篇阅读保留完整英文并按自然段切分 paragraphs，补全中文译文 zh；为每道题在对应段落的 anchors 中摘录原文依据原句并关联 questionId，不生成其他题型。',
   gap: '只生成 gap_matching 题型（七选五）：原文空位使用 {{36}}、{{37}}、{{38}}、{{39}}、{{40}} 共 5 个占位，题号 36-40，options 为 A-G 七个选项；gaps 的 answer 必须是 A-G 中的选项 label，并在 cohesionSignals 中给出上下文衔接依据，不生成其他题型。',
@@ -89,7 +92,7 @@ const PRESET_INSTRUCTIONS: Record<PromptPresetId, string> = {
   grammar:
     '只生成 inline_fill 题型（语法填空）：全文共 10 个空，题号与原文 {{题号}} 占位一一对应（例如 {{36}} 表示第 36 题，题号按素材实际编号填写）；每个空给出 acceptedAnswers（可接受答案数组）与 analysis（语法解析），不生成其他题型。',
   listening:
-    '只生成 listening_sync 题型（听力精讲）：按音频/原文自然分段生成 segments，每段给出 label（如 "第 1 段"）、transcriptEn（英文听力原文）、transcriptZh（中文译文）与 startSec/endSec（单位秒，纯数字；无法确定时可省略）；每段 questions 逐题给出 id、number、stem、options、answer、analysis，并在 evidenceQuote 中摘录该题对应的英文原文依据；不生成其他题型。',
+    '只生成 listening_sync 题型（听力精讲）：按音频/原文自然分段生成 segments，每段给出 label（如 "第 1 段"）、transcriptEn（英文听力原文）、transcriptZh（中文译文）与 startSec/endSec（单位秒，纯数字；无法确定时可省略）；每段 questions 逐题给出 id、number、stem、options、answer、analysis，并在 evidenceQuote 中摘录该题对应的英文原文依据；若素材无录音稿，可将 transcriptEn 置空串 "" 并完整保留题干与选项；不生成其他题型。',
   pure_reading:
     '只生成 pure_reading 题型（泛读精讲）：paragraphs 保留完整英文并按自然段切分，每段给出 id、en（英文原文）、zh（中文译文）与 anchors（没有依据时为空数组）；structureNodes 梳理文章结构，keyExpressions 摘录重点表达；complexSentences 逐句拆解长难句，每句给出 id、sentence（完整原句）、coreClause（去掉修饰后的核心主干）、modifiers（数组，每项 { "text": 修饰成分原文片段, "role": 语法角色如 "定语从句"/"状语"/"同位语" }）、zh（中文译文）与 note（语法注释）；不生成其他题型。',
   sentence_drill:

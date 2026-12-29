@@ -100,12 +100,20 @@ export function useAudioPlayer(options: AudioPlayerOptions): AudioPlayerModel {
   }, []);
 
   const seekInternal = useCallback(
-    (sec: number): void => {
+    (sec: number): number => {
       const target = clampSeekTime(sec, durationRef.current);
       safeSetAudioTime(audioRef.current, target);
       applyTime(target);
+      return target;
     },
     [applyTime],
+  );
+
+  const seek = useCallback(
+    (sec: number): void => {
+      seekInternal(sec);
+    },
+    [seekInternal],
   );
 
   // Playback state belongs to one bound asset: reset it whenever the binding
@@ -208,7 +216,8 @@ export function useAudioPlayer(options: AudioPlayerOptions): AudioPlayerModel {
       if (!Number.isFinite(next)) return;
       const slice = activeSliceRef.current;
       if (slice !== null && shouldCancelSliceForSeek(slice, next)) clearSlice();
-      seekInternal(next);
+      const target = seekInternal(next);
+      onTimeUpdateRef.current?.(target);
     },
     [clearSlice, seekInternal],
   );
@@ -293,7 +302,7 @@ export function useAudioPlayer(options: AudioPlayerOptions): AudioPlayerModel {
     play,
     pause,
     playSlice,
-    seek: seekInternal,
+    seek,
     getCurrentTime,
   };
 }

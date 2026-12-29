@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { BlockTeachProps } from '../../core/registry/block-plugin';
 import { AudioPlayerBar } from '../../shared/audio-player';
@@ -10,20 +10,62 @@ import { ListeningQuestionCard } from './ListeningQuestionCard';
 import { ListeningSegmentPanel } from './ListeningSegmentPanel';
 import { ListeningSegmentTabs } from './ListeningSegmentTabs';
 import { ListeningTopControls } from './ListeningTopControls';
-import { findQuestionById, getVisibleListeningQuestions } from './steps';
+import {
+  findQuestionById,
+  findSegmentAtTime,
+  getVisibleListeningQuestions,
+} from './steps';
+import type { ListeningSegment } from './types';
 import { useListeningAnswerState } from './useListeningAnswerState';
 import { useListeningAudioUpload } from './useListeningAudioUpload';
 import { useListeningCalibration } from './useListeningCalibration';
 import { useListeningFocus } from './useListeningFocus';
+
+interface ScrollRequest {
+  segmentId?: string;
+  questionId?: string;
+  seq: number;
+}
+
+function findQuestionCard(container: HTMLElement | null, questionId: string): HTMLElement | null {
+  if (container === null) {
+    return null;
+  }
+  return (
+    Array.from(container.querySelectorAll<HTMLElement>('article[data-question-id]')).find(
+      (element) => element.dataset.questionId === questionId,
+    ) ?? null
+  );
+}
+
+function scrollQuestionIntoView(container: HTMLElement | null, card: HTMLElement | null): void {
+  if (card === null) {
+    return;
+  }
+  if (container !== null && container.scrollHeight > container.clientHeight + 1) {
+    const containerRect = container.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const top = Math.max(0, cardRect.top - containerRect.top + container.scrollTop);
+    if (typeof container.scrollTo === 'function') {
+      container.scrollTo({ top, behavior: 'smooth' });
+    } else {
+      container.scrollTop = top;
+    }
+    return;
+  }
+  if (typeof card.scrollIntoView === 'function') {
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
 
 /**
  * Listening teach view (Task 07.3): "题目 + 原文对照" / "盲听（只看题目）" /
  * "只看原文", evidence highlight anchored to the transcript, zero-spoiler
  * answer panels, and prep-only audio binding + "边听边标界" calibration.
  *
- * Audio is owned by the shared `AudioPlayerBar`; this view only keeps the
- * latest reported playback time so calibration can mark the current second
- * even while the bar is not mounted and drives slices through its handle.
+ * Audio is owned by the shared `AudioPlayerBar`; this view tracks playback
+ * transitions to follow segments/questions in teach mode (never in prep mode
+ * so calibration drafts stay intact) and drives slices through its handle.
  */
 export function TeachView({
   block,
@@ -41,10 +83,61 @@ export function TeachView({
   const answers = useListeningAnswerState(spotlight, onSpotlightJump);
   const playerRef = useRef<AudioPlayerHandle | null>(null);
   const latestTimeRef = useRef(0);
+  const lastMatchedSegmentIdRef = useRef<string | null>(null);
+  const questionsContainerRef = useRef<HTMLElement | null>(null);
+  const bottomDockRef = useRef<HTMLDivElement | null>(null);
+  const scrollSeqRef = useRef(0);
+  const prevSpotlightQuestionIdRef = useRef<string | null>(spotlight.activeQuestionId);
+  const [scrollRequest, setScrollRequest] = useState<ScrollRequest | null>(null);
 
-  const handleTimeUpdate = useCallback((currentSec: number): void => {
-    latestTimeRef.current = currentSec;
+  useEffect(() => {
+    const dock = bottomDockRef.current;
+    if (dock === null) {
+      return;
+    }
+    const syncDockHeight = (): void => {
+      const height = Math.ceil(dock.getBoundingClientRect().height);
+      if (height > 0) {
+        document.documentElement.style.setProperty('--lexi-bottom-dock-h', `${height}px`);
+      }
+    };
+    syncDockHeight();
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncDockHeight) : null;
+    observer?.observe(dock);
+    return () => {
+      observer?.disconnect();
+      document.documentElement.style.removeProperty('--lexi-bottom-dock-h');
+    };
   }, []);
+
+  useEffect(() => {
+    lastMatchedSegmentIdRef.current = null;
+  }, [block.id, block.audioAssetId, prepMode]);
+
+  const requestScrollToSegment = useCallback((segmentId: string): void => {
+    scrollSeqRef.current += 1;
+    setScrollRequest({ segmentId, seq: scrollSeqRef.current });
+  }, []);
+
+  const handleTimeUpdate = useCallback(
+    (currentSec: number): void => {
+      latestTimeRef.current = currentSec;
+      if (prepMode) {
+        return;
+      }
+      const matchedId = findSegmentAtTime(focus.segments, currentSec)?.id ?? null;
+      if (matchedId === lastMatchedSegmentIdRef.current) {
+        return;
+      }
+      lastMatchedSegmentIdRef.current = matchedId;
+      if (matchedId !== null) {
+        focus.focusSegment(matchedId);
+        requestScrollToSegment(matchedId);
+      }
+    },
+    [prepMode, focus, requestScrollToSegment],
+  );
 
   const getCurrentTime = useCallback((): number => {
     return playerRef.current?.getCurrentTime() ?? latestTimeRef.current;
@@ -76,21 +169,79 @@ export function TeachView({
     [block.segments],
   );
 
+  useEffect(() => {
+    if (scrollRequest === null) {
+      return;
+    }
+    const targetQuestionId =
+      scrollRequest.questionId !== undefined &&
+      visibleQuestions.some(({ question }) => question.id === scrollRequest.questionId)
+        ? scrollRequest.questionId
+        : scrollRequest.segmentId !== undefined
+          ? visibleQuestions.find(({ segment }) => segment.id === scrollRequest.segmentId)?.question
+              .id
+          : undefined;
+    if (targetQuestionId === undefined) {
+      return;
+    }
+    scrollQuestionIntoView(
+      questionsContainerRef.current,
+      findQuestionCard(questionsContainerRef.current, targetQuestionId),
+    );
+  }, [scrollRequest, visibleQuestions]);
+
+  useEffect(() => {
+    const prevId = prevSpotlightQuestionIdRef.current;
+    const nextId = spotlight.activeQuestionId;
+    prevSpotlightQuestionIdRef.current = nextId;
+    if (nextId !== null && nextId !== prevId) {
+      scrollQuestionIntoView(
+        questionsContainerRef.current,
+        findQuestionCard(questionsContainerRef.current, nextId),
+      );
+    }
+  }, [spotlight.activeQuestionId]);
+
+  const playSegment = useCallback(
+    (segment: ListeningSegment): void => {
+      const bounds = validateSliceBounds(segment.startSec, segment.endSec);
+      if (!bounds.ok) {
+        calibration.showError(bounds.message, segment.id);
+        return;
+      }
+      if (block.audioAssetId === undefined || block.audioAssetId === '') {
+        calibration.showError('尚未绑定听力音频，请先在备课态上传音频', segment.id);
+        return;
+      }
+      calibration.clearError();
+      lastMatchedSegmentIdRef.current = segment.id;
+      playSlice(bounds.startSec, bounds.endSec, segment.label);
+    },
+    [block.audioAssetId, calibration, playSlice],
+  );
+
   const handlePlaySegment = useCallback((): void => {
-    const segment = focus.focusedSegment;
-    if (segment === null) return;
-    const bounds = validateSliceBounds(segment.startSec, segment.endSec);
-    if (!bounds.ok) {
-      calibration.showError(bounds.message);
-      return;
-    }
-    if (block.audioAssetId === undefined || block.audioAssetId === '') {
-      calibration.showError('尚未绑定听力音频，请先在备课态上传音频');
-      return;
-    }
-    calibration.clearError();
-    playSlice(bounds.startSec, bounds.endSec, segment.label);
-  }, [block.audioAssetId, calibration, focus.focusedSegment, playSlice]);
+    if (focus.focusedSegment === null) return;
+    playSegment(focus.focusedSegment);
+  }, [focus.focusedSegment, playSegment]);
+
+  const handlePlayQuestionSegment = useCallback(
+    (questionId: string): void => {
+      const found = findQuestionById(block, questionId);
+      if (found === undefined) return;
+      focus.focusSegment(found.segment.id);
+      playSegment(found.segment);
+    },
+    [block, focus, playSegment],
+  );
+
+  const handleSelectSegmentTab = useCallback(
+    (segmentId: string): void => {
+      focus.focusSegment(segmentId);
+      requestScrollToSegment(segmentId);
+    },
+    [focus, requestScrollToSegment],
+  );
 
   const handleLocate = useCallback(
     (questionId: string): void => {
@@ -117,7 +268,7 @@ export function TeachView({
       data-testid="listening-teach"
       data-mode={mode}
       data-view={focus.view}
-      className="space-y-3"
+      className="space-y-3 pb-48"
     >
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -138,17 +289,6 @@ export function TeachView({
         />
       </header>
 
-      <AudioPlayerBar
-        ref={playerRef}
-        audioAssetId={block.audioAssetId}
-        activeSegmentLabel={focus.focusedSegment?.label}
-        onUpload={audioUpload.upload}
-        uploadBusy={audioUpload.uploadBusy}
-        uploadError={audioUpload.uploadError}
-        onRemove={prepMode ? audioUpload.removeAudio : undefined}
-        onTimeUpdate={handleTimeUpdate}
-      />
-
       {prepMode ? (
         <ListeningAudioUpload
           hasAudio={block.audioAssetId !== undefined && block.audioAssetId !== ''}
@@ -156,12 +296,6 @@ export function TeachView({
           onUpload={audioUpload.upload}
         />
       ) : null}
-
-      <ListeningSegmentTabs
-        segments={focus.segments}
-        activeSegmentId={focus.focusedSegment?.id ?? null}
-        onSelect={focus.focusSegment}
-      />
 
       <div
         className={
@@ -181,10 +315,24 @@ export function TeachView({
           error={calibration.error}
           onPlaySegment={handlePlaySegment}
           calibration={calibration}
+          className={
+            focus.view === 'both'
+              ? 'lg:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] lg:overflow-y-auto'
+              : undefined
+          }
         />
 
         {showQuestions ? (
-          <section data-testid="listening-questions" aria-label="听力题目" className="space-y-2">
+          <section
+            ref={questionsContainerRef}
+            data-testid="listening-questions"
+            aria-label="听力题目"
+            className={
+              focus.view === 'both'
+                ? 'space-y-2 lg:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] lg:overflow-y-auto lg:pr-1'
+                : 'space-y-2'
+            }
+          >
             {visibleQuestionCount === 0 ? (
               <p
                 data-testid="listening-empty-questions"
@@ -195,7 +343,7 @@ export function TeachView({
                   : '该听力块暂无题目。'}
               </p>
             ) : (
-              visibleQuestions.map(({ question }) => (
+              visibleQuestions.map(({ segment, question }) => (
                 <ListeningQuestionCard
                   key={question.id}
                   blockId={block.id}
@@ -203,8 +351,11 @@ export function TeachView({
                   questionResult={questionResults[question.id]}
                   open={answers.isOpen(question.id)}
                   active={spotlight.activeQuestionId === question.id}
+                  segmentPlayable={validateSliceBounds(segment.startSec, segment.endSec).ok}
+                  inFocusedSegment={segment.id === focus.focusedSegmentId}
                   onToggleAnswer={answers.toggle}
                   onRateQuestion={onRateQuestion}
+                  onPlaySegment={handlePlayQuestionSegment}
                   onLocate={handleLocate}
                 />
               ))
@@ -218,6 +369,30 @@ export function TeachView({
         keyExpressions={block.keyExpressions}
         blockId={block.id}
       />
+
+      <div
+        ref={bottomDockRef}
+        data-testid="listening-bottom-dock"
+        className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur print:hidden lg:px-5"
+      >
+        <div className="space-y-1.5">
+          <AudioPlayerBar
+            ref={playerRef}
+            audioAssetId={block.audioAssetId}
+            activeSegmentLabel={focus.focusedSegment?.label}
+            onUpload={audioUpload.upload}
+            uploadBusy={audioUpload.uploadBusy}
+            uploadError={audioUpload.uploadError}
+            onRemove={prepMode ? audioUpload.removeAudio : undefined}
+            onTimeUpdate={handleTimeUpdate}
+          />
+          <ListeningSegmentTabs
+            segments={focus.segments}
+            activeSegmentId={focus.focusedSegment?.id ?? null}
+            onSelect={handleSelectSegmentTab}
+          />
+        </div>
+      </div>
     </section>
   );
 }

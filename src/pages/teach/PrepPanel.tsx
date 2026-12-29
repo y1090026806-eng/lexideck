@@ -15,11 +15,14 @@ import type { Block, Material } from '../../core/schema';
 import type { BlockPlugin, BlockType } from '../../core/registry/block-plugin';
 import type { SaveOutcome } from './stage-save-helpers';
 import type { AccuracyOutcome } from './useTeachActions';
+import { AddBlockControl } from '../shared/AddBlockControl';
+import type { InsertBlockPosition } from '../shared/AddBlockControl';
 import { AccuracyTab } from './prep/AccuracyTab';
 import type { AccuracyResult } from './prep/AccuracyTab';
 import { BlockEditTab } from './prep/BlockEditTab';
 import { BlockExtrasEditor } from './prep/BlockExtrasEditor';
 import { ContextVocabEditor } from './prep/ContextVocabEditor';
+import { FeedbackNote } from './prep/FeedbackNote';
 
 export type PrepTabId = 'vocab' | 'expressions' | 'edit' | 'accuracy';
 
@@ -44,6 +47,8 @@ export interface PrepPanelProps {
   /** Persists the whole material with a replaced `contextVocab`; wired by the stage. */
   onSaveMaterial?: (next: Material) => Promise<SaveOutcome>;
   onApplyAccuracy: (text: string) => Promise<AccuracyOutcome>;
+  /** Switches active block tab after inserting a new block in prep mode. */
+  onSelectBlock?: (blockId: string) => void;
 }
 
 export function PrepPanel({
@@ -53,6 +58,7 @@ export function PrepPanel({
   onSaveBlock,
   onSaveMaterial,
   onApplyAccuracy,
+  onSelectBlock,
 }: PrepPanelProps): ReactNode {
   const [activeTab, setActiveTab] = useState<PrepTabId>('edit');
 
@@ -66,6 +72,12 @@ export function PrepPanel({
   const [accuracyText, setAccuracyText] = useState('');
   const [applying, setApplying] = useState(false);
   const [accuracyResult, setAccuracyResult] = useState<AccuracyResult | null>(null);
+
+  // Add-block feedback for prep mode.
+  const [addingBlock, setAddingBlock] = useState(false);
+  const [addBlockFeedback, setAddBlockFeedback] = useState<{ ok: boolean; text: string } | null>(
+    null,
+  );
 
   function handleOpenEditor(): void {
     if (block === undefined) return;
@@ -99,6 +111,25 @@ export function PrepPanel({
       return { ok: false, message: '保存失败：当前页面未接入资料保存接口' };
     }
     return onSaveMaterial(next);
+  }
+
+  async function handleAddBlock(
+    nextBlock: Block,
+    position: InsertBlockPosition,
+  ): Promise<void> {
+    if (addingBlock || onSaveMaterial === undefined) return;
+    setAddingBlock(true);
+    setAddBlockFeedback(null);
+    const nextBlocks =
+      position === 'start' ? [nextBlock, ...material.blocks] : [...material.blocks, nextBlock];
+    const outcome = await onSaveMaterial({ ...material, blocks: nextBlocks });
+    setAddingBlock(false);
+    if (outcome.ok) {
+      setAddBlockFeedback({ ok: true, text: `已插入「${nextBlock.title}」模块` });
+      onSelectBlock?.(nextBlock.id);
+    } else {
+      setAddBlockFeedback({ ok: false, text: outcome.message || '插入模块失败，请稍后重试' });
+    }
   }
 
   async function handleApplyAccuracy(): Promise<void> {
@@ -172,15 +203,37 @@ export function PrepPanel({
       data-block-id={block?.id ?? ''}
       className="mb-4 w-full max-w-none rounded-xl border border-amber-200 bg-amber-50/70 p-4 shadow-sm"
     >
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-900">
-          备课态
-        </span>
-        <h2 className="text-sm font-semibold text-slate-800">备课工作台</h2>
-        <span className="text-xs text-slate-500">
-          重点词汇 · 短语与结构 · 正文与题目编辑 · 批量得分率
-        </span>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-900">
+            备课态
+          </span>
+          <h2 className="text-sm font-semibold text-slate-800">备课工作台</h2>
+          <span className="text-xs text-slate-500">
+            重点词汇 · 短语与结构 · 正文与题目编辑 · 批量得分率
+          </span>
+        </div>
+        {onSaveMaterial !== undefined ? (
+          <AddBlockControl
+            existingIds={material.blocks.map((item) => item.id)}
+            onAdd={(newBlock, pos) => {
+              void handleAddBlock(newBlock, pos);
+            }}
+            disabled={addingBlock}
+            buttonLabel={addingBlock ? '插入中…' : '插入题型模块'}
+          />
+        ) : null}
       </div>
+
+      {addBlockFeedback !== null ? (
+        <div className="mb-2">
+          <FeedbackNote
+            tone={addBlockFeedback.ok ? 'success' : 'error'}
+            testId="prep-add-block-feedback"
+            text={addBlockFeedback.text}
+          />
+        </div>
+      ) : null}
 
       <div
         role="tablist"

@@ -11,6 +11,7 @@
 import type { BlockType } from '../core/schema';
 import type { BlockPlugin, BlockRegistry, RegisteredBlockPlugin } from '../core/registry';
 import { blockRegistry } from '../core/registry';
+import { withDefaultBlockFactory } from './default-blocks';
 import { gapMatchingPlugin } from './gap-matching';
 import { inlineChoicePlugin } from './inline-choice';
 import { inlineFillPlugin } from './inline-fill';
@@ -21,21 +22,21 @@ import { sentenceDrillPlugin } from './sentence-drill';
 import { writingLabPlugin } from './writing-lab';
 
 export const CORE_BLOCK_PLUGINS: readonly RegisteredBlockPlugin[] = [
-  readingMcqPlugin,
-  gapMatchingPlugin,
-  inlineChoicePlugin,
-  inlineFillPlugin,
-  listeningSyncPlugin,
-  pureReadingPlugin,
-  sentenceDrillPlugin,
-  writingLabPlugin,
+  withDefaultBlockFactory(readingMcqPlugin),
+  withDefaultBlockFactory(gapMatchingPlugin),
+  withDefaultBlockFactory(inlineChoicePlugin),
+  withDefaultBlockFactory(inlineFillPlugin),
+  withDefaultBlockFactory(listeningSyncPlugin),
+  withDefaultBlockFactory(pureReadingPlugin),
+  withDefaultBlockFactory(sentenceDrillPlugin),
+  withDefaultBlockFactory(writingLabPlugin),
 ];
 
 export type CoreBlockPlugin = (typeof CORE_BLOCK_PLUGINS)[number];
 
 function registerIfAbsent<T extends BlockType>(registry: BlockRegistry, plugin: BlockPlugin<T>): number {
   if (registry.has(plugin.type)) return 0;
-  registry.register(plugin);
+  registry.register(withDefaultBlockFactory(plugin));
   return 1;
 }
 
@@ -52,13 +53,10 @@ export function registerCoreBlocks(registry: BlockRegistry = blockRegistry): num
   // `BlockPlugin<T>` is invariant in `T`, so a union-typed loop variable cannot
   // be passed to `registry.register`; the explicit calls keep each plugin's
   // concrete type checked instead of casting.
-  registered += registerIfAbsent(registry, readingMcqPlugin);
-  registered += registerIfAbsent(registry, gapMatchingPlugin);
-  registered += registerIfAbsent(registry, inlineChoicePlugin);
-  registered += registerIfAbsent(registry, inlineFillPlugin);
-  registered += registerIfAbsent(registry, listeningSyncPlugin);
-  registered += registerIfAbsent(registry, pureReadingPlugin);
-  registered += registerIfAbsent(registry, sentenceDrillPlugin);
-  registered += registerIfAbsent(registry, writingLabPlugin);
+  for (const plugin of CORE_BLOCK_PLUGINS) {
+    if (registry.has(plugin.type)) continue;
+    // All entries come from typed plugin literals wrapped with `withDefaultBlockFactory`.
+    registered += registerIfAbsent(registry, plugin as BlockPlugin<BlockType>);
+  }
   return registered;
 }

@@ -1,4 +1,8 @@
 import type { BlockStepContext, QuestionResultsMap, StepTarget } from '../../core/registry/step-types';
+import {
+  SLICE_TIME_EPSILON,
+  validateSliceBounds,
+} from '../../shared/audio-player/slice-controller';
 import { isQuestionVisible } from '../shared/filter';
 import type {
   ListeningQuestion,
@@ -136,4 +140,31 @@ export function findVisibleQuestion(
     return undefined;
   }
   return findQuestionById(block, questionId);
+}
+
+/**
+ * Find the calibrated segment covering `currentSec` using half-open intervals
+ * `[startSec, endSec)` so touching segments hand off cleanly to the next
+ * segment and silent gaps return `null`.
+ */
+export function findSegmentAtTime(
+  segments: readonly ListeningSegment[],
+  currentSec: number,
+): ListeningSegment | null {
+  if (!Number.isFinite(currentSec) || currentSec < 0) {
+    return null;
+  }
+  for (const segment of segments) {
+    const bounds = validateSliceBounds(segment.startSec, segment.endSec);
+    if (!bounds.ok) {
+      continue;
+    }
+    if (
+      currentSec >= bounds.startSec - SLICE_TIME_EPSILON &&
+      currentSec < bounds.endSec - SLICE_TIME_EPSILON
+    ) {
+      return segment;
+    }
+  }
+  return null;
 }

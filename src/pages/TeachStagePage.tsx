@@ -291,6 +291,7 @@ export function TeachStagePage(): ReactNode {
             onSaveBlock={actions.saveBlockEdit}
             onSaveMaterial={actions.saveMaterialEdit}
             onApplyAccuracy={actions.applyAccuracy}
+            onSelectBlock={handleSelectBlock}
           />
         ) : null}
 
@@ -338,6 +339,9 @@ export function TeachStagePage(): ReactNode {
             'pointer-events-none fixed inset-x-0 z-20 flex justify-center px-4',
             whiteboardOpen ? 'bottom-24' : 'bottom-4',
           ].join(' ')}
+          style={
+            whiteboardOpen ? undefined : { bottom: 'calc(1rem + var(--lexi-bottom-dock-h, 0px))' }
+          }
         >
           <div className="pointer-events-auto">
             <StepperCapsule

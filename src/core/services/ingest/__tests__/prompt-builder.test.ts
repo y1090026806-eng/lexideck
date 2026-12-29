@@ -217,12 +217,23 @@ describe('buildPrompt', () => {
     expect(prompt).not.toContain('只生成 inline_fill');
   });
 
-  it('mixed 预设置信按素材实际题型组合', () => {
+  it('mixed 预设覆盖全部 8 种题型并包含无录音稿空串指引', () => {
     const prompt = buildPrompt('mixed');
     expect(prompt).toContain('按素材实际包含的题型自由组合 blocks');
-    for (const type of ['reading_mcq', 'gap_matching', 'inline_choice', 'inline_fill']) {
-      expect(prompt).toContain(type);
+    for (const type of [
+      'listening_sync',
+      'reading_mcq',
+      'gap_matching',
+      'inline_choice',
+      'inline_fill',
+      'pure_reading',
+      'sentence_drill',
+      'writing_lab',
+    ]) {
+      expect(prompt, `mixed 提示词缺少题型 ${type}`).toContain(type);
     }
+    expect(prompt).toContain('即使无录音稿也应生成并把 transcriptEn 置空串 ""');
+    expect(prompt).toContain('若试卷仅提供听力题目而无录音稿，仍须生成 listening_sync');
   });
 
   it('非法预设（运行期脏数据）回退到综合模式', () => {

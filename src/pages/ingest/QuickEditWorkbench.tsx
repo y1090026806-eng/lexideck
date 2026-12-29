@@ -4,6 +4,8 @@ import { AlertTriangle, CheckCircle2, Eye, Save } from 'lucide-react';
 import { useStorage } from '../../app/storage-context';
 import { useAppStore } from '../../app/useAppStore';
 import type { Block, Material } from '../../core/schema';
+import { AddBlockControl } from '../shared/AddBlockControl';
+import type { InsertBlockPosition } from '../shared/AddBlockControl';
 import { BlockEditSlot } from './BlockEditSlot';
 import { ContextVocabEditor } from './ContextVocabEditor';
 import { MaterialMetaFields } from './MaterialMetaFields';
@@ -54,6 +56,28 @@ export function QuickEditWorkbench({
 
   const updateBlock = (index: number, nextBlock: Block): void => {
     update({ blocks: material.blocks.map((block, i) => (i === index ? nextBlock : block)) });
+  };
+
+  const handleAddBlock = (nextBlock: Block, position: InsertBlockPosition): void => {
+    const blocks =
+      position === 'start' ? [nextBlock, ...material.blocks] : [...material.blocks, nextBlock];
+    update({ blocks });
+  };
+
+  const handleMoveBlock = (index: number, delta: -1 | 1): void => {
+    const target = index + delta;
+    if (target < 0 || target >= material.blocks.length) return;
+    const blocks = [...material.blocks];
+    const current = blocks[index];
+    const neighbor = blocks[target];
+    if (current === undefined || neighbor === undefined) return;
+    blocks[index] = neighbor;
+    blocks[target] = current;
+    update({ blocks });
+  };
+
+  const handleRemoveBlock = (index: number): void => {
+    update({ blocks: material.blocks.filter((_, i) => i !== index) });
   };
 
   const persist = async (mode: 'teach' | 'library'): Promise<void> => {
@@ -160,8 +184,15 @@ export function QuickEditWorkbench({
 
       <section data-testid="blocks-editor" aria-label="题型积木编辑" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-slate-800">题型积木（{material.blocks.length}）</h3>
-          <p className="text-xs text-slate-500">由题型插件注册中心动态渲染，不在页面内硬编码题型。</p>
+          <div>
+            <h3 className="text-sm font-semibold text-slate-800">题型积木（{material.blocks.length}）</h3>
+            <p className="text-xs text-slate-500">由题型插件注册中心动态渲染，不在页面内硬编码题型。</p>
+          </div>
+          <AddBlockControl
+            existingIds={material.blocks.map((block) => block.id)}
+            onAdd={handleAddBlock}
+            disabled={busy}
+          />
         </div>
         {material.blocks.length === 0 ? (
           <p
@@ -176,7 +207,11 @@ export function QuickEditWorkbench({
               key={block.id}
               block={block}
               index={index}
+              total={material.blocks.length}
               onChange={(next) => updateBlock(index, next)}
+              onMoveUp={() => handleMoveBlock(index, -1)}
+              onMoveDown={() => handleMoveBlock(index, 1)}
+              onRemove={() => handleRemoveBlock(index)}
             />
           ))
         )}

@@ -16,8 +16,13 @@ export interface ListeningQuestionCardProps {
   open: boolean;
   /** Whether the spotlight is currently on this question (question/evidence/answer). */
   active: boolean;
+  /** Whether this question's owning segment has valid calibrated bounds. */
+  segmentPlayable: boolean;
+  /** Whether this question belongs to the currently focused segment. */
+  inFocusedSegment: boolean;
   onToggleAnswer: (questionId: string) => void;
   onRateQuestion: RateQuestionHandler;
+  onPlaySegment: (questionId: string) => void;
   onLocate: (questionId: string) => void;
 }
 
@@ -35,12 +40,20 @@ export function ListeningQuestionCard({
   questionResult,
   open,
   active,
+  segmentPlayable,
+  inFocusedSegment,
   onToggleAnswer,
   onRateQuestion,
+  onPlaySegment,
   onLocate,
 }: ListeningQuestionCardProps): ReactNode {
   const correctOption = question.options.find((option) => option.label === question.answer);
   const evidenceQuote = question.evidenceQuote?.trim() ?? '';
+
+  const handlePlaySegment = (event: MouseEvent<HTMLButtonElement>): void => {
+    event.stopPropagation();
+    onPlaySegment(question.id);
+  };
 
   const handleLocate = (event: MouseEvent<HTMLButtonElement>): void => {
     event.stopPropagation();
@@ -57,10 +70,15 @@ export function ListeningQuestionCard({
       data-testid={`listening-question-${question.id}`}
       data-question-id={question.id}
       data-active={active ? 'true' : 'false'}
+      data-in-focused-segment={inFocusedSegment ? 'true' : 'false'}
       data-open={open ? 'true' : 'false'}
       aria-label={`第 ${question.number} 题`}
-      className={`rounded-xl border bg-white p-3 shadow-sm transition-shadow ${
-        active ? 'border-sky-400 ring-2 ring-sky-200' : 'border-slate-200'
+      className={`rounded-xl border p-3 shadow-sm transition-shadow ${
+        active
+          ? 'border-sky-400 bg-white ring-2 ring-sky-200'
+          : inFocusedSegment
+            ? 'border-indigo-300 bg-indigo-50/30'
+            : 'border-slate-200 bg-white'
       }`}
     >
       <header className="flex flex-wrap items-center gap-1.5">
@@ -82,6 +100,24 @@ export function ListeningQuestionCard({
           onRateQuestion={onRateQuestion}
           className="ml-auto"
         />
+        <button
+          type="button"
+          data-testid={`listening-play-question-${question.id}`}
+          data-playable={segmentPlayable ? 'true' : 'false'}
+          title={
+            segmentPlayable
+              ? `播放第 ${question.number} 题所在音频段`
+              : '该段尚未标定起止时间，请先在备课态标界'
+          }
+          onClick={handlePlaySegment}
+          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${
+            segmentPlayable
+              ? 'border-indigo-300 bg-indigo-50 text-indigo-800 hover:bg-indigo-100'
+              : 'border-slate-300 bg-slate-100 text-slate-400 hover:bg-slate-100'
+          }`}
+        >
+          ▶ 播放本段
+        </button>
         <button
           type="button"
           data-testid={`listening-locate-${question.id}`}
