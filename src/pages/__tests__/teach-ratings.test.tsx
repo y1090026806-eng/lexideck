@@ -162,6 +162,7 @@ describe('课堂评级与题目结果', () => {
 
   it('仅看错题过滤题卡与翻页笔目标，空态诚实显示；关闭后恢复全部', async () => {
     await renderStage();
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     const toggle = screen.getByTestId('only-difficult-toggle');
 
     fireEvent.click(toggle);

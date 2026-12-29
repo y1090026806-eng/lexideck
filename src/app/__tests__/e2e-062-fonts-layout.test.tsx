@@ -80,7 +80,23 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
     expect(hasClass(content, 'max-w-5xl')).toBe(false);
     expect(hasClass(content, 'max-w-3xl')).toBe(false);
 
-    // 题块标签一行横排并允许横向滚动：不换行、各标签 shrink-0、被 block-tabs 包裹。
+    // 上课态：题块目录收纳在侧边腰部悬浮栏抽屉中。
+    expect(screen.getByTestId('teach-side-dock')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('dock-tab-blocks'));
+    const dockBlockTabs = screen.getByTestId('block-tabs');
+    for (const blockId of BLOCK_IDS) {
+      const tab = screen.getByTestId(`block-tab-${blockId}`);
+      expect(tab.closest('[data-testid="block-tabs"]')).toBe(dockBlockTabs);
+    }
+    expect(screen.getByTestId('block-tab-reading-block-1')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    fireEvent.click(screen.getByTestId('dock-drawer-close'));
+
+    // 备课态：工具条满宽、四个标签、默认编辑标签，且顶栏题块标签一行横排滚动。
+    const toolbar = openPrepMode();
+    expect(screen.queryByTestId('teach-side-dock')).toBeNull();
     const blockTabs = screen.getByTestId('block-tabs');
     for (const token of ['flex', 'overflow-x-auto', 'whitespace-nowrap']) {
       expect(hasClass(blockTabs, token)).toBe(true);
@@ -91,13 +107,6 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
       expect(hasClass(tab, 'shrink-0')).toBe(true);
       expect(tab.closest('[data-testid="block-tabs"]')).toBe(blockTabs);
     }
-    expect(screen.getByTestId('block-tab-reading-block-1')).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-
-    // 备课态：工具条满宽、四个标签、默认编辑标签，且各面板按标签挂载。
-    const toolbar = openPrepMode();
     expect(hasClass(toolbar, 'w-full')).toBe(true);
     expect(hasClass(toolbar, 'max-w-none')).toBe(true);
     expect(hasClass(toolbar, 'max-w-3xl')).toBe(false);
@@ -132,7 +141,8 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
     expect(hasClass(paragraphOf('p-1'), PASSAGE_CLASS)).toBe(true);
     expect(hasClass(screen.getByTestId('stem-q-1'), QUESTION_CLASS)).toBe(true);
 
-    // 只动原文：20 → 24，题目保持 18。
+    // 只动原文：20 → 24，题目保持 18（上课态字号控件在侧边工具抽屉内）。
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     fireEvent.click(screen.getByTestId('passage-font-increase'));
     expect(fontValue('passage')).toBe('24px');
     expect(fontValue('question')).toBe('18px');
@@ -212,6 +222,7 @@ describe('E2E 06.2-A 讲评台满宽与双轨字号', () => {
 
     fireEvent.click(screen.getByTestId('stage-mode-toggle'));
     expect(screen.getByTestId('teach-page')).toHaveAttribute('data-stage-mode', 'teach');
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     const readerAfter = screen.getByTestId('teach-reader');
     expect(readerAfter).toHaveAttribute('data-passage-font-size', '20');
     expect(readerAfter).toHaveAttribute('data-question-font-size', '36');

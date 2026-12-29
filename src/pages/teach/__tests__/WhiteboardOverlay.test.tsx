@@ -286,9 +286,11 @@ describe('讲评台顶栏板书集成', () => {
     fireEvent.click(screen.getByTestId('whiteboard-toggle'));
     expect(screen.getByTestId('whiteboard-canvas')).toBeInTheDocument();
 
+    fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     fireEvent.click(screen.getByTestId('block-tab-b-a2'));
     expect(screen.queryByTestId('whiteboard-canvas')).not.toBeInTheDocument();
 
+    fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     fireEvent.click(screen.getByTestId('block-tab-b-a1'));
     fireEvent.keyDown(window, { key: 'PageDown' });
     expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-phase', 'question');

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { BlockTeachProps } from '../../core/registry/block-plugin';
 import { SpotlightParagraph } from '../../shared/spotlight';
@@ -35,6 +35,7 @@ export function ReadingTeachView({
   onSpotlightJump,
 }: BlockTeachProps<'reading_mcq'>): ReactNode {
   const [view, setView] = useState<ViewMode>('both');
+  const questionsRef = useRef<HTMLElement | null>(null);
   const answerState = useAnswerOpenState(spotlight);
   const visibleQuestions = useMemo(
     () => getVisibleQuestions(block, onlyDifficult, questionResults),
@@ -63,7 +64,7 @@ export function ReadingTeachView({
         <div
           role="group"
           aria-label="显示方式"
-          className={`inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-50 p-0.5 ${
+          className={`inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-100 p-0.5 ${
             isPureReading ? 'hidden' : ''
           }`}
           hidden={isPureReading}
@@ -78,7 +79,9 @@ export function ReadingTeachView({
                 aria-pressed={selected}
                 onClick={() => setView(option.value)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                  selected ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  selected
+                    ? 'bg-sky-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
                 }`}
               >
                 {option.label}
@@ -94,10 +97,33 @@ export function ReadingTeachView({
         blockId={block.id}
       />
 
+      {effectiveView === 'both' ? (
+        <div
+          data-testid="reading-narrow-hint"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-800 sm:hidden"
+        >
+          <span>当前窗口过窄，题目已排在原文下方（拉宽窗口或缩小缩放比例可左右双栏）</span>
+          <button
+            type="button"
+            data-testid="jump-to-questions"
+            onClick={() => {
+              const node = questionsRef.current;
+              if (node !== null && typeof node.scrollIntoView === 'function') {
+                node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }}
+            className="shrink-0 rounded border border-amber-300 bg-white px-2 py-0.5 font-medium text-amber-900 hover:bg-amber-100"
+          >
+            跳到题目 ↓
+          </button>
+        </div>
+      ) : null}
+
       <div
+        data-testid="reading-grid"
         className={
           effectiveView === 'both'
-            ? 'grid grid-cols-1 items-start gap-4 lg:grid-cols-2'
+            ? 'grid grid-cols-1 items-start gap-4 sm:grid-cols-2'
             : 'grid grid-cols-1 items-start gap-4'
         }
       >
@@ -105,9 +131,9 @@ export function ReadingTeachView({
           <section
             data-testid="reading-passage"
             aria-label="原文"
-            className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+            className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
           >
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
               <h3 className="text-sm font-semibold text-slate-800">原文</h3>
               <span className="text-[11px] text-slate-400">点击英文单词可查义</span>
             </div>
@@ -130,8 +156,13 @@ export function ReadingTeachView({
         ) : null}
 
         {showQuestions ? (
-          <section data-testid="reading-questions" aria-label="题目" className="space-y-3">
-            <div className="flex items-center justify-between">
+          <section
+            ref={questionsRef}
+            data-testid="reading-questions"
+            aria-label="题目"
+            className="min-w-0 space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-1">
               <h3 className="text-sm font-semibold text-slate-800">题目</h3>
               <span className="text-[11px] text-slate-400">点击题卡可定位当前题</span>
             </div>

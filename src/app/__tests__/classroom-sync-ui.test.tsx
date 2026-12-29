@@ -38,6 +38,7 @@ describe('classroom sync UI and big-screen font preset', () => {
     expect(firstStart).toBeDefined();
     fireEvent.click(firstStart!);
 
+    fireEvent.click(await screen.findByTestId('dock-tab-tools'));
     const toggle = await screen.findByTestId('big-screen-font-toggle');
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
     expect(useAppStore.getState().passageFontSize).toBe(DESKTOP_FONT_PRESET.passageFontSize);

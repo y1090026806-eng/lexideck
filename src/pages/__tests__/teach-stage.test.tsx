@@ -55,10 +55,14 @@ describe('TeachStagePage 外壳与顶栏', () => {
     expect(screen.getByTestId('teach-topbar')).toBeInTheDocument();
     expect(screen.getByTestId('material-title')).toHaveTextContent('讲评资料 A：阅读专项');
     expect(screen.getByTestId('class-select')).toHaveValue('class-teach-a');
+    expect(screen.getByTestId('teach-active-block-label')).toHaveTextContent('阅读理解 A1');
+    fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     expect(screen.getByTestId('block-tab-b-a1')).toHaveAttribute('data-block-type', 'reading_mcq');
     expect(screen.getByTestId('block-tab-b-a1')).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId('block-tab-b-a2')).toHaveAttribute('data-active', 'false');
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     expect(screen.getByTestId('only-difficult-toggle')).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(screen.getByTestId('dock-drawer-close'));
     expect(screen.queryByTestId('prep-toolbar')).not.toBeInTheDocument();
 
     const reader = screen.getByTestId('teach-reader');
@@ -137,10 +141,14 @@ describe('TeachStagePage 外壳与顶栏', () => {
     expect(screen.getByTestId('stepper-capsule')).toHaveAttribute('data-phase', 'question');
     expect(screen.getByTestId(`reading-question-${Q1}`)).toHaveAttribute('data-active', 'true');
 
+    fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     fireEvent.click(screen.getByTestId(`block-tab-${BLOCK_A2}`));
 
+    expect(screen.getByTestId('teach-active-block-label')).toHaveTextContent('阅读理解 A2');
+    fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     expect(screen.getByTestId(`block-tab-${BLOCK_A2}`)).toHaveAttribute('data-active', 'true');
     expect(screen.getByTestId(`block-tab-${BLOCK_A1}`)).toHaveAttribute('data-active', 'false');
+    fireEvent.click(screen.getByTestId('dock-drawer-close'));
     expect(screen.getByTestId('teach-reader')).toHaveTextContent('阅读理解 A2');
     expect(screen.queryByTestId(`reading-question-${Q1}`)).not.toBeInTheDocument();
     expect(screen.getByTestId('reading-question-b-a2-q1')).toBeInTheDocument();
@@ -156,6 +164,7 @@ describe('TeachStagePage 外壳与顶栏', () => {
 
     expect(reader().style.getPropertyValue('--lexi-passage-fs')).toBe('20px');
     expect(reader().style.getPropertyValue('--lexi-question-fs')).toBe('18px');
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     expect(screen.getByTestId('passage-font-value')).toHaveTextContent('20px');
     expect(screen.getByTestId('question-font-value')).toHaveTextContent('18px');
 
@@ -228,6 +237,7 @@ describe('TeachStagePage 外壳与顶栏', () => {
 
   it('全屏按钮在 jsdom 中不崩溃，并在 API 可用时跟随状态', async () => {
     await renderStage();
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     const toggle = screen.getByTestId('fullscreen-toggle');
     expect(toggle).toHaveTextContent('全屏');
 

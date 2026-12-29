@@ -130,6 +130,7 @@ describe('Task 07 listening teach stage', () => {
     await waitForAudioElement();
     expect(screen.getByTestId('listening-question-q2')).toBeInTheDocument();
 
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     fireEvent.click(screen.getByTestId('only-difficult-toggle'));
     expect(screen.getByTestId('only-difficult-toggle')).toHaveAttribute('aria-pressed', 'true');
     await waitFor(() => {

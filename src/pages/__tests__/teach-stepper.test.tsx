@@ -237,6 +237,7 @@ describe('翻页笔三拍与聚光灯', () => {
     expect(para('b-a1-p1')).toHaveAttribute('data-spotlight-state', 'active');
     expect(screen.getByTestId('spotlight-anchor-mark')).toBeInTheDocument();
 
+    fireEvent.click(screen.getByTestId('dock-tab-blocks'));
     fireEvent.click(screen.getByTestId(`block-tab-${BLOCK_A2}`));
     expect(capsule()).toHaveAttribute('data-phase', 'idle');
     expect(capsule()).toHaveAttribute('data-step-index', '-1');

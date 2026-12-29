@@ -22,6 +22,7 @@ import { PhraseCollector } from './teach/PhraseCollector';
 import { PrepPanel } from './teach/PrepPanel';
 import { StepperCapsule } from './teach/StepperCapsule';
 import { TeachReader } from './teach/TeachReader';
+import { TeachSideDock } from './teach/TeachSideDock';
 import { TeachTopbar } from './teach/TeachTopbar';
 import { WhiteboardOverlay } from './teach/WhiteboardOverlay';
 import { appendPhraseToBlock, upsertContextVocab } from './teach/stage-save-helpers';
@@ -48,8 +49,10 @@ export function TeachStagePage(): ReactNode {
   const showContextVocabMarks = useAppStore((state) => state.showContextVocabMarks);
   const showTranslation = useAppStore((state) => state.showTranslation);
   const onlyDifficult = useAppStore((state) => state.onlyDifficult);
+  const teachDockSide = useAppStore((state) => state.teachDockSide);
   const toggleContextVocabMarks = useAppStore((state) => state.toggleContextVocabMarks);
   const toggleOnlyDifficult = useAppStore((state) => state.toggleOnlyDifficult);
+  const toggleTeachDockSide = useAppStore((state) => state.toggleTeachDockSide);
   const toggleTranslation = useAppStore((state) => state.toggleTranslation);
 
   const material = useMemo(
@@ -328,6 +331,39 @@ export function TeachStagePage(): ReactNode {
         </WordEngineProvider>
         </MediaAssetProvider>
       </div>
+
+      {stageMode === 'teach' ? (
+        <TeachSideDock
+          material={material}
+          activeBlockId={activeBlock?.id ?? null}
+          side={teachDockSide}
+          passageFontSize={passageFontSize}
+          questionFontSize={questionFontSize}
+          showTranslation={showTranslation}
+          onlyDifficult={onlyDifficult}
+          showContextVocabMarks={showContextVocabMarks}
+          isFullscreen={isFullscreen}
+          memoryCallbackCount={memoryCallbackCount}
+          memoryCallbackOpen={memoryCallbackOpen}
+          whiteboardActive={whiteboardOpen}
+          onFlipSide={toggleTeachDockSide}
+          onBack={handleBack}
+          onToggleMemoryCallback={() => setMemoryCallbackOpen((open) => !open)}
+          onOpenHandout={() => setHandoutOpen(true)}
+          onSelectBlock={handleSelectBlock}
+          onToggleOnlyDifficult={toggleOnlyDifficult}
+          onPassageFontDecrease={handlePassageFontDecrease}
+          onPassageFontIncrease={handlePassageFontIncrease}
+          onQuestionFontDecrease={handleQuestionFontDecrease}
+          onQuestionFontIncrease={handleQuestionFontIncrease}
+          onToggleBigScreenFont={handleToggleBigScreenFont}
+          onToggleContextVocabMarks={toggleContextVocabMarks}
+          onToggleTranslation={toggleTranslation}
+          onToggleFullscreen={toggleFullscreen}
+          onToggleStageMode={handleToggleStageMode}
+          onToggleWhiteboard={() => setWhiteboardOpen((open) => !open)}
+        />
+      ) : null}
 
       {whiteboardOpen ? (
         <WhiteboardOverlay onExit={() => setWhiteboardOpen(false)} />

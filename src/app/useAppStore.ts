@@ -11,6 +11,7 @@ import type { AppRoute } from './route';
 
 export type StageMode = 'teach' | 'prep';
 export type IngestTab = 'ai' | 'quick' | 'api';
+export type TeachDockSide = 'right' | 'left';
 
 export interface AppState {
   route: AppRoute;
@@ -25,6 +26,7 @@ export interface AppState {
   showContextVocabMarks: boolean;
   showTranslation: boolean;
   onlyDifficult: boolean;
+  teachDockSide: TeachDockSide;
   ingestTab: IngestTab;
   hydrated: boolean;
 
@@ -48,6 +50,8 @@ export interface AppState {
   toggleTranslation: () => void;
   setOnlyDifficult: (value: boolean) => void;
   toggleOnlyDifficult: () => void;
+  setTeachDockSide: (side: TeachDockSide) => void;
+  toggleTeachDockSide: () => void;
   setIngestTab: (tab: IngestTab) => void;
   upsertMaterial: (material: Material) => void;
   removeMaterial: (materialId: string) => void;
@@ -86,6 +90,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   showContextVocabMarks: true,
   showTranslation: false,
   onlyDifficult: false,
+  teachDockSide: 'right',
   ingestTab: 'ai',
   hydrated: false,
 
@@ -217,6 +222,14 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   toggleOnlyDifficult: () => {
     set((state) => ({ onlyDifficult: !state.onlyDifficult }));
+  },
+
+  setTeachDockSide: (side) => {
+    set({ teachDockSide: side });
+  },
+
+  toggleTeachDockSide: () => {
+    set((state) => ({ teachDockSide: state.teachDockSide === 'right' ? 'left' : 'right' }));
   },
 
   setIngestTab: (tab) => {

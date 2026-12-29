@@ -298,9 +298,10 @@ export function TeachView({
       ) : null}
 
       <div
+        data-testid="listening-grid"
         className={
           focus.view === 'both'
-            ? 'grid grid-cols-1 items-start gap-3 lg:grid-cols-2'
+            ? 'grid grid-cols-1 items-start gap-3 sm:grid-cols-2'
             : 'flex flex-col gap-3'
         }
       >
@@ -317,7 +318,7 @@ export function TeachView({
           calibration={calibration}
           className={
             focus.view === 'both'
-              ? 'lg:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] lg:overflow-y-auto'
+              ? 'min-w-0 sm:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] sm:overflow-y-auto'
               : undefined
           }
         />
@@ -329,7 +330,7 @@ export function TeachView({
             aria-label="听力题目"
             className={
               focus.view === 'both'
-                ? 'space-y-2 lg:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] lg:overflow-y-auto lg:pr-1'
+                ? 'min-w-0 space-y-2 sm:max-h-[calc(100vh-var(--lexi-bottom-dock-h,10rem)-8rem)] sm:overflow-y-auto sm:pr-1'
                 : 'space-y-2'
             }
           >

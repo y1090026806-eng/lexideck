@@ -40,6 +40,9 @@ describe('TeachView views and layout', () => {
     const root = screen.getByTestId('listening-teach');
     expect(root).toHaveAttribute('data-view', 'both');
     expect(root).toHaveAttribute('data-mode', 'teach');
+    const grid = screen.getByTestId('listening-grid');
+    expect(grid.classList.contains('sm:grid-cols-2')).toBe(true);
+    expect(grid.classList.contains('lg:grid-cols-2')).toBe(false);
     expect(screen.getByTestId('listening-view-both')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('listening-transcript')).toHaveTextContent(SEG1_TRANSCRIPT);
     expect(screen.queryByTestId('listening-translation')).toBeNull();

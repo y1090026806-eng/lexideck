@@ -81,6 +81,35 @@ describe('ReadingTeachView · layout and ClickableText', () => {
     expect(screen.getByTestId('reading-teach')).toHaveAttribute('data-view', 'both');
   });
 
+  it('uses sm:grid-cols-2 in dual-column mode, guards columns with min-w-0, and jumps to questions on narrow hint click', () => {
+    render(<ReadingTeachView {...teachProps()} />);
+    const grid = screen.getByTestId('reading-grid');
+    expect(grid.classList.contains('sm:grid-cols-2')).toBe(true);
+    expect(grid.classList.contains('lg:grid-cols-2')).toBe(false);
+    expect(screen.getByTestId('reading-passage').classList.contains('min-w-0')).toBe(true);
+    const questions = screen.getByTestId('reading-questions');
+    expect(questions.classList.contains('min-w-0')).toBe(true);
+
+    const hint = screen.getByTestId('reading-narrow-hint');
+    expect(hint.classList.contains('sm:hidden')).toBe(true);
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(questions, 'scrollIntoView', { value: scrollIntoView, configurable: true });
+    fireEvent.click(screen.getByTestId('jump-to-questions'));
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+  });
+
+  it('drops sm:grid-cols-2 and hides narrow hint in passage-only and questions-only modes', () => {
+    render(<ReadingTeachView {...teachProps()} />);
+    fireEvent.click(screen.getByTestId('view-passage'));
+    expect(screen.getByTestId('reading-grid').classList.contains('sm:grid-cols-2')).toBe(false);
+    expect(screen.queryByTestId('reading-narrow-hint')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('view-questions'));
+    expect(screen.getByTestId('reading-grid').classList.contains('sm:grid-cols-2')).toBe(false);
+    expect(screen.queryByTestId('reading-narrow-hint')).not.toBeInTheDocument();
+  });
+
   it('shows paragraph translations only when showTranslation is on', () => {
     const { rerender } = render(<ReadingTeachView {...teachProps({ showTranslation: false })} />);
     expect(screen.queryByTestId('paragraph-translation')).not.toBeInTheDocument();

@@ -147,6 +147,7 @@ describe('E2E 场景 4：讲评台课堂闭环（真实 Dexie 持久化）', () 
     expect(rated?.accuracyRate).toBeUndefined();
 
     // 3) 仅看错题：只保留已评级的 q1，翻页笔目标缩为 1 题；关闭过滤恢复 2 题。
+    fireEvent.click(screen.getByTestId('dock-tab-tools'));
     const onlyDifficult = screen.getByTestId('only-difficult-toggle');
     fireEvent.click(onlyDifficult);
     expect(onlyDifficult).toHaveAttribute('aria-pressed', 'true');
